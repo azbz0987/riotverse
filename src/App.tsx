@@ -40,7 +40,7 @@ export function App() {
             </Routes>
           </Suspense>
         </main>
-        <Footer githubUrl="https://github.com/azbz0987/RIOTVERSE" />
+        <Footer githubUrl="https://github.com/azbz0987/riotverse" />
       </CollectionProvider>
     </BrowserRouter>
   );
