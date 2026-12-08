@@ -11,6 +11,7 @@ import { DesignSystemPreview } from '@/preview/DesignSystemPreview';
 
 // The skins page carries ~2,000 entries of data: load it only when visited.
 const SkinsPage = lazy(() => import('@/pages/SkinsPage').then((m) => ({ default: m.SkinsPage })));
+const DiscoverPage = lazy(() => import('@/pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage })));
 
 function AppHeader() {
   const { count } = useCollection();
@@ -22,6 +23,7 @@ function AppHeader() {
  * - /champions        CHAMPIONS list
  * - /champions/:id    CHAMPION DETAIL (one template, data per champion)
  * - /skins            SKINS gallery
+ * - /discover         DISCOVER (Runeterra regions, ?region=<slug>)
  * - everything else   design-system preview until the main page exists
  */
 export function App() {
@@ -36,6 +38,7 @@ export function App() {
               <Route path="/champions" element={<ChampionsPage />} />
               <Route path="/champions/:id" element={<ChampionDetailPage />} />
               <Route path="/skins" element={<SkinsPage />} />
+              <Route path="/discover" element={<DiscoverPage />} />
               <Route path="*" element={<DesignSystemPreview />} />
             </Routes>
           </Suspense>

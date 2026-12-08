@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "data:champions": "node scripts/build-champions.mjs",
-    "data:skins": "node scripts/build-skins.mjs"
+    "data:skins": "node scripts/build-skins.mjs",
+    "data:regions": "node scripts/build-regions.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",

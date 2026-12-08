@@ -11,6 +11,9 @@ export const loadingArt = (championId: string, skinNum = 0) =>
 export const splashArt = (championId: string, skinNum = 0) =>
   `${CDN}/img/champion/splash/${championId}_${skinNum}.jpg`;
 
+/** Square champion portrait (120×120). */
+export const championIcon = (championId: string) => `${CDN}/${VERSION}/img/champion/${championId}.png`;
+
 /** Ability icon (64×64). */
 export const spellIcon = (file: string) => `${CDN}/${VERSION}/img/spell/${file}`;
 
