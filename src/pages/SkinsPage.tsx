@@ -3,6 +3,7 @@ import { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { LoadMoreButton } from '@/components/ui/LoadMoreButton';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Select } from '@/components/ui/Select';
@@ -194,21 +195,12 @@ export function SkinsPage() {
               ))}
             </ul>
 
-            {visible < results.length && (
-              <div className="mt-10 flex flex-col items-center gap-3">
-                <p className="text-data text-caption text-text-muted">
-                  {shown.length.toLocaleString('ko-KR')} / {results.length.toLocaleString('ko-KR')}
-                </p>
-                {/* Same bordered style as the viewer's "… 테마 보기 / 상세 보기" chips, a size larger */}
-                <button
-                  type="button"
-                  onClick={() => setPaging({ key: filterKey, visible: visible + PAGE_SIZE })}
-                  className="rounded-sm border border-primary/40 bg-primary/5 px-6 py-2.5 text-body-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/15"
-                >
-                  스킨 더 보기
-                </button>
-              </div>
-            )}
+            <LoadMoreButton
+              shown={shown.length}
+              total={results.length}
+              label="스킨 더 보기"
+              onClick={() => setPaging({ key: filterKey, visible: visible + PAGE_SIZE })}
+            />
           </>
         ) : (
           <EmptyState

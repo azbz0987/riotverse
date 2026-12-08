@@ -72,16 +72,23 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
         onScroll={updateEdges}
         aria-label="스킨 테마"
         className={cn(
-          'scrollbar-gold relative -mx-gutter flex scroll-px-gutter gap-4 overflow-x-auto px-gutter pb-3 md:gap-5',
-          // Snapping would fight the pointer while dragging.
-          dragging ? 'cursor-grabbing' : 'snap-x cursor-grab',
+          // Exactly the content width (no bleed into the page gutters), so the scrollbar
+          // is as long as the row it scrolls.
+          'scrollbar-gold relative flex gap-4 overflow-x-auto pb-3 md:gap-5',
+          // Snapping would fight the pointer while dragging; it re-aligns on release.
+          dragging ? 'cursor-grabbing' : 'snap-x snap-mandatory cursor-grab',
         )}
       >
         {FEATURED_THEMES.map((theme) => {
           const cover = theme.cover ? skinById.get(theme.cover) : undefined;
           const active = theme.id === activeTheme;
           return (
-            <li key={theme.id} className="w-[17rem] shrink-0 snap-start md:w-[19rem]">
+            // Mobile: fixed width so the next card peeks in (swipe hint).
+            // Tablet / PC: 2 / 3 / 4 cards fill the row exactly — never a half-cut card at the edge.
+            <li
+              key={theme.id}
+              className="w-[17rem] shrink-0 snap-start md:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]"
+            >
               <button
                 type="button"
                 onClick={() => onSelect(theme.id)}

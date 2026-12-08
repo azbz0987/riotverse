@@ -1,20 +1,35 @@
 import { ArrowUpDown, RotateCcw } from 'lucide-react';
-import { useDeferredValue, useMemo } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ChampionCard } from '@/components/champion/ChampionCard';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterTab, type FilterOption } from '@/components/ui/FilterTab';
+import { LoadMoreButton } from '@/components/ui/LoadMoreButton';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Select } from '@/components/ui/Select';
 import { useCollection } from '@/features/collection/CollectionProvider';
 import { useChampionFilters } from '@/features/champions/useChampionFilters';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useCardGridColumns } from '@/hooks/useMediaQuery';
 import { CHAMPIONS, DATA_VERSION, SORT_OPTIONS, countByRole, queryChampions, type RoleFilter } from '@/lib/champions';
 import { ROLES, ROLE_LABEL } from '@/types/champion';
 
 /** Cards in the first rows load eagerly; the rest lazy-load as you scroll. */
 const EAGER_CARDS = 10;
+/** About this many cards per "더 보기" step, rounded to whole grid rows (5 cols → 15, 4 → 16, 3 → 15, 2 → 16). */
+const TARGET_PAGE_SIZE = 15;
+/** Remembers how many pages were opened, so coming back from a detail page restores the list and scroll. */
+const PAGES_KEY = 'riotverse:champions:pages';
+
+function readPages(filterKey: string): number {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(PAGES_KEY) ?? 'null') as { key: string; pages: number } | null;
+    return saved?.key === filterKey && saved.pages > 0 ? saved.pages : 1;
+  } catch {
+    return 1;
+  }
+}
 
 export function ChampionsPage() {
   useDocumentTitle('Champions');
@@ -28,6 +43,22 @@ export function ChampionsPage() {
     () => queryChampions(CHAMPIONS, { query: deferredQuery, role, sort }),
     [deferredQuery, role, sort],
   );
+
+  // Paging: whole rows of ~15 cards; resets when the search / filter / sort changes.
+  const columns = useCardGridColumns();
+  const pageSize = columns * Math.max(1, Math.round(TARGET_PAGE_SIZE / columns));
+  const filterKey = `${deferredQuery}|${role}|${sort}`;
+  const [paging, setPaging] = useState(() => ({ key: filterKey, pages: readPages(filterKey) }));
+  const pages = paging.key === filterKey ? paging.pages : 1;
+  const shown = results.slice(0, pages * pageSize);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(PAGES_KEY, JSON.stringify({ key: filterKey, pages }));
+    } catch {
+      // Storage blocked: paging still works, it just is not restored.
+    }
+  }, [filterKey, pages]);
 
   const roleOptions = useMemo<FilterOption<RoleFilter>[]>(() => {
     const counts = countByRole(CHAMPIONS, deferredQuery);
@@ -95,18 +126,26 @@ export function ChampionsPage() {
         </div>
 
         {results.length > 0 ? (
-          <ul className="grid-cards">
-            {results.map((champion, i) => (
-              <li key={champion.id}>
-                <ChampionCard
-                  champion={champion}
-                  priority={i < EAGER_CARDS}
-                  isFavorite={isFavorite(champion.id)}
-                  onToggleFavorite={toggleFavorite}
-                />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="grid-cards">
+              {shown.map((champion, i) => (
+                <li key={champion.id}>
+                  <ChampionCard
+                    champion={champion}
+                    priority={i < EAGER_CARDS}
+                    isFavorite={isFavorite(champion.id)}
+                    onToggleFavorite={toggleFavorite}
+                  />
+                </li>
+              ))}
+            </ul>
+            <LoadMoreButton
+              shown={shown.length}
+              total={results.length}
+              label="챔피언 더 보기"
+              onClick={() => setPaging({ key: filterKey, pages: pages + 1 })}
+            />
+          </>
         ) : (
           <EmptyState
             title="조건에 맞는 챔피언이 없어요"

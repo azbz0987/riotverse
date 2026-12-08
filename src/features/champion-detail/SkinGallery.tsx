@@ -278,14 +278,22 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
               if (e.pointerType === 'touch') stripTouchRef.current = performance.now();
             }}
             className={cn(
-              'scrollbar-gold relative -mx-gutter mt-4 flex gap-3 overflow-x-auto px-gutter pb-3',
-              dragging ? 'cursor-grabbing' : 'cursor-grab',
+              // Exactly the stage width (no bleed into the page gutters), so the scrollbar
+              // is as long as the strip it scrolls.
+              'scrollbar-gold relative mt-4 flex gap-3 overflow-x-auto pb-3',
+              // Snapping would fight the pointer while dragging; it re-aligns on release.
+              dragging ? 'cursor-grabbing' : 'snap-x snap-mandatory cursor-grab',
             )}
           >
             {skins.map((s, i) => {
               const active = i === selected;
               return (
-                <li key={s.id} className="shrink-0">
+                // Mobile: fixed width so the next thumbnail peeks in (swipe hint).
+                // Tablet / PC: 8 / 10 / 12 thumbnails fill the strip exactly — no half-cut one at the edge.
+                <li
+                  key={s.id}
+                  className="w-20 shrink-0 snap-start md:w-[calc((100%-7*0.75rem)/8)] lg:w-[calc((100%-9*0.75rem)/10)] xl:w-[calc((100%-11*0.75rem)/12)]"
+                >
                   <button
                     type="button"
                     onClick={() => select(i, i > selected ? 1 : -1)}
@@ -293,7 +301,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
                     aria-label={s.name}
                     title={s.name}
                     className={cn(
-                      'relative block w-20 overflow-hidden rounded-md border-2 transition-[border-color,opacity,box-shadow] duration-base md:w-24',
+                      'relative block w-full overflow-hidden rounded-md border-2 transition-[border-color,opacity,box-shadow] duration-base',
                       dragging ? 'cursor-grabbing' : 'cursor-pointer',
                       active
                         ? 'border-primary shadow-glow-primary'
