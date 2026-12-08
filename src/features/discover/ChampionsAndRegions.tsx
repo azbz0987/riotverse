@@ -118,7 +118,7 @@ export function ChampionsAndRegions({ onOpenChampion }: Props) {
           />
         </>
       ) : (
-        <EmptyState title="조건에 맞는 챔피언이 없어요" description="검색어나 지역 필터를 바꿔 주세요." />
+        <EmptyState title="조건에 맞는 챔피언이 없어요" description="검색어나 지역 필터를 바꿔 주세요" />
       )}
     </>
   );

@@ -82,7 +82,7 @@ export function ChampionsPage() {
             size="lg"
             eyebrow="Runeterra Roster"
             title="Champions"
-            description={`룬테라의 운명을 쥔 ${CHAMPIONS.length}명의 챔피언. 이름, 칭호, 포지션, 난이도로 찾을 수 있어요.`}
+            description={`룬테라의 운명을 쥔 ${CHAMPIONS.length}명의 챔피언`}
           />
         </div>
       </header>
@@ -149,7 +149,7 @@ export function ChampionsPage() {
         ) : (
           <EmptyState
             title="조건에 맞는 챔피언이 없어요"
-            description="검색어를 바꾸거나 포지션 필터를 초기화해 주세요."
+            description="검색어를 바꾸거나 포지션 필터를 초기화해 주세요"
             action={
               <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={reset}>
                 필터 초기화

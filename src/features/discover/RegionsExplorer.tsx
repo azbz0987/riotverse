@@ -37,7 +37,7 @@ export function RegionsExplorer({ onOpenRegion }: { onOpenRegion: (id: string) =
           ))}
         </ul>
       ) : (
-        <EmptyState title="찾는 지역이 없어요" description="한글 또는 영문 지역 이름으로 찾을 수 있어요." />
+        <EmptyState title="찾는 지역이 없어요" description="한글 또는 영문 지역 이름으로 찾을 수 있어요" />
       )}
     </>
   );

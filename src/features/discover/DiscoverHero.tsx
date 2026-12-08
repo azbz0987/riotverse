@@ -77,7 +77,7 @@ export function DiscoverHero({ onStart }: DiscoverHeroProps) {
           </h1>
           <p className="mt-3 font-display text-display-sm uppercase tracking-[0.2em] text-text">A World Beyond the Rift</p>
           <p className="mt-5 max-w-xl text-body-lg text-text-secondary">
-            리그 오브 레전드의 무대, 룬테라. 열두 지역과 그 땅의 챔피언, 세력, 역사를 담은 기록.
+            마법과 전설이 살아 숨 쉬는 세계, 룬테라의 열두 지역과 그 이야기
           </p>
           <button
             type="button"

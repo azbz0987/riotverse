@@ -228,7 +228,7 @@ export function DesignSystemPreview() {
           <SectionTitle
             eyebrow="01 — Featured"
             title="Champions"
-            description="170명이 넘는 챔피언 중 지금 주목할 만한 이들."
+            description="170명이 넘는 챔피언 중 지금 주목할 만한 이들"
             action={
               <Button variant="ghost" rightIcon={<ArrowRight />}>
                 View all
@@ -301,7 +301,7 @@ export function DesignSystemPreview() {
           <EmptyState
             icon={Heart}
             title="아직 저장한 챔피언이 없어요"
-            description="하트를 누른 챔피언이 이곳에 모여요."
+            description="하트를 누른 챔피언이 이곳에 모여요"
             action={
               <Button size="sm" rightIcon={<ArrowRight />}>
                 챔피언 보러 가기

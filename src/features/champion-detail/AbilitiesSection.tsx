@@ -71,7 +71,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
   return (
     <section aria-label="스킬" className="relative border-y border-border bg-surface/40">
       <div className="container-page section">
-        <SectionTitle eyebrow="Abilities" title="Abilities" description="패시브와 네 가지 스킬." />
+        <SectionTitle eyebrow="Abilities" title="Abilities" description="패시브와 네 가지 스킬" />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-14">
           {/* Icons */}
