@@ -11,8 +11,12 @@ import { MAP, REGIONS, SOURCES, getRegion } from '@/lib/regions';
  */
 const CROP = { top: 430, bottom: 1880 };
 const CROP_H = CROP.bottom - CROP.top;
-/** Regions whose label sits above the pin, to avoid overlapping a neighbour sharing the spot. */
-const LABEL_ABOVE = new Set(['piltover']);
+/** Piltover and Zaun sit side by side: their labels go out to the side instead of below, clear of Noxus and Ixtal. */
+const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', zaun: 'right' };
+/** Piltover and Zaun share one official pin: their crests are drawn a little apart so both show. */
+const NUDGE: Record<string, string> = { piltover: '-1rem', zaun: '1rem' };
+/** Official region crests from the LoL Universe site (universe.leagueoflegends.com/images/*_crest_icon.png). */
+const crest = (id: string) => `${import.meta.env.BASE_URL}crests/${id}.png`;
 
 /** Pin position as % of the cropped map. */
 const pos = (x: number, y: number) => ({
@@ -67,30 +71,50 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 onClick={() => setSelectedId(active ? null : r.id)}
                 aria-pressed={active}
                 aria-label={`${r.name} 위치`}
-                style={{ ...pos(r.map.x, r.map.y), '--region': r.color } as CSSProperties}
+                style={
+                  {
+                    ...pos(r.map.x, r.map.y),
+                    ...(NUDGE[r.id] && { left: `calc(${pos(r.map.x, r.map.y).left} + ${NUDGE[r.id]})` }),
+                    '--region': r.color,
+                  } as CSSProperties
+                }
                 className="group absolute -translate-x-1/2 -translate-y-1/2"
               >
-                {/* Pulse */}
+                {/* Soft dark halo so the gold crest reads on any terrain, plus a slow pulse in the region colour */}
+                <span
+                  aria-hidden
+                  className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--color-bg-deep)/0.75)_0%,transparent_70%)] md:h-16 md:w-16"
+                />
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] opacity-30 md:h-9 md:w-9',
+                    'absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] opacity-25 md:h-8 md:w-8',
                     !selected && 'animate-ping',
                   )}
                   style={{ animationDuration: '2.4s' }}
                 />
-                {/* Pin */}
-                <span
+                {/* Crest */}
+                <img
+                  src={crest(r.id)}
+                  alt=""
+                  draggable={false}
                   className={cn(
-                    'relative block h-3.5 w-3.5 rotate-45 border-2 border-bg-deep bg-[var(--region)] shadow-[0_0_14px_var(--region)] transition-transform duration-base md:h-4 md:w-4',
-                    active ? 'scale-150' : hinted ? 'scale-150' : 'group-hover:scale-125',
+                    'relative block h-6 w-6 select-none object-contain transition-[transform,filter,opacity] duration-base md:h-8 md:w-8',
+                    active || hinted
+                      ? 'scale-125 drop-shadow-[0_0_8px_var(--region)]'
+                      : 'drop-shadow-[0_2px_4px_rgb(0_0_0/0.8)] group-hover:scale-110 group-hover:drop-shadow-[0_0_6px_var(--region)]',
+                    selected && !active && 'opacity-60',
                   )}
                 />
-                {/* Label (Piltover and Zaun share one official pin: Piltover's label goes above) */}
+                {/* Label: below the crest, or to the side for Piltover / Zaun */}
                 <span
                   className={cn(
-                    'pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap',
-                    LABEL_ABOVE.has(r.id) ? 'bottom-full mb-2' : 'top-full mt-2',
+                    'pointer-events-none absolute whitespace-nowrap',
+                    LABEL_SIDE[r.id] === 'left'
+                      ? 'right-full top-1/2 mr-1.5 -translate-y-1/2'
+                      : LABEL_SIDE[r.id] === 'right'
+                        ? 'left-full top-1/2 ml-1.5 -translate-y-1/2'
+                        : 'left-1/2 top-full mt-1 -translate-x-1/2',
                     'rounded-sm bg-bg/80 px-2 py-0.5 text-[11px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
                     active || hinted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
                   )}
@@ -106,6 +130,10 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
           지도 ·{' '}
           <a href={SOURCES.map} target="_blank" rel="noreferrer" className="hover:text-text">
             Riot Games 공식 룬테라 지도
+          </a>{' '}
+          · 문장 ·{' '}
+          <a href={SOURCES.universe} target="_blank" rel="noreferrer" className="hover:text-text">
+            LoL 공식 유니버스
           </a>
         </p>
       </div>
