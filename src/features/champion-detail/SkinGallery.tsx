@@ -5,6 +5,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 import { loadingArt, splashArt } from '@/lib/ddragon';
+import { preloadImage, preloadImageWithin } from '@/lib/preloadImage';
 import type { ChampionDetail } from '@/types/champion';
 
 /** Time each skin stays on the stage before sliding to the next (the slide animation itself is 0.75 s). */
@@ -13,6 +14,8 @@ const SLIDE_MS = 3000;
 const IDLE_AFTER_STRIP_TOUCH_MS = 3000;
 /** Share of the stage that must be on screen for the timer to run. */
 const IN_VIEW_THRESHOLD = 0.3;
+/** Longest wait for the next splash before sliding anyway (very slow networks). */
+const MAX_IMAGE_WAIT_MS = 4000;
 /** Horizontal swipe distance (px) on the stage that changes the slide. */
 const SWIPE_PX = 60;
 
@@ -83,11 +86,30 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
 
   const playing = !reducedMotion && !hovered && !keyboardFocus && inView && pageVisible && count > 1;
 
+  // Every slide change waits until the new splash is downloaded and decoded, so the fade
+  // starts with the picture ready (no blank fade + late pop-in on slow connections).
+  // Only the latest request wins if the user clicks faster than images load.
+  const requestRef = useRef(0);
   const select = (index: number, dir: number) => {
-    setDirection(dir);
-    onSelect(index);
+    const target = skins[index];
+    if (!target) return;
+    const token = ++requestRef.current;
+    void preloadImageWithin(splashArt(champion.id, target.num), MAX_IMAGE_WAIT_MS).then(() => {
+      if (token !== requestRef.current) return;
+      setDirection(dir);
+      onSelect(index);
+    });
   };
   const go = (delta: number) => select((selected + delta + count) % count, delta);
+
+  // Fetch the neighbours of the current skin in the background so the next change is instant.
+  useEffect(() => {
+    if (count < 2) return;
+    for (const d of [1, -1, 2]) {
+      const s = skins[(selected + d + count) % count];
+      if (s) void preloadImage(splashArt(champion.id, s.num));
+    }
+  }, [selected, skins, count, champion.id]);
 
   // Stage visibility, tab visibility, and "scrolling is not hovering".
   useEffect(() => {
