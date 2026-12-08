@@ -41,7 +41,7 @@ export function OverviewSection({ champion }: { champion: ChampionDetail }) {
       <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         {/* Story */}
         <div>
-          <SectionTitle eyebrow="01 — Story" title="Biography" />
+          <SectionTitle eyebrow="Story" title="Biography" />
           <p className="mt-8 whitespace-pre-line text-body-lg text-text-secondary first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.375rem] first-letter:leading-[0.9] first-letter:text-primary">
             {champion.lore}
           </p>

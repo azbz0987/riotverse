@@ -274,7 +274,7 @@ function HintPanel({ onSelect, onHover }: { onSelect: (id: string) => void; onHo
           <p className="eyebrow">Atlas of Runeterra</p>
           <p className="mt-2 font-display text-heading-lg uppercase text-text">{backdrop?.nameEn ?? 'Runeterra'}</p>
           <span aria-hidden className="mt-3 block h-px w-12 bg-primary/60" />
-          <p className="mt-3 text-caption text-text-secondary">핀을 누르거나 아래에서 지역을 골라 보세요.</p>
+          <p className="mt-3 text-caption text-text-secondary">지도의 문장이나 아래 목록에서 지역을 선택하세요.</p>
         </div>
 
         <ul className="mt-auto grid grid-cols-2 gap-x-3 pt-5" onMouseLeave={() => hover(null)}>

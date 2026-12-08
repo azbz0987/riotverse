@@ -57,26 +57,26 @@ export function DiscoverPage() {
     <div>
       <DiscoverHero onStart={() => document.getElementById('world-map')?.scrollIntoView({ behavior: 'smooth' })} />
 
-      <Block id="world-map" className="pt-section" eyebrow="World Map" title="Map of Runeterra" description="공식 룬테라 지도 위의 핀을 눌러 지역을 살펴보세요.">
+      <Block id="world-map" className="pt-section" eyebrow="World Map" title="Map of Runeterra" description="공식 룬테라 지도 위의 열두 지역.">
         <WorldMap onOpenRegion={openRegion} />
       </Block>
 
       <section ref={regionsRef} id="regions" className="scroll-mt-header">
-        <Block eyebrow="Regions" title="Explore the Regions" description="열두 지역의 공식 소개, 세력, 기록, 챔피언을 살펴보세요.">
+        <Block eyebrow="Regions" title="Explore the Regions" description="열두 개의 땅, 열두 개의 이야기.">
           <RegionsExplorer onOpenRegion={openRegion} />
         </Block>
       </section>
 
-      <Block id="champions" eyebrow="Champions & Regions" title="Champions of Runeterra" description="챔피언을 누르면 공식 배경 스토리와 소속 지역을 볼 수 있어요.">
+      <Block id="champions" eyebrow="Champions & Regions" title="Champions of Runeterra" description="각 지역에 속한 챔피언과 그들의 공식 배경 스토리.">
         <ChampionsAndRegions onOpenChampion={openChampion} />
       </Block>
 
-      <Block id="factions" eyebrow="Factions & Conflicts" title="Powers in Conflict" description="공식 자료로 확인되는 세력과 갈등이에요. 지도 위의 선이나 목록을 눌러 보세요.">
+      <Block id="factions" eyebrow="Factions & Conflicts" title="Powers in Conflict" description="공식 자료로 확인되는 세력과 갈등.">
         <FactionsConflicts selectedId={conflictId} onSelect={setConflictId} onOpenRegion={openRegion} onOpenChampion={openChampion} />
         <MajorFactions onOpenRegion={openRegion} />
       </Block>
 
-      <Block id="timeline" eyebrow="Lore Timeline" title="Chronicles of Runeterra" description="공식 자료에 나온 시기 표현을 기준으로 정리했어요. 사건을 누르면 근거가 된 원문을 볼 수 있어요.">
+      <Block id="timeline" eyebrow="Lore Timeline" title="Chronicles of Runeterra" description="공식 자료의 시기 표현을 기준으로 엮은 연대기와 그 원문.">
         <LoreTimeline selectedId={eventId} onSelect={setEventId} onOpenRegion={openRegion} onOpenChampion={openChampion} />
       </Block>
 
@@ -132,7 +132,7 @@ function MajorFactions({ onOpenRegion }: { onOpenRegion: (id: string) => void })
   return (
     <div className="mt-14">
       <p className="eyebrow mb-1">Major Factions</p>
-      <p className="mb-5 text-caption text-text-muted">공식 소개에 이름이 나오는 세력이에요. 누르면 해당 지역에서 원문을 볼 수 있어요.</p>
+      <p className="mb-5 text-caption text-text-muted">각 지역의 공식 소개에 이름이 나오는 세력.</p>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {withFactions.map((r) => (
           <li key={r.id}>

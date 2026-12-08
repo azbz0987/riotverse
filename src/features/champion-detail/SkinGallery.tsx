@@ -190,7 +190,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
       onBlur={onBlur}
     >
       <SectionTitle
-        eyebrow="03 — Skins"
+        eyebrow="Skins"
         title="Skin Gallery"
         description={`${champion.name}의 스킨 ${count}종.`}
       />

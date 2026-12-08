@@ -19,7 +19,7 @@ export function RelatedChampions({ champion }: { champion: Champion }) {
     <section aria-label="다른 챔피언 추천" className="border-t border-border bg-bg-deep/60">
       <div className="container-page section">
         <SectionTitle
-          eyebrow="04 — Explore"
+          eyebrow="Explore"
           title="You May Also Like"
           description={`${ROLE_LABEL[mainRole]} 포지션에서 ${withJosa(champion.name, '와', '과')} 같은 유형을 가진 챔피언이에요.`}
           action={

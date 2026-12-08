@@ -76,7 +76,7 @@ export function SkinsPage() {
             size="lg"
             eyebrow="Skin Gallery"
             title="Skins"
-            description={`${SKINS.length.toLocaleString('ko-KR')}종의 스킨으로 다시 태어난 챔피언들. 테마로 세계를 고르고, 챔피언으로 좁히고, 마음에 드는 장면을 크게 감상해 보세요.`}
+            description={`${SKINS.length.toLocaleString('ko-KR')}종의 스킨으로 다시 태어난 챔피언들. 테마와 챔피언별로 정리한 스킨 갤러리.`}
           />
         </div>
       </header>
@@ -205,7 +205,7 @@ export function SkinsPage() {
         ) : (
           <EmptyState
             title="조건에 맞는 스킨이 없어요"
-            description="검색어를 바꾸거나 챔피언·테마 필터를 해제해 보세요."
+            description="검색어를 바꾸거나 챔피언·테마 필터를 해제해 주세요."
             action={
               <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={reset}>
                 전체 초기화

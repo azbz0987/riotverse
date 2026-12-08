@@ -17,7 +17,7 @@ export function RegionsExplorer({ onOpenRegion }: { onOpenRegion: (id: string) =
     <>
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p className="text-body-sm text-text-secondary">
-          <span className="text-data font-semibold text-text">{results.length}</span>개 지역 · 카드를 누르면 지역 아카이브가 열려요.
+          <span className="text-data font-semibold text-text">{results.length}</span>개 지역
         </p>
         <SearchBar
           value={query}
@@ -32,12 +32,12 @@ export function RegionsExplorer({ onOpenRegion }: { onOpenRegion: (id: string) =
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6">
           {results.map((r) => (
             <li key={r.id}>
-              <RegionCard region={r} index={REGIONS.indexOf(r)} active={false} onSelect={onOpenRegion} />
+              <RegionCard region={r} active={false} onSelect={onOpenRegion} />
             </li>
           ))}
         </ul>
       ) : (
-        <EmptyState title="찾는 지역이 없어요" description="한글 또는 영문 지역 이름으로 검색해 보세요." />
+        <EmptyState title="찾는 지역이 없어요" description="한글 또는 영문 지역 이름으로 찾을 수 있어요." />
       )}
     </>
   );

@@ -6,7 +6,6 @@ import type { Region } from '@/types/region';
 
 interface RegionCardProps {
   region: Region;
-  index: number;
   active: boolean;
   onSelect: (id: string) => void;
 }
@@ -18,7 +17,7 @@ const PREVIEW = 4;
  * Destination card. The region's own artwork and accent color carry its mood;
  * hover / focus zooms the art, lights the accent and reveals the first lines of the official text.
  */
-export function RegionCard({ region, index, active, onSelect }: RegionCardProps) {
+export function RegionCard({ region, active, onSelect }: RegionCardProps) {
   const champions = regionChampions(region);
   const preview = champions.slice(0, PREVIEW);
   const rest = champions.length - preview.length;
@@ -53,10 +52,6 @@ export function RegionCard({ region, index, active, onSelect }: RegionCardProps)
         className="absolute inset-x-0 bottom-0 h-2/3 opacity-40 transition-opacity duration-slow group-hover:opacity-70"
         style={{ background: `linear-gradient(to top, color-mix(in srgb, ${region.color} 35%, transparent), transparent)` }}
       />
-
-      <span className="text-data absolute left-5 top-5 text-data-sm" style={{ color: region.color }}>
-        {String(index + 1).padStart(2, '0')}
-      </span>
 
       <span className="relative flex flex-col gap-3 p-5 md:p-6">
         <span>

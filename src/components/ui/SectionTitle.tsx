@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 interface SectionTitleProps {
-  /** Small overline above the title, e.g. "01 — Featured". */
+  /** Small overline above the title, e.g. "Featured". */
   eyebrow?: string;
   /** English display title (Cinzel). */
   title: string;

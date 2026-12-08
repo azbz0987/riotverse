@@ -82,7 +82,7 @@ export function ChampionsPage() {
             size="lg"
             eyebrow="Runeterra Roster"
             title="Champions"
-            description={`룬테라의 운명을 쥔 ${CHAMPIONS.length}명의 챔피언을 만나 보세요. 이름으로 찾고, 포지션으로 고르고, 난이도로 나만의 다음 챔피언을 정해 보세요.`}
+            description={`룬테라의 운명을 쥔 ${CHAMPIONS.length}명의 챔피언. 이름, 칭호, 포지션, 난이도로 찾을 수 있어요.`}
           />
         </div>
       </header>
@@ -96,7 +96,7 @@ export function ChampionsPage() {
             placeholder="챔피언 이름, 칭호, 초성 검색"
             label="챔피언 검색"
             resultCount={results.length}
-            className="lg:max-w-xs xl:max-w-sm"
+            className="lg:max-w-[18rem] xl:max-w-sm"
           />
           <FilterTab label="포지션 필터" options={roleOptions} value={role} onChange={setRole} />
         </div>
@@ -149,7 +149,7 @@ export function ChampionsPage() {
         ) : (
           <EmptyState
             title="조건에 맞는 챔피언이 없어요"
-            description="검색어를 바꾸거나 포지션 필터를 초기화해 보세요."
+            description="검색어를 바꾸거나 포지션 필터를 초기화해 주세요."
             action={
               <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={reset}>
                 필터 초기화

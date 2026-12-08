@@ -58,7 +58,7 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
               aria-checked={active}
               onClick={() => onChange(option.value)}
               className={cn(
-                'relative inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-4 text-body-sm font-medium transition-colors duration-base',
+                'relative inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-body-sm xl:px-4 font-medium transition-colors duration-base',
                 active ? 'text-text-inverse' : 'text-text-secondary hover:bg-surface-overlay/60 hover:text-text',
               )}
             >
