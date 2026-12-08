@@ -69,7 +69,8 @@ export function Modal({ open, onClose, title, hideTitle, size = 'md', children, 
       cancelAnimationFrame(frame);
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
-      previouslyFocused?.focus();
+      // Return focus without scrolling: a caller may be moving the page elsewhere on close.
+      previouslyFocused?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 

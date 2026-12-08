@@ -1,0 +1,182 @@
+import { AnimatePresence, motion, type MotionStyle } from 'framer-motion';
+import { ArrowRight, X } from 'lucide-react';
+import { useState, type CSSProperties } from 'react';
+import { EASE_CINEMATIC } from '@/components/motion/tokens';
+import { cn } from '@/lib/cn';
+import { MAP, REGIONS, SOURCES, getRegion } from '@/lib/regions';
+
+/**
+ * The map is cropped to the inhabited part of the official 2048×2048 texture
+ * (the polar ice sheet above and open ocean below are left out).
+ */
+const CROP = { top: 430, bottom: 1880 };
+const CROP_H = CROP.bottom - CROP.top;
+/** Regions whose label sits above the pin, to avoid overlapping a neighbour sharing the spot. */
+const LABEL_ABOVE = new Set(['piltover']);
+
+/** Pin position as % of the cropped map. */
+const pos = (x: number, y: number) => ({
+  left: `${(x / MAP.size) * 100}%`,
+  top: `${((y - CROP.top) / CROP_H) * 100}%`,
+});
+
+interface WorldMapProps {
+  onOpenRegion: (id: string) => void;
+}
+
+/**
+ * Interactive world map on the official Runeterra map art. Pins sit at the official
+ * map positions. Clicking a pin glides the map towards it and opens a preview card
+ * with the region's art and opening lines; "자세히 보기" opens the full region archive.
+ */
+export function WorldMap({ onOpenRegion }: WorldMapProps) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = getRegion(selectedId);
+
+  // Zoom towards the selected pin (transform origin = pin position).
+  const origin = selected ? pos(selected.map.x, selected.map.y) : { left: '50%', top: '50%' };
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
+      <div className="relative overflow-hidden rounded-lg border border-border bg-bg-deep">
+        <motion.div
+          className="relative w-full"
+          style={{ aspectRatio: `${MAP.size} / ${CROP_H}`, transformOrigin: `${origin.left} ${origin.top}` }}
+          animate={{ scale: selected ? 1.45 : 1 }}
+          transition={{ duration: 1.1, ease: EASE_CINEMATIC }}
+        >
+          {/* Official map art, cropped: the square texture is shifted up by the crop offset */}
+          <img
+            src={MAP.image}
+            alt="룬테라 세계 지도"
+            draggable={false}
+            className="absolute left-0 w-full select-none"
+            style={{ top: `${(-CROP.top / CROP_H) * 100}%`, height: `${(MAP.size / CROP_H) * 100}%` }}
+          />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgb(var(--color-bg-deep)/0.85)_100%)]" />
+
+          {REGIONS.map((r) => {
+            const active = r.id === selectedId;
+            return (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => setSelectedId(active ? null : r.id)}
+                aria-pressed={active}
+                aria-label={`${r.name} 위치`}
+                style={{ ...pos(r.map.x, r.map.y), '--region': r.color } as CSSProperties}
+                className="group absolute -translate-x-1/2 -translate-y-1/2"
+              >
+                {/* Pulse */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    'absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] opacity-30 md:h-9 md:w-9',
+                    !selected && 'animate-ping',
+                  )}
+                  style={{ animationDuration: '2.4s' }}
+                />
+                {/* Pin */}
+                <span
+                  className={cn(
+                    'relative block h-3.5 w-3.5 rotate-45 border-2 border-bg-deep bg-[var(--region)] shadow-[0_0_14px_var(--region)] transition-transform duration-base md:h-4 md:w-4',
+                    active ? 'scale-150' : 'group-hover:scale-125',
+                  )}
+                />
+                {/* Label (Piltover and Zaun share one official pin: Piltover's label goes above) */}
+                <span
+                  className={cn(
+                    'pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap',
+                    LABEL_ABOVE.has(r.id) ? 'bottom-full mb-2' : 'top-full mt-2',
+                    'rounded-sm bg-bg/80 px-2 py-0.5 text-[11px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
+                    active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
+                  )}
+                >
+                  {r.name}
+                </span>
+              </button>
+            );
+          })}
+        </motion.div>
+
+        <p className="absolute bottom-2 right-3 text-[10px] text-text-muted">
+          지도 ·{' '}
+          <a href={SOURCES.map} target="_blank" rel="noreferrer" className="hover:text-text">
+            Riot Games 공식 룬테라 지도
+          </a>
+        </p>
+      </div>
+
+      {/* Preview panel */}
+      <div className="lg:min-h-full">
+        <AnimatePresence mode="wait" initial={false}>
+          {selected ? (
+            <motion.article
+              key={selected.id}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.45, ease: EASE_CINEMATIC }}
+              style={{ '--region': selected.color } as MotionStyle}
+              className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--region)_55%,transparent)] bg-surface"
+            >
+              {selected.image && (
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img src={selected.image} alt="" className="h-full w-full object-cover" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface to-transparent" />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(null)}
+                    aria-label="선택 해제"
+                    className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-text/20 bg-bg/60 text-text backdrop-blur-md hover:border-[var(--region)]"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+              <div className="space-y-3 p-5">
+                <p className="eyebrow" style={{ color: selected.color }}>
+                  {selected.nameEn}
+                </p>
+                <h3 className="text-heading-lg text-text">{selected.name}</h3>
+                <p className="line-clamp-5 text-body-sm text-text-secondary">{selected.overview[0]}</p>
+                <button
+                  type="button"
+                  onClick={() => onOpenRegion(selected.id)}
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--region)_55%,transparent)] px-3 py-1.5 text-caption font-medium text-[var(--region)] transition-colors hover:bg-[color-mix(in_srgb,var(--region)_15%,transparent)]"
+                >
+                  지역 자세히 보기 <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </motion.article>
+          ) : (
+            <motion.div
+              key="hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex h-full flex-col justify-center gap-4 rounded-lg border border-dashed border-border-strong bg-surface/40 p-6"
+            >
+              <p className="eyebrow">Select a Pin</p>
+              <p className="text-body-sm text-text-secondary">지도 위의 핀을 눌러 지역을 살펴보세요.</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {REGIONS.map((r) => (
+                  <li key={r.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(r.id)}
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-bg/40 px-2 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text"
+                    >
+                      <span className="h-2 w-2 rotate-45" style={{ background: r.color }} />
+                      {r.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

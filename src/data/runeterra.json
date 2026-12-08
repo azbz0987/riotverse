@@ -1,0 +1,2669 @@
+{
+  "sources": {
+    "universe": "https://universe.leagueoflegends.com/ko_KR",
+    "map": "https://map.leagueoflegends.com"
+  },
+  "map": {
+    "image": "https://map.leagueoflegends.com/assets/images/tiles/terrain_z1.jpg",
+    "size": 2048
+  },
+  "regions": [
+    {
+      "id": "demacia",
+      "name": "데마시아",
+      "nameEn": "Demacia",
+      "color": "#D9C894",
+      "map": {
+        "x": 596,
+        "y": 957
+      },
+      "overview": [
+        "명망 높은 역사의 군대를 지닌 강력하고 질서 잡힌 왕국, 데마시아의 백성들은 언제나 정의와 명예, 의무를 가장 고귀한 것으로 여기며 자국의 문화유산을 자랑스러워했다. 하지만 이런 고상한 신념에도 불구하고, 이 자급자족 국가는 최근 몇 세기 동안 점점 고립되어 가고 있었다.",
+        "이제 데마시아는 혼란에 빠졌다.",
+        "악몽 같은 룬 전쟁 이후 마법을 피하기 위한 피신처로 세워진 수도, 위대한 도시 데마시아는 마법의 힘을 약화하는 특이한 흰색 돌 페트리사이트의 수수께끼 위에 건설되었다. 바로 이곳에서 데마시아 왕가는 오랫동안 외딴 마을과 농지, 숲, 광물 자원이 풍부한 산지를 방어해 왔다.",
+        "하지만 자르반 3세의 갑작스러운 죽음으로 유일한 후계자로서 왕좌에 오른 왕자 자르반 4세를 귀족들은 여전히 인정하지 않고 있다.",
+        "불안의 시대가 도래하자 경비가 삼엄한 국경 너머에 사는 이들을 향한 의심은 점점 커지는 한편 과거의 여러 우방은 자국을 지키기 위해 다른 곳으로 눈을 돌리기 시작했다. 어떤 이들은 데마시아의 황금기가 이미 지났다고 수군거린다. 많은 이들의 생각처럼 데마시아인들이 변화하는 세상에 순응하지 않는 한 데마시아의 쇠락은 불 보듯 뻔했다.",
+        "땅의 모든 페트리사이트를 동원하더라도 데마시아의 자멸을 막지는 못할 것이다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/5b80fe8ddd3d935c3f258f3e145b8aed4b7460bf-1920x887.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/36c564338d66ac2000a3d6c091dd78c443230623.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/demacia/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 데마시아",
+          "description": "큰 꿈을 품은 두 어린 전사가 자신들의 영웅 가렌 크라운가드와 피오라 로렌트의 발자취를 좇아 데마시아의 훈련장으로 숨어듭니다.",
+          "url": "https://www.youtube.com/watch?v=V0tF0rzZQXI",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ee8f462dfa266e29262c8361ca3e2b6da96084ce-1920x1080.png?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "데마시아 북서쪽 바위투성이 산악 지대에 위치한 도시, 하이 실버미어",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3b37fbd9906411615fcf2e5f00b27bfd372cec12-1598x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "자르반 3세의 궁전, 여명의 성채",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/222c1bbe2432ad0e7b700a83f238358140d9fdb2-1581x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "세상을 떠난 데마시아 전사들의 희생을 기리는 용기의 전당",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/5b80fe8ddd3d935c3f258f3e145b8aed4b7460bf-1920x887.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "빛의 인도자 사원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/44e779f5334342c3f3bc1f303354fe4512ce6385-1916x1076.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아의 통치자들은 대광장에서 시민들의 환호를 받으며 임명됩니다",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e642b245f57dc2457f41c147a3ec9cd9a5fe4712-1795x1010.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아의 칼날부리",
+          "description": "높고 험준한 바위산에 서식하는 칼날부리는 탐욕스러운 포식자이지만, 이 생명체와 교감하는 극히 소수에게만 등을 내어준다고 합니다. 이 칼날부리 기수들은 데마시아 군대에 복무하며 적진을 정찰하고 교란합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7bd076861ced2ff22c56daaf45e5ba0f2240bfa3-835x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아의 칼날부리",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7e9982255171d0858a21e32ca17920c96f8f630a-1739x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "칼날부리 날개",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9e2ecfc4e3c5e8a39ebb3c4afb4a32ab719fca98-1739x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "칼날부리 기사",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/18c3942fb79e13ed22453416cf6c8dc4a259febd-1134x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "칼날부리 둥지로 비상",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/57b95ed4a3434ea68d1b15af58dd9dfc01d44eb4-1738x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "왕자 자르반 4세",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0c74c30df24708b7b3363e486c6828c20f9d8e43-656x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아 친위대",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/19a638eff3001cee256eeb0a2a23ff3ed59d371e-469x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아의 무기",
+          "description": "데마시아 예술 양식은 우아하면서도 단순하고 간결합니다. 무기와 갑옷 역시 지나치게 화려하게 장식하지 않습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e52159664be31087a01704e7178816dde219230b-986x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "정예군",
+          "description": "데마시아는 규모는 작지만 정예 부대로 이루어진 상비군을 두고 있습니다. 지휘관과 대장군은 앞장서서 부대를 이끌고, 병사들은 확고한 규율로 그 뒤를 따릅니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/69a1432ed46d98feb3208d0d0b1284a660627ad3-950x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "데마시아산 강철",
+          "description": "은 강철이나 룬 강철이라고도 불리는 이 합금은 룬테라 전역에서 귀한 재료로 여겨집니다. 데마시아의 대장장이들은 전투에서 마법을 막아낼 수 있도록 성수로 금속을 담금질한다는 소문이 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f9c94749b6678b6fa9ef5ca44bbde8ef0846f1ef-558x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "연장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9e9a25be7cfb587cdad4a4a2ff0c690553d94184-1010x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "최전방 전사와 근위대",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e822ba14d538d4a708dbfe83dda96d92474734fe-1792x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "데마시아 왕가",
+          "quote": {
+            "text": "바로 이곳에서 데마시아 왕가는 오랫동안 외딴 마을과 농지, 숲, 광물 자원이 풍부한 산지를 방어해 왔다.",
+            "source": {
+              "type": "region",
+              "id": "demacia"
+            }
+          }
+        },
+        {
+          "name": "귀족들",
+          "quote": {
+            "text": "유일한 후계자로서 왕좌에 오른 왕자 자르반 4세를 귀족들은 여전히 인정하지 않고 있다.",
+            "source": {
+              "type": "region",
+              "id": "demacia"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Fiora",
+        "Galio",
+        "Garen",
+        "JarvanIV",
+        "Kayle",
+        "Locke",
+        "Lucian",
+        "Lux",
+        "Morgana",
+        "Poppy",
+        "Quinn",
+        "Shyvana",
+        "Sona",
+        "Sylas",
+        "Vayne",
+        "XinZhao"
+      ]
+    },
+    {
+      "id": "noxus",
+      "name": "녹서스",
+      "nameEn": "Noxus",
+      "color": "#D2443A",
+      "map": {
+        "x": 1024,
+        "y": 851
+      },
+      "overview": [
+        "녹서스는 악명을 널리 떨치는 강력한 제국입니다. 다른 나라에 살고 있는 이들에게 녹서스는 폭력적이고 침략을 일삼는 위험한 나라이지만, 바깥에서 보이는 호전성을 잠시 접어 두고 안을 들여다보면 특이할 정도로 포용적인 사회를 발견할 수 있습니다. 이 나라에선 모든 국민의 강점과 재능을 존중하고 계발해 주기 때문입니다.",
+        "녹시이는 한때 사나운 야만 부족이었으나 현재 영토의 수도가 된 고대 도시를 파괴한 뒤 그곳에 자리 잡았습니다. 그 후, 이들은 사방에 도사린 위협적인 적들을 상대로 물러서는 일 없이 사납게 싸웠고 해를 거듭할수록 국경을 넓혀 갔습니다. 이러한 생존을 위한 투쟁 덕분에 현대의 녹서스에는 다른 무엇보다 힘이라는 가치를 숭상하는 자존심 강한 국민성이 형성되었습니다. 물론 여기서 말하는 힘이라는 가치는 매우 다양한 방식으로 드러날 수 있습니다.",
+        "녹서스에선 신분, 배경, 출신지, 재산에 관계없이 필요한 능력을 드러내 보일 수 있다면 누구든지 출셋길에 올라 권력을 차지하고 존경을 받을 수 있습니다. 특히 마법을 쓸 줄 아는 이들은 널리 존경받으며, 녹서스는 마법사를 적극적으로 찾아내고 그들의 특별한 재능을 연마시켜 녹서스 제국을 위해 활용합니다.",
+        "이같이 능력을 중시하는 풍조에도 불구하고 오래된 귀족 가문들은 아직 상당한 힘을 행사하고 있습니다. 어떤 사람들은 녹서스에 대한 가장 큰 위협이 적이 아닌 내부에서 나타날 것이라 두려워합니다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6310fe5db818f80b84ee784a746cc28ee1273e6b-1920x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/329c91313054076a869a6ceb95c995107320e334.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/noxus/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 녹서스",
+          "description": "어티스의 왕과 녹서스의 실력자. 오직 한 명만 살아남을 수 있습니다.",
+          "url": "https://www.youtube.com/watch?v=0Dy6b5GR4b0",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6310fe5db818f80b84ee784a746cc28ee1273e6b-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "녹서스에서 생존하기 | 개발자 일기",
+          "description": "Whren과 Ant in Oz가 룬테라에서 가장 혹독한 지역, 녹서스에 대해 이야기합니다.",
+          "url": "https://youtu.be/vjKz_oEcKOU",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/15bdbfc63250182da5e6e2bd12ac5b2291b8cd35-1920x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "역사의 층",
+          "description": "녹서스 중심부에 위치한 불멸의 요새는 녹서스 제국보다 훨씬 오랜 역사를 지니고 있습니다. 일설에 따르면 무서운 망령 모데카이저의 명령으로 건설되었다고 하며, 일부는 수 세기를 지나면서 완전히 파괴되었다가 복구되었습니다. 이 때문에 거리에는 여러 층이 형성되어 있고 몇몇 구역은 이제 지하에 존재하게 되었습니다. 해가 진 후에 감히 경호원 없이 이 거리를 걸으려는 사람은 거의 없습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3dc58dc70f017510447a49fd05a0e6ed83deefff-674x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "슈리마의 녹서스 주둔군",
+          "description": "슈리마 북부의 많은 항구와 도시는 자진해서 녹서스 제국에 동화되었습니다. 이들 정착지의 원주민들은 녹서스인 이웃들과 비교적 평화롭게 지내며, 식품 교환과 특혜 무역을 군사적 보호의 마땅한 대가로 여기고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/355a5e1a7319eab08e348d75fbcfb4979986cd21-1920x853.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "인생은 전쟁이다",
+          "description": "녹서스인들이 가장 존경하는 것은 힘이며, 강함을 유지하는 유일한 방법은 쉬지 않고 시험대에 오르는 것입니다. 그들은 서로 겨룰 기회 자체를 기쁘게 여기는데, 도전받지 않는 것은 곧 약해졌다는 뜻이며, 힘의 정점에 서 있다 할지라도 스스로를 도전에 내던지기 위한 새로운 방법을 쉬지 않고 모색하지 않으면 그 힘을 그리 오래 유지하지 못할 것이라고 생각하기 때문입니다. 녹서스인들이 존경하는 것은 육체적 힘이나 무술 실력에만 국한되지 않습니다. 정치, 공예, 무역, 마법 분야에서 전문성을 발휘하는 사람이라면 누구든지 더 강한 녹서스를 만드는 데 기여하게 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/fb300ca74eea40f058e348f4e376293f38b8b68d-1920x962.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "끝없는 갈등 상태",
+          "description": "녹서스는 호전적이고 팽창주의적인 제국으로서 새 영토를 정복하여 국경을 넓힐 기회를 언제나 엿보고 있습니다. 이를 위해 매번 폭력이 동원되는 것은 아닙니다. 사실 많은 나라들이 제국에 합류하면 보다 큰 안정과 안보를 누릴 수 있음을 알고 대장군 앞에 무릎을 꿇었습니다. 한편 녹서스에 저항하는 국가는 무참히 짓밟힙니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/52ec6cbffae67a9a693844dd3f7cc0d960557dca-1920x773.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "억압과 방어",
+          "description": "녹서스 도시의 특징은 인상적인 건축물, 밀실처럼 느껴지는 거리, 밖으로 화살을 쏠 수 있도록 구조를 갖춘 건물, 가파르게 경사진 벽, 거대한 관문입니다. 녹서스 도시들은 제국의 힘과 지배를 강조하며 철저한 방어가 가능합니다. 녹서스의 도시를 무력으로 차지하려는 적은 매번 전투와 저항을 경험하게 될 것입니다. 가장 보잘것없는 집조차도 요새처럼 지어졌기 때문이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3c614aeee79861717acea73ecaf74564ff87f168-1472x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c55222f630a5ddea4874e6faffb12cd65cb749f2-519x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/b824f0dbbab967b775a12053e3e5a912e5c3de5b-1920x653.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "동화 정책",
+          "description": "녹서스는 이웃 부족과 도시를 정복할 때, 정복당한 사람들에게 선택의 기회를 줍니다. 녹서스에게 충성을 맹세하고 가치를 평가받거나, 그냥 죽임을 당하거나 둘 중 하나죠. 어떤 속임수나 계략이 숨겨져 있는 건 아닙니다. 녹서스인들은 약속한 것은 지킵니다. 녹서스 방식을 받아들인 사람 중 상당수는 이전보다 훨씬 나은 삶을 살게 되죠. 하지만 무릎 꿇기를 거부한 사람들은 무자비하게 짓밟힙니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8bdb851c9cdfc43f1bf1775cbef7488db2736b70-1585x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "오랜 혈통, 새 혈통",
+          "description": "녹서스에서는 의지와 성공하고자 하는 욕망만 있다면 배경에 상관없이 누구나 출세할 수 있습니다. 이를 잘 보여주는 예로 군 지도자 다리우스는 밑바닥에서 시작해 녹서스 제국의 최고 권력을 지닌 지도층 중 한 명이 되었습니다. 이같이 능력을 중시하는 풍조에도 불구하고 오래된 귀족 가문들은 제국 심장부에서 아직 상당한 힘을 행사하고 있으며, 어떤 사람들은 녹서스에 대한 가장 큰 위협이 적이 아닌 내부에서 나타날 것이라 두려워합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/112c4b4e614cf56c054bf32f8dc565ae49eba5be-1669x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "용 사냥개",
+          "description": "용 사냥개는 늑대 크기의 날개 없는 육식 동물로서 녹서스 수도 북쪽의 산악 지대에 서식합니다. 무리 지어 사냥하는 습성이 있는 이 사나운 동물은 녹서스에서 군사 및 경비 용도로, 그리고 (위험하긴 하지만) 값비싼 반려동물로 매우 사랑받고 있습니다. 한 마리 이상의 용 사냥개를 소유한다는 것은 부와 권력의 상징입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/bf01fa227d245d7e78032db9b5ad494d467e42af-1669x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "녹서스와 마법",
+          "description": "녹서스인들은 일반적으로 마법을 무기고 안에 있는 또 다른 강력한 도구로 여깁니다. 마법을 쓸 줄 아는 이들은 널리 존경받으며, 녹서스는 마법사를 적극적으로 (심지어 국경 너머에서도) 찾아내고 그들의 특별한 재능을 연마시켜 녹서스 제국을 위해 활용합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/be6da1aaa258f31e33687d64a692aff94926e65a-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c735ad2e6eef76fef6b32b97c9bcf06bda3b65b7-1920x891.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "녹서스의 부대",
+          "description": "녹서스는 알려진 세계에서는 가장 큰 군대를 보유하고 있습니다. 이 군대는 트리파르 군단과 같은 엘리트 병력뿐만 아니라 수백 개의 국지화된 독자 부대로 구성되어 있습니다. 그들만의 대장, 원수, 대위가 이끄는 이들 부대는 각각이 유일무이하며 고유의 문화와 위계질서, 그리고 선호하는 전쟁 방식이 있습니다. 이 부대들은 훨씬 큰 군대의 일부로서 특정한 역할을 수행하는데, 최전선의 기습부대, 중보병대, 정찰대, 암살자, 기병대 등 그들의 기술에 가장 걸맞은 부대로서 싸웁니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6cc26f782bb07b36ba928c82cf23d9c2c4f29790-1920x939.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "힘의 다양성",
+          "description": "트리파르 군단 내에조차 획일적인 병사들의 모습은 찾아보기 힘듭니다. 녹서스는 전사들에게 전쟁을 수행하는 특정 방식에 맞출 것을 강요하기보다는 각 전사의 타고난 재능과 특기를 포용합니다. 이러한 특징은 녹서스인의 삶의 모든 면에서 드러나죠. 녹서스인은 각자가 잘하는 것을 찾아내어 제국을 더 강하게 만들기 위해 그 재능을 활용하는 방법을 찾아야 한다고 믿습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f1cf6bc8fdb9893bb6d494193047d9a80f156385-1639x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "트리파르 군단",
+          "description": "전투로 단련된 최정예 부대로서 녹서스 제국에서 가장 존경받는 트리파르 군단은 다리우스가 직접 이끕니다. 트리파르 군단의 병사들은 녹서스에서 가장 뛰어날 뿐만 아니라 충성심도 가장 강한 이들로서 제국과 제국의 지도자들에게 전적으로 헌신합니다. 그들의 갑옷은 무겁고 실용적이며 종종 흉갑에 세 개의 문양이 새겨져 있는데, 이는 힘의 세 가지 원칙이며 스웨인 대장군의 통치 의회의 이름이기도 한 트리파릭스를 상징하는 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9146fa476cb2d7c385e0673e0d92ea2f72fa4e65-1565x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "녹서스의 무기",
+          "description": "녹서스의 대장간에서는 병사들에게 지급할 엄청난 수의 검과 도끼, 그리고 갑옷을 생산해내느라 열기가 식을 틈이 없습니다. 녹서스 제국은 형태보다는 기능을 중시하므로 무기의 디자인에 추가 용도가 반영된 경우가 많은데, 이를테면 올라탄 적을 떨어뜨리기 위해 갈고리 모양의 손잡이를 다는 식이죠. 최근 녹서스에서는 자운의 화학공학과 미정제 흑색화약 무기를 가지고 실험을 시작했으나, 그 결과들은 다소 엇갈리는 것으로서 때로는 적에게만큼이나 아군에게도 치명적입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5379ce49b0e34b45a56fccb6f3a7ead93aa0cefb-1920x960.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "녹서스의 방어구",
+          "description": "녹서스에서 만들어지는 무기, 도구, 기계는 제국의 건축물이나 복장에서 알 수 있듯이 미적인 부분에는 신경 쓰지 않는 경향이 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/904d020ff0624a25e83599477a6ddfb9ae16d7e9-502x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "다리우스의 도끼",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/94aceac9bccad2fb81082144360700d9b1a935fe-603x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "워메이슨",
+          "description": "워메이슨은 지략이 풍부한 정찰병이자 기술자이며 전사이기도 합니다. 그들은 도로, 다리, 방어시설을 설계하고 건설 과정을 감독합니다. 보통 녹서스의 확장을 알리는 첫 조짐은 행군하는 군대가 아니라 침입 가능한 경로를 찾아 적의 영토를 홀로 정찰하는 워메이슨입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6e6c916402b21b025857563be2f5b707bed822d0-955x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바실리스크",
+          "description": "남쪽 정글의 파충류 괴물 바실리스크는 거대한 크기로 자라는 맹수입니다. 바실리스크의 새끼는 탈것으로 소중하게 여겨지며, 바실리스크의 돌격을 견딜 수 있는 이는 많지 않습니다. 이후 기수가 통제하기 어려울 정도로 크게 자란 바실리스크는 짐을 운반하는 데 쓰이고, 때로는 포위한 도시의 벽을 때려 부수기 위한 생체 공성 망치로 사용되기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/94d13066d349471e382286fd87eabe8995c73bd4-1920x1073.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "오래된 귀족 가문",
+          "quote": {
+            "text": "이같이 능력을 중시하는 풍조에도 불구하고 오래된 귀족 가문들은 아직 상당한 힘을 행사하고 있습니다.",
+            "source": {
+              "type": "region",
+              "id": "noxus"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Ambessa",
+        "Briar",
+        "Cassiopeia",
+        "Darius",
+        "Draven",
+        "Katarina",
+        "Kled",
+        "Leblanc",
+        "Mel",
+        "Mordekaiser",
+        "Rell",
+        "Riven",
+        "Samira",
+        "Sion",
+        "Swain",
+        "Talon",
+        "Vladimir"
+      ]
+    },
+    {
+      "id": "ionia",
+      "name": "아이오니아",
+      "nameEn": "Ionia",
+      "color": "#E88FB5",
+      "map": {
+        "x": 1563,
+        "y": 792
+      },
+      "overview": [
+        "험난한 바다로 둘러싸인 아이오니아는 최초의 땅이라 불리는 거대한 군도에 흩어져 있는 여러 지방의 연합입니다. 아이오니아 문화는 오랫동안 모든 것의 균형을 추구해 왔기 때문에 물질 세계와 영혼 세계의 경계가 얇으며, 야생 숲과 산중에서는 그 경향이 더욱 두드러집니다.",
+        "변덕스러운 마법과 위험하고 신비로운 생물로 가득한 곳이지만 아이오니아인들은 수백 년간 번성했습니다. 전사 수도원, 지방 민병대, 아이오니아의 특수한 지형은 외세 침략을 막기에 충분했습니다.",
+        "그러나 12년 전 녹서스가 최초의 땅을 침략했을 때 모든 것이 바뀌었습니다. 제국의 군대가 끊임없이 아이오니아를 공격했고, 아이오니아는 몇 년 뒤 큰 희생을 치르고 나서야 이들을 몰아낼 수 있었습니다.",
+        "현재 아이오니아는 불안정한 평화 속에 자리 잡고 있습니다. 전쟁은 각 지역 사이에 분열을 가져왔습니다. 쇼진 수도원, 킨코우 결사단 등은 과거의 고립된 평화로 돌아가 목가적 전통을 유지하고자 합니다. 반면 나보리 형제단이나 그림자단과 같은 급진적 집단은 아이오니아의 마법을 무기화해 녹서스에 복수할 단일 국가를 세워야 한다고 주장합니다.",
+        "누구도 이 불안한 균형에 섣불리 손대려 하지 않지만, 아이오니아의 운명이 서서히 움직이고 있음을 '모두'가 느끼고 있습니다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/1691574092da433ea3a4c896c96f8c87d5f7e45a-1920x888.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/a9b6b551e2589189615eb4f7d56a17862ff3a882.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/ionia/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 아이오니아",
+          "description": "아이오니아가 외부로부터 위협을 받을 때, 아칼리는 자신의 방식으로 균형을 수호합니다.",
+          "url": "https://www.youtube.com/watch?v=jt14VPA69cI",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/0bc51130c3f71f867b8b4e35e6f68eac69b16e40-1295x729.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아이오니아의 삶 | 개발자 일기",
+          "description": "Boogergames와 WAAARGHbobo가 마법으로 충만했으나 녹서스 침공으로 분열된 아이오니아를 탐험합니다.",
+          "url": "https://youtu.be/RDhfXct4bE0",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d02f8eb694965633cdfbfe16a70d581a76e4b302-1920x864.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "최초의 땅",
+          "description": "마법은 주민, 역사, 땅의 대부분에 이르기까지 아이오니아의 요소요소에 스며들어 있습니다. 아직도 탐험하고 발견해야 할 것들이 많이 남아 있는 이곳에서 삶의 모든 요소는 균형을 이루며 공존합니다. 이 광활한 대륙을 고향이라 일컫는 사람들은 룬테라의 다른 종족들보다 훨씬 오래된 다양한 부족 및 서식지와 두루 조화를 이루기 위해 노력합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e8a24e6e60fe602dae0b9211b58465ec689a8d03-1920x737.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "더불어 사는 삶",
+          "description": "아이오니아의 여러 지방에 거주하는 사람들은 스스로를 자연 세계의 일부로 여기고 있으며, 온갖 기상천외한 동식물군과 더불어 살아가는 삶의 방식에 적응했습니다. 이렇듯 자연과 밀착된 삶의 형태가 외부인들에게는 다소 이상해 보일 수도 있지만, 이러한 상호의존성이야말로 땅과 거주민들이 수 세대 동안 함께 번영할 수 있었던 비결입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d02f8eb694965633cdfbfe16a70d581a76e4b302-1920x864.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "추앙받는 유구한 역사",
+          "description": "아이오니아는 다른 어떤 지역에 비하여도 단연 가장 오래되고 풍부한 역사를 자랑합니다. 실제로 산간벽지의 풍광에는 수 세기 전 일어났던 큰 전쟁의 흔적이 아직도 여기저기에 고스란히 남아 있습니다. 그러나 아이오니아 사람들은 폐허를 걷어내는 대신 남겨져 있는 그대로 기리는 편을 선택했습니다. 더 이상 그것이 의미하는 바를 이해하지 못하더라도 말이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3345032f09b6067031320bcb39526f3912ebbeb5-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "대수도원",
+          "description": "아이오니아는 갖가지 독특한 무술의 발원지이지만, 이렇다 할 군사 제도는 없습니다. 오히려 다양한 전투 방식이 오랜 세월에 걸쳐 숭상받으며 조심스럽게 전승되어 온 각각의 고유한 철학을 따르는 식입니다. 북동부 산악지대의 히라나 대수도원은 오랫동안 영혼 세계와 자아의 연결을 더욱 잘 이해하고자 하는 이들을 위한 성지였습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/72ad1322d9a8b12047f23f9f7d344de6735e54fc-1920x1079.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "자연과 어우러진 건축",
+          "description": "아이오니아 건축의 특징은 자연스러운 흐름과 우아함으로서, 이 땅이 지닌 천상의 아름다움을 반영하고자 하는 노력의 산물입니다. 웅장하고 개방된 공간들 덕분에 원래 존재하던 주변 환경과의 단절감이 없습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f07ae98b4a055e8cf297a41cfc852a4c1c9a7c71-1920x1029.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "나보리의 플레시디엄",
+          "description": "대륙 한복판에 위치한 플레시디엄은 아이오니아에서 가장 신성한 장소 중 하나입니다. 많은 이들이 명문 학교에서 수학하거나 야생의 마법 정원에서 명상하기 위해 이곳으로 여행을 오곤 했습니다. 바로 이 때문에 플레시디엄이 녹서스의 침략군에게 매력적인 공격 목표가 되었을 것입니다...",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5b2f763df14096727e8b38405392126034ab9899-1920x888.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "위대한 저항",
+          "description": "아이오니아 인들이 적 녹서스에 대항해 마침내 무기를 들게 된 것은 플레시디엄에서였습니다. 그러나 그날의 승리에 대한 대가가 너무나 컸으므로, 이제 어떤 사람들은 그 당시 맞서 싸운 것이 과연 옳은 결정이었는지 자문하고 있습니다. 아이오니아의 조화로운 균형이 영원히 깨진 채로 회복되지 않을 수도 있기 때문이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2ac800dc33ba35196a61cddb5c6cf8ecae24b155-1189x755.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바스타야",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/436d62b38f970160b1cd9a67709f6855cd501b00-1920x849.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "주택 내부",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e4e6838cee9575c955f4da0df48fe57bdbbde09c-810x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아이오니아 보도",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2af83a5d78e2082e89c0e3ef213d7d0dee0740be-1440x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "절벽 사원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9b49339ee5babd372d30a22684a9b02cc171317a-609x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마을 시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2e007fb236af9f3b91af54a8d8cc642d8e515299-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e0a08a7654a71dd48f624fe7ea2ec189e42af5cf-1917x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "시의 무지개 협곡",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/06b68528c3080d7c882118dd8125655cfd000e76-1920x812.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "루온-콘",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/553df8675b48d321dcb2a072fbfbdb1fa24ba1ae-1764x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "연안 지역",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7167be57432556be8170a582c09dae87c0e0251e-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마을 시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2e007fb236af9f3b91af54a8d8cc642d8e515299-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아이오니아 농장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/be226cc46fc8c540058cc7dd22265327106fbc83-1832x837.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "숲속 시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/32e13bdc6ee2c23376d5643c0810b9235b2cd8b0-832x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "용의 둥지",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/b6046643559a7858083ce2a1f2d9ea8cb1e6a9ba-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "빛나는 백합 호수",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0485b2eb8a1d211826dc4205b9b9aaeadd649e59-835x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아치",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/788f84870e4fb785bcfe2b642b2323932bad93ee-1728x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "주택 건설",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2afb0906f0b52d47b2a2160d9f831b748d894e40-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "킨코우 결사단",
+          "description": "킨코우 결사단은 아이오니아의 성스러운 균형을 유지하기 위해 자발적으로 나선 수호자 집단입니다. 결사단에 충성을 다하는 수련생들은 룬테라와 영혼 세계를 오가며 갈등을 중재하고, 필요하다면 무력을 사용해 개입합니다. 녹서스와 아이오니아가 전쟁을 벌이던 시기, 한때 결사단의 일원이었던 제드에 의해 고대 사원으로부터 쫓겨났습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6e96758b6430e1d21bc160e829931e62f9e6dca2-2585x736.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "과일상",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5b430c051d1c5f2c02ef75d3041234f3c2ecbfb4-810x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "인종의 다양성",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e35c2bc44cd1f6d7ae51b8af76a5a4842ab3824a-1728x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "잡화상",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/33c28eb1bd81a97572d2953ec1412fe32e9f3602-963x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "쇼진 수도원 · 킨코우 결사단",
+          "quote": {
+            "text": "쇼진 수도원, 킨코우 결사단 등은 과거의 고립된 평화로 돌아가 목가적 전통을 유지하고자 합니다.",
+            "source": {
+              "type": "region",
+              "id": "ionia"
+            }
+          }
+        },
+        {
+          "name": "나보리 형제단 · 그림자단",
+          "quote": {
+            "text": "나보리 형제단이나 그림자단과 같은 급진적 집단은 아이오니아의 마법을 무기화해 녹서스에 복수할 단일 국가를 세워야 한다고 주장합니다.",
+            "source": {
+              "type": "region",
+              "id": "ionia"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Ahri",
+        "Akali",
+        "Hwei",
+        "Irelia",
+        "Ivern",
+        "Jhin",
+        "Karma",
+        "Kayn",
+        "Kennen",
+        "LeeSin",
+        "Lillia",
+        "MasterYi",
+        "Rakan",
+        "Sett",
+        "Shen",
+        "Syndra",
+        "Varus",
+        "MonkeyKing",
+        "Xayah",
+        "Yasuo",
+        "Yone",
+        "Yunara",
+        "Zed"
+      ]
+    },
+    {
+      "id": "piltover",
+      "name": "필트오버",
+      "nameEn": "Piltover",
+      "color": "#D99A4E",
+      "map": {
+        "x": 1202,
+        "y": 1133
+      },
+      "overview": [
+        "필트오버는 번영을 누리는 진보적인 도시로, 갈수록 그 영향력이 증대해가고 있다. 이곳은 발로란의 문화적 중심지로, 예술과 기술, 상업과 혁신이 서로 맞물리며 발전해나가는 장소이기도 하다. 필트오버의 저력은 군사력이 아니라 상업의 활력과 진취적인 사고에서 나온다. 바다가 내려다보이는 자운 위의 절벽에 자리잡은 필트오버에는 거대한 수문으로 배들이 수없이 드나들며 전세계에서 상품을 실어나른다. 이렇게 교역으로 쌓아올린 부 덕분에 필트오버는 유례없는 호황과 성장을 누려왔다. 필트오버는 예나 지금이나 끊임없이 스스로를 혁신하는 도시로, 이곳에서라면 부를 이루고 꿈을 실현할 수 있다. 새롭게 떠오르는 기업 집단들은 엉뚱한 예술, 기발한 마법공학, 그들의 재력을 기념할 건축 등 다양한 분야에서 가장 놀라운 시도들을 후원하고 성장시킨다. 또한, 최근 급성장하기 시작한 마법공학 분야에 전에 없이 많은 혁신가들이 뛰어들고 있어, 필트오버는 현재 전세계에서 가장 뛰어난 장인들을 자석처럼 끌어들이고 있다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6c77423961def6e3a82d9a36545782f1a06386e0-4681x2114.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/2b8b859578a41fc8a9272dacc0bdd6405a248c10.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/piltover/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 필트오버와 자운",
+          "description": "하이머딩거는 징크스가 훔쳐간 최신 마법공학 발명품을 되찾는 어려운 임무를 위해 풋내기 수습생을 진보의 도시와 그 아래 지하 세계로 보냅니다.",
+          "url": "https://www.youtube.com/watch?v=mq3_876lnTw",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6c77423961def6e3a82d9a36545782f1a06386e0-4681x2114.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "진델로의 '미지의 룬테라'",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/3f39c550d19ef1db58bcbdc879c872d2c1674e96-1920x1078.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "필트오버에서 가장 안전한 은행, 천공의 금고",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6c8650cd2b140e86ae2fdc7ab534b5d6bf9ec44b-1920x1004.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "필트오버 재무부",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4965708f72b7dd5ec6d909099faf25fdcf45b9da-536x1052.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "필트오버 재무부로 이어지는 항성의 길",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8246af537c83776ee803108cecf99612a2175deb-1920x867.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "무역과 진보",
+          "description": "고대 도시 자운은 슈리마 북부의 교역소였지만, 삼천 년 후 필트오버에 수문이 건설되면서 더욱 번영하게 되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/424d067e9e99e079462dc8067bd6c1c8bb1097b2-1920x839.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "태양 관문",
+          "description": "이 수문이 건설되면서 필트오버는 발로란과 슈리마 사이의 상업 무역 중심지로 거듭났으며, 도시의 통치자들에게 막대한 부를 가져다주었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a8c26270e292331d2826811fb464225d8edb6705-1037x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "시계학 협회 공방",
+          "description": "부자들은 발명가들이 공방에서 마법공학을 연구할 수 있도록 후원합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7a12e95392eb5446a9224e044e4c0c45b8cfb850-1920x711.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "공방",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/335fffb86e24d3d136c9aaf5d31ff08a96ecdd1f-1793x1046.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "발로란에 미치는 영향",
+          "description": "무역은 필트오버의 생명줄입니다. 필트오버는 동서를 잇는 주요 항로를 차지하면서 막대한 부를 쌓아 왔습니다. 그 덕에 군대와 공급 물자가 비교적 쉽게 발로란 전역을 이동할 수 있게 되면서 녹서스 제국이 빠르게 확장되었고, 이는 빌지워터의 번영에도 보탬이 되었습니다. 필트오버를 오가는 배를 먹잇감으로 삼는 해적과 약탈자들에게 빌지워터가 좋은 안식처였기 때문이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/529e35506fb3f3889bed61f30a69789c3385ec1f-1920x939.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "블루윈드 궁",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/505aeb5c36bdc9fa51c4c3482696b40f9edcd3a2-1920x1064.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "경이로운 구조물",
+          "description": "세련된 대리석과 청동 격자, 반짝이는 유리로 이루어진 필트오버의 새로운 건축물은 깎아낸 돌과 자연 건조한 목재로 만든 오래된 건물과 고풍스운 조화를 이룹니다. 세로로 상감하여 금과 은으로 세공한 탑은 맑은 하늘까지 닿아 있습니다. 아치 모양의 다리는 절벽 사이의 깊은 골짜기를 가로지르죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7a05cbbf68e494dd72d22e4597608e3a8632ffcb-896x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "부와 지위",
+          "description": "상업 건물 입구는 놀라울 정도로 정교한 모습입니다. 마법공학이 사용되기 전에 건설된 주택조차도 정교하고 섬세하게 장식되어 필트오버는 황금이 넘쳐나는 도시라는 인상을 더욱 심어줍니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4d91026e2d26f93adec85ebbb1df7ec044d45fa0-843x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "에클라브야의 마법공학 활",
+          "description": "이 활에 장착된 마법공학 코일의 힘은 매우 강력하여 냉각 단조된 강철조차 꿰뚫을 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/409f73b3160251b1e72f162081f0df7357007441-1101x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아틀라스 건틀릿",
+          "description": "굉장히 희귀하고 강력한 마법공학 증강체는 착용자의 근력과 손재주를 크게 향상시킵니다. 사용할수록 골격이 손상되지만, 그 수요는 줄지 않고 있죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/4534a991503ea99095e2e89bb15b858ee32f9b6c-1424x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "필트오버의 기술력",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8f3cbce5561bfabc63c37629f672dd4d86827776-1196x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "비쉬라의 마법공학 칼리버",
+          "description": "원래 필트오버 보안관을 위해 제작되었던 마법공학 동력 무기였지만 너무 위험하여 설계도가 봉인되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6e4504c90f5ec1c95dd39d1d41e7d98da7c041cc-1920x624.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학 큐브 배터리",
+          "description": "오딘 계곡의 수정 파편을 사용한 육면체 배열 기술을 통해 최초로 수정 동력을 휴대할 수 있는 형태로 저장하고자 했습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/17772fa92f4cceb85125cfac5a6f158ef7ecd42b-874x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학",
+          "description": "마법공학은 마법과 기술을 결합한 신흥 분야입니다. 태어날 때부터 마법에 적성을 가진 소수만이 아니라 누구든지 마법공학으로 만든 정교한 장치를 사용할 수 있습니다. 마법공학은 매우 희귀한 수정에 내재한 마법의 힘을 이용하며, 이 힘은 사용하는 사람의 상상력만큼이나 무궁무진합니다. 기계에 동력을 공급하는 것부터 가장 단단한 강철을 절단할 수 있는 광선을 쏘는 것까지 여러 가지 놀라운 일이 가능하죠. 마법공학 제작 과정은 철저히 비밀에 부쳐지고 있으며, 모든 기능장은 자기만의 방식으로 작업합니다. 모든 마법공학 장치는 세상에 하나밖에 없는 귀중한 물건인 셈입니다. 하나하나 맞춤으로 제작되며 완성하는 데 수년이 걸리기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/d6e1ea86cef1a4de4e10720a2d0883ae05a5d697-1920x885.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "원반 바이크",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/fffafdb49b6bc17086c6c7c1f004a27a47f8beef-485x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "상인 연합 인장",
+          "description": "필트오버의 상인 연합은 각자의 주택, 공방, 교역품, 창고, 발명품, 상표 및 사업장을 구분할 수 있도록 고유한 인장을 가지고 있습니다. 각 인장의 의미와 해석은 매우 다양하며, 일부는 명확하지만 모호한 것도 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6e03e184735fb8cd22a88063144a4b79b364d4fd-1763x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "찬란한 진보의 도시",
+          "description": "필트오버에서 가장 부유한 거리의 조명으로 사용되는 이 등은 어둠뿐 아니라 자운의 잿빛 대기 속에서도 빛을 낼 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/f92fc78b178b9711202fca862a87d56092127e81-1080x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학 총",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/13583c0484e4d0c646424fc2c835957a50c0b814-1728x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "공기 도관 전선",
+          "description": "상업지구 건물 간에 봉인된 메시지를 주고받기 위해 사용되며, 도시 전체에 거미줄처럼 얽혀 있는 복잡한 진공관을 통해 필트오버 어디에서나 매우 빠르게 통신할 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/70d3441cdb579b7c769d651b26d944889e9f7885-1070x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도시 주민",
+          "description": "필트오버 시민들은 국제적인 도시 분위기만큼 각양각색이지만 공통된 특징을 가지고 있습니다. 독립적이고 공짜를 바라지 않으며 언제나 노력한다는 것이죠. 이들은 외부인의 간섭을 싫어하고 필트오버의 번영을 지속하려면 개방된 자유 시장이 반드시 필요하다고 생각합니다. 필트오버의 살롱에서는 유행이 빠르게 탄생했다가 사라지며 대부분의 취향은 격식 있고 기능적인 면에 치우치는 경향이 있지만, 부를 과시하면서 고상한 취향과 상식의 한계를 확장하는 사람들도 존재합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/1e66722bc3b5b5aea6de1593cd3d4e57728cf67f-1041x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "야고 메다르다",
+          "description": "메다르다 가문의 현 가주, 야고 메다르다는 필트오버 전역에서 엄청난 존경을 받으며 막대한 영향력을 행사합니다. 야고는 부친의 피스톤 특허에서 나오는 수익으로 현재 마법공학으로 태양 관문의 개폐 속도를 가속하는 연구에 자금을 지원하고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/bbed115b12edb23a8c8af77f8883e3f9fe82d558-789x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "보안관",
+          "description": "필트오버에서 보안관은 법의 질서를 유지하는 임무를 맡은 사람들입니다. 이 조직은 교역세 및 상인 연합이 납부하는 '자발적인' 기부금으로 보안관들의 제복과 장비를 마련합니다. 이 기부 물품의 대다수를 차지하는 것은 특수 무기나 각종 장치와 같은 독특한 마법공학 장치입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/95bde7673e26b1e697e03b742848f8f354d75793-789x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바이도 비올란테",
+          "description": "코빈 레벡의 제자였던 바이도는 수많은 작업을 동시에 진행하지만, 그에게 가장 중요한 작업은 그의 유명한 작품인 아틀라스 건틀릿의 에너지 출력을 안정시키는 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/349b28338b0929429f67a25fd574b268902ab384-789x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [],
+      "champions": [
+        "Caitlyn",
+        "Camille",
+        "Ezreal",
+        "Heimerdinger",
+        "Jayce",
+        "Orianna",
+        "Seraphine",
+        "Vi"
+      ]
+    },
+    {
+      "id": "zaun",
+      "name": "자운",
+      "nameEn": "Zaun",
+      "color": "#52C98C",
+      "map": {
+        "x": 1234,
+        "y": 1133
+      },
+      "overview": [
+        "자운은 필트오버를 관통하는 깊은 계곡과 골짜기 밑에 자리잡은 거대한 지하도시이다. 그나마 이 밑까지 닿는 희미한 빛도 얼기설기 녹슨 배관에서 나오는 매연에 흐려지고 공업 시설물을 덮은 스테인드글라스에 반사되어 색색으로 물든다. 자운과 필트오버는 원래 한 도시였고, 갈라선 지금도 공생 관계를 유지하고 있다. 자운은 번성하는 도시로, 언제나 스모그 가득한 어스름에 덮여있지만 주민들은 활기차며 문화는 융성하다. 필트오버의 풍족함 덕분에 자운도 마치 땅 위에 있는 도시의 어두운 거울상처럼 함께 발전할 수 있었다. 필트오버로 들어오는 상품들의 상당 부분이 자운의 암시장으로 흘러들며, 필트오버의 규제가 너무 갑갑하다고 생각하는 마법공학 연구자들은 모든 것이 허용되는 자운으로 와 위험한 연구를 진행하기도 한다. 불안정한 기술과 탐욕에 찬 산업을 제한 없이 개발하고 발전시켰기 때문에 자운 전역은 공해에 찌든 위험한 지역이 되었고, 지대가 낮은 곳에는 독성 물질이 가득 흘러 괴어 있다. 인간이란 이런 곳에서조차 살아남아 번성할 방법을 찾아내고야 마는 것이다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/56d6fa8581379d60cc17951edbe3d686e52bf51b-1730x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/7feffff28f5a4df3f58438b83d4553b37ae647e0.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/zaun/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 필트오버와 자운",
+          "description": "하이머딩거는 징크스가 훔쳐간 최신 마법공학 발명품을 되찾는 어려운 임무를 위해 풋내기 수습생을 진보의 도시와 그 아래 지하 세계로 보냅니다.",
+          "url": "https://www.youtube.com/watch?v=mq3_876lnTw",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6c77423961def6e3a82d9a36545782f1a06386e0-4681x2114.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "필트오버로 솟아오른 마법기계공학 대학의 탑",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6f32e7187bacff3654d196d1b0e77d12b8edb92a-824x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "뒷골목의 마법공학 거래",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/84d22902356e7b69fec7dba23703f3a51ed97410-1920x975.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "아래의 시머 바로 들어갈 수 있는 브리더 역",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/d7858e6a65fed5e14321604dbde4f144640bd795-1920x1067.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "필트오버와 자운의 경계에서 성업 중인 경계 구역 시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/3b6df4047902ac8960f128d24b9f7c62051cb77f-1920x1057.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "활기가 넘치는 자운 거리",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/3f3708fe140c004ce8b41ee1be7033e3911d5c46-1730x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "지하동굴",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8c9d3e24d072183bda406ff84d7c2b93b0b3d213-743x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "중간층",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/d241029d1e9ed784ac3b3adfd866e879022065f7-743x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "최상층",
+          "description": "자운의 상층부는 필트오버의 하층 구역에 맞닿아 있습니다. 이곳의 건물들은 두 도시가 섞일 수 없다는 듯 이질적인 분위기를 자아냅니다. 자운의 부호들은 이곳에서 물건을 사고 식사를 하며 하층부에서 가져온 상품과 보급품을 거래합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/4cc76adea39a5792d523e3516c1b2cefa7bbaf3b-743x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학압식 사설 하강기",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/664a73ab476e5f5da7c1df8db0691f36dbb49a3d-746x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학압식 공공 하강기",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/c687c6c593d8277b09bc95f19851453d5acdc21a-753x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "강철과 유리의 도시",
+          "description": "자운의 구조물 대부분은 격자 구조로 이루어져 있으며 여기에 사용되는 철제는 펄펄 끓는 주조 공장에서 만들거나 상층부에서 버린 폐기물을 수거해 사용합니다. 볼트와 리벳은 썩 기능적이진 않지만, 스모그를 뚫고 하늘로 치솟은 자운인들의 건축물은 아름다운 장관을 이룹니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/54fe8ac32c74bb2ae488d24f918f83b9daaf894e-1526x1050.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "지하동굴 고아들",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/fe1014b05f5efd2c3aa71f4a0778634258714cd5-800x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "기계공",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/bb3c4463c5ba7409a00ca86616447616444b0eaf-712x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "화공 펑크족",
+          "description": "골칫거리인 자운의 조직 대다수는 자운의 하층부에서 활동하고 있지만, 조직원들은 자운뿐만 아니라 필트오버의 모든 지역으로부터 유입됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/54c3a3d5d9fe63f415e24c34baf64cd5e5e99a01-1920x477.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "화학공학 연구원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/63effd5155b2b19b5e6d9c6524c9f3924ac38e65-817x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "최상층 주민",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/72ce151d8107e970db43eff30b97af29f9eff38c-689x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "시머 밀수꾼",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/d928ffc4b85108f63c5aece529c25707878325c8-727x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "최상층 수행원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/e90250f7efebb28e4c52891c7d9766f0327bd666-832x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "암살자 용병",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7b7ddccaf0e9aef20da333f419e048d8a524c738-1637x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "괴수단",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/66b8d012bfe1401a0408a208748bd7480034d8f0-582x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "지하동굴 채집꾼",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8065b03818b37a93b8e0402dbffdfac25f90d93d-835x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "잿빛 헬멧이 달린 호흡 장치",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/2af87e254427c106148316fcfd3081f47710ebf3-753x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "원예상",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/5d61653c8fc3241650c79911654294933be1f5e9-622x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "벨베틴 르네어 남작",
+          "description": "필트오버와 여러 사업 관계를 맺고 있는 화공 남작, 르네어는 주로 로봇 기술 연구에 관여하고 있습니다. 죽어가는 육체를 되살리기 위해 마법공학 인공 신체에 머리를 이식했죠. 유체조와 오일을 교체하고 수혈을 받기 위해 주기적으로 필트오버에 방문합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/0304f92e4a41c1b140485b0cfa68e0383bb5cff5-644x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "화공 남작",
+          "description": "자운의 화공 남작들은 서로간의 느슨한 동맹관계를 유지하고 있습니다. 화공 남작들과 이들의 조직원들은 도시가 혼란에 빠지지 않도록 각 지역을 지배합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/fc19b5b9f9c3b2a14b55bf0d2c9b98bb6eebf6e9-1241x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "웬처 스핀들로 남작",
+          "description": "한때 하급 장교였던 스핀들로 남작은 그의 상사를 살해하고 조직을 차지했습니다. 전기 충격봉으로 무장한 그는 살인과 폭력을 거래의 도구로 여기는 무자비한 인물입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/41570627dd20d2a9581e36b38264d365ef329528-672x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "사이타 타케다 남작",
+          "description": "타케다 남작은 다른 화공 남작들을 대놓고 업신여기는 인물입니다. 머나먼 이국에서 추방당한 전사 계급의 혈통을 주장하는 그는 자신이 지배하는 지역과 사업을 초월한 야망을 가지고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/503e78a76640f7c4394b8fd826909fb12e16f637-719x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "페트로크 그라임 남작",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/4a96da785e92276e9104adb4ee9be0a1039d438a-636x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "배관 청소부",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ef42901518593ec6d959117c84b8fd624379bd05-661x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "유독 가스 정화 장치",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/66d738bc75a2db9c2e333a6f8fd2d6929d87264d-973x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "마법공학 소총",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6e89a08b3d3732526de149cf95cb19c4754a84eb-1920x702.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "재사용 가능한 기계 식도",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a9bd1ac02cf34a9d3adb9494af77efafc5f04445-1299x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "화학공학",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/609ed0dca84011b430d72e61c88a86154b07ed41-1309x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "강화 외골격",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/68e405cb390a4ad556a25a4dbea1947b90a2a757-1046x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [],
+      "champions": [
+        "Blitzcrank",
+        "DrMundo",
+        "Ekko",
+        "Janna",
+        "Jinx",
+        "Renata",
+        "Singed",
+        "Twitch",
+        "Urgot",
+        "Viktor",
+        "Warwick",
+        "Zac",
+        "Ziggs",
+        "Zeri"
+      ]
+    },
+    {
+      "id": "freljord",
+      "name": "프렐요드",
+      "nameEn": "Freljord",
+      "color": "#86CDF2",
+      "map": {
+        "x": 673,
+        "y": 739
+      },
+      "overview": [
+        "프렐요드는 혹독하고 가차 없는 기후의 땅입니다. 이곳 주민들은 태어날 때부터 전사이며, 극악의 환경 속에서 살아남아야 합니다.",
+        "긍지와 독립심이 대단한 이곳 사람들은 발로란 전역의 이웃들로부터 질서 없고, 거칠고, '야만적'이라 불리곤 합니다. 그러나 이것은 프렐요드의 문화를 창조한 고대 전통을 이해하지 못한 데서 생긴 편견입니다. 수천 년 전, 세 자매 아바로사, 세릴다, 리산드라 사이의 동맹이 룬테라 전체를 소리 없이 위협한 전쟁으로 인해 깨졌습니다. 이로 인해 북쪽 땅은 혼돈과 끝날 줄 모르는 겨울에 잠식되었습니다. 이제는 혹독한 불과 얼음에 영향을 받지 않는 특출난 필멸자들만이 프렐요드를 이끌 운명, 혹은 자격이 있다고 여겨집니다.",
+        "서리방패의 부단한 노력에도 불구하고 고대 신들과 수수께끼의 설인, 잠들지 못하는 정령 주술사의 신화와 전설은 사라지지 않았습니다. 겨울 발톱 부족 약탈자들은 남쪽으로 데마시아, 동쪽으로 녹서스의 국경을 침범하며 해가 갈수록 세력을 넓혀 가고 있습니다. 마지막으로 거칠고 독립적인 부족과 집단들은 좀 더 평화로운 미래를 위해 아바로사의 젊은 여왕 애쉬에게 충성을 바치기 시작했습니다.",
+        "하지만 상황은 여전히 암울합니다. 프렐요드에 또다시 전쟁의 그림자가 서서히 드리우고 있으며, 누구도 벗어날 수 없을 것입니다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ee60551d26850cfbff088f571bc5e1688b1a143b-2034x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/aa302815ab40524f8382dbc9865d6cbd7df0b9f9.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/freljord/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 프렐요드",
+          "description": "프렐요드 주민들이 위험에 처하면 프렐요드의 심장이 나타나 그들을 보호합니다.",
+          "url": "https://www.youtube.com/watch?v=a23rEkErOdo",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ee60551d26850cfbff088f571bc5e1688b1a143b-2034x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "프렐요드",
+          "description": null,
+          "url": "https://www.youtube.com/watch?v=J6clVOmeA2E",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/134efbc0231fdee847101c0f89c276bac96e8278-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "프렐요드 주제곡",
+          "description": null,
+          "url": "https://www.youtube.com/watch?v=F1kdc_9L6Sk&list=PLbAFXJC0J5GZS4aNqACmUbuGE7KHSQB3q&index=18",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/b989d513e120f0ef01454878ede340b195ae1170-1899x1078.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f1dc099bf08f95d2461e826921a1040441847bdb-1800x2400.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/ba1596e939e595b95b950ba63c9f2df418885c04-1900x1140.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4ddcef8e31c9849fd0c3d93bbc5c417b4f6409bb-5833x3000.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2598cfca8ee119c6390e68fa2109328ee3a77d5c-5000x2500.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f9feed44690c385387c0325a096aa1a1ae3e8dde-3048x2297.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2381b4ffc9dd696220c2936d2ae7a2df82ddc336-1900x1019.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/922fe749c0f9f8d7800ad418081476cf18d246fc-1900x882.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/826e9c529e29b1ff7aaf4b7a270cc2b6f9eaf1ec-1900x539.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c614322847afb172c9bab9aa1e368cb70ee4b579-1900x885.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9ead3d8eb35410b0c754f89043bf4b7048543510-1900x876.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e2847c8b9cbcf1b576b433592642efb28ae6b6e2-1900x821.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "서리방패 요새",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/000ce0d5967aaabe1d9b8c2fad2eb924b8bfa53d-788x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "폐허가 된 냉기의 화신 요새",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6b165d20dbf3581d00ff72d3413d0abd3e7a1f56-756x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "라켈스테이크의 순례지",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d179f417166142fc42f350770d34848a170aa8c7-1920x1019.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "꽁꽁 언 글레이저포트 항구",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a36c34e10a4ff6366028b7d4bbf2401ca1a537b2-1920x959.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "칼바람 나락의 얼어붙은 동굴",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/20bcad642df569884c814cb9c99a5e1257cc9a2c-1577x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "칼바람 나락으로 들어가는 관문",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/245b4173f2b90cd0e181ea1be4ad876154696a7a-1920x798.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "얼음뿔 봉우리 아래 위치한 냉기의 화신 회랑",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/884a56e9c5937f91fdde2dfe53eeb4b0eeafddc5-1920x967.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "부족민들",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/960b66c48f6c23eb769acfbbc42e9f37ffb6b1cd-1378x819.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "프렐요드 주택",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/72f12ab017a93d6d047837d487be662c37c01c32-1920x1063.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "프렐요드 주택",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/38d9fbef078232cf84a4aa9d4cc6999d831ac793-1920x1065.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "부족 무기",
+          "description": "각 부족이 사용하는 검과 활은 목재, 강철, 뼈로 만들어지며 매우 드물게는 얼음 정수로 만들어지기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/1e8922c5afb67405ce9a06444958352816b3db24-1128x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "얼음 정수",
+          "description": "매우 희귀한 얼음 정수는 자연적으로 생성되며 녹지 않습니다. 얼음 정수의 차가운 냉기를 견뎌내고 전투에서 휘두를 수 있는 것은 얼음 전사들뿐입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/192b7e04a9cf4f57440be9196231c0ca990f6d4e-667x1040.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "아바로사",
+          "quote": {
+            "text": "거칠고 독립적인 부족과 집단들은 좀 더 평화로운 미래를 위해 아바로사의 젊은 여왕 애쉬에게 충성을 바치기 시작했습니다.",
+            "source": {
+              "type": "region",
+              "id": "freljord"
+            }
+          }
+        },
+        {
+          "name": "겨울 발톱",
+          "quote": {
+            "text": "겨울 발톱 부족 약탈자들은 남쪽으로 데마시아, 동쪽으로 녹서스의 국경을 침범하며 해가 갈수록 세력을 넓혀 가고 있습니다.",
+            "source": {
+              "type": "region",
+              "id": "freljord"
+            }
+          }
+        },
+        {
+          "name": "서리방패",
+          "quote": {
+            "text": "서리방패의 부단한 노력에도 불구하고 고대 신들과 수수께끼의 설인, 잠들지 못하는 정령 주술사의 신화와 전설은 사라지지 않았습니다.",
+            "source": {
+              "type": "region",
+              "id": "freljord"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Anivia",
+        "Ashe",
+        "Aurora",
+        "Braum",
+        "Gnar",
+        "Gragas",
+        "Lissandra",
+        "Nunu",
+        "Olaf",
+        "Ornn",
+        "Sejuani",
+        "Trundle",
+        "Tryndamere",
+        "Udyr",
+        "Volibear"
+      ]
+    },
+    {
+      "id": "shurima",
+      "name": "슈리마",
+      "nameEn": "Shurima",
+      "color": "#F1C35A",
+      "map": {
+        "x": 1091,
+        "y": 1380
+      },
+      "overview": [
+        "슈리마 제국은 대륙 전체를 다스릴 정도로 번성했던 문명이었습니다. 과거 막강한 신성전사와 초월체 군단을 통해 남부의 여러 민족을 통일했고, 항구적인 평화를 유지했죠.",
+        "누구도 슈리마 제국에 거역하지 못했습니다. 종종 이케시아 같은 국가가 반란을 일으켰지만, 무자비하게 짓밟혔습니다.",
+        "이후 수천 년 동안 성장과 번영이 이어졌지만, 슈리마의 마지막 황제가 초월에 실패하면서 수도는 폐허가 되었고 제국의 영광스러운 역사는 신화로 전락했습니다. 현재 슈리마 사막의 유목 민족들은 척박한 환경 속에서 겨우 목숨을 부지하고 있죠. 오아시스를 지키기 위해 마을을 건설하는 이들이 있는가 하면, 숨겨진 보물을 찾아 고대의 지하 무덤을 뒤지는 이들도 있습니다. 또한 보수를 받고 일을 하고 무법의 황무지로 돌아가는 용병들도 있죠.",
+        "과거의 영광을 재현하길 꿈꾸는 소수의 사람들도 여전히 존재합니다. 사막의 심장부에서 들려오는 어떤 소문에 부족들이 동요하기도 했습니다. 바로 슈리마의 황제 아지르가 부활해 자신들을 새로운 번영의 시대로 이끌 것이라는 소문 말이죠."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/3f24f923ba9871dd870c0d3565075ff8140f44b8-1920x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/903a0dc3286518114b68113d0778e5299a26a729.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/shurima/",
+      "videos": [
+        {
+          "title": "슈리마 : 지하 무덤으로 가는 길",
+          "description": "녹서스 도서관에 보관된 두루마리들엔 슈리마의 폐허 밑에 감추어진 힘에 대한 기륙이 있습니다. 이를 알게 된 카시오페아는 결정적인 발견을 했다고 믿었습니다.",
+          "url": "https://www.youtube.com/watch?v=ZjsKfaxRz7I",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/486466b1856cb65370c3507cdb969711620cef66-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "슈리마 : 초월체의 부활",
+          "description": "뜨거운 모래 위에서 피흘리던 시비르는 자신에 대해 알고 있던 모든 것을 바꾸어 버릴, 그리고 역사의 흐름을 뒤집을 발견에 한 발짝 다가갑니다.",
+          "url": "https://www.youtube.com/watch?v=yQ_havgUvoc",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/df661452a26cae4c3473aab522a646a128c62396-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "초월체의 부활",
+          "description": null,
+          "url": "https://www.youtube.com/watch?v=d7zgYpAU63o",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/030a7d8671e2ef35bf43f6d00fb61b32e4d21aeb-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "슈리마 - 로그인 화면",
+          "description": null,
+          "url": "https://www.youtube.com/watch?v=IeCBVDRC9gw",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/afb1f3cb76bc6bfd232fc6317ac2374401b70d88-1911x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "나시라미 거리에 다시 세워진 태양 원판",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/9b2ea5c23c55790bdcb49b056df4805d88a10a07-1920x887.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "모래가 흩어지면서 다시 모습을 드러내는 슈리마",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/c1f3e06c2deead6fbd679d53d1e9467fbd8f801d-1920x995.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "모래 속에서 솟아올라 다시 한 번 햇빛을 보게 된 슈리마",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/e0805e2d0b20f06b7fa6ecfc03a4adfaa7627bd1-1920x833.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "고향으로 돌아가는 슈리마 사람들",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/701e3cd4ffe9cc83f43abf454bdb36c8ccf41501-1920x885.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "한때 거대했던 궁전들과 요새들이 폐허로 변해버린 슈리마",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7642a20fc144843b0011d2184c99f7517d947c39-1920x995.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "주레타의 초월한 대사제, 세타카의 딸",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/87211a39e1f696dbeb0a8d55e0adb887f1a7033a-1920x924.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "매로우마크 시장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c17112dadd235379fa63467b449783aa93809e49-1920x713.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "조안사 계곡",
+          "description": "사막의 흐르는 모래는 바위를 지나며 깎아내어 거대한 모래폭포의 절벽 아래로 떨어집니다. 슈리마인들은 전통적으로 초월체에게 선물을 바치기 위해 아끼는 물건을 모래 속에 던져 넣었고, 그 결과 이런 절벽은 보물 사냥꾼들이 한몫 두둑이 챙기는 장소가 되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/4de1d35edf9f40e5680a40954b0dd6bb6b71d1fe-1903x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "휘파람 계곡",
+          "description": "이 외진 산길에 있는 암석 구조물의 구멍 사이로 거센 바람이 휘몰아치면 방향 감각을 잃게 하는 휘파람 소리가 들려옵니다. 방심한 많은 여행자들이 한밤중에 계곡을 어슬렁거리는 귀머거리 약탈자들의 희생양이 되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7e56b44f8e56b898c87f8194bc419e687158a16f-1800x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "사냥꾼",
+          "description": "슈리마의 사냥꾼들은 교역이 아닌 약탈을 통해 살아갑니다. 이 약탈자 무리는 주변 환경에 숨어있다가 아무것도 모른 채 접근하는 여행자들을 함정에 빠뜨려 죽이거나 소지품을 빼앗고, 아주 드물게는 잡아먹기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c4ec79b86b334da43886bc1486ba38bdc71767f7-633x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "샤칼",
+          "description": "단단한 뼈 갑옷과 장대 무기로 무장한 떠돌이 사냥꾼들은 민첩하기로 유명하며, 무시무시한 속도로 희생자를 덮칩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/95c370f1984b5bdab922a6220d89ec048d639f09-1458x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도르문 기수",
+          "description": "도르문 기수들은 갈고리 발톱을 사용해 이동식 마을 주택들을 복잡하게 연결하는 밧줄을 타고 이동합니다. 기수가 나이를 먹거나 병이 들어 '밧줄 타기'를 할 수 없게 되면 도르문에서 내려와 지상에서 여생을 보냅니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0cedd7658dafbbdcc323066bfc358f1a478159c0-860x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "청소부",
+          "description": "슈리마의 청소부들은 음식과 귀중품, 교역품을 약탈하며 살아갑니다. 대개는 위험을 무릅쓰고 모래 속에 잠긴 폐허 도시까지 이동하는 것도 마다하지 않지만, 걸어서 움직이면 사냥꾼들의 주 표적이 되기 때문에 매복을 당하지 않도록 종종 모래물고기를 타고 다닙니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0d1508785c84d614195b613071941e2ab0cf5d36-1139x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "모래물고기",
+          "description": "이 거대한 생명체는 주기적으로 사막을 횡단하며 대부분의 사막 괴물들이 거들떠보지 않는 벌레나 작은 생물을 잡아먹습니다. 청소부들은 종종 이 생물의 예상 경로를 기억해 두었다가 등 위에 올라타고 사막을 이동합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/296b0abc0c70a0731cfdf06bb8dad41181f5b87e-1920x624.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "상류층 도시 거주자",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c180d537cf339169760d08868300844874bbaff0-874x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "하류층 도시 거주자",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/ee57bd836e1fc82b3ea255eb9b8c7732255213e1-1124x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "조안사 계곡",
+          "description": "사막의 흐르는 모래는 바위를 지나며 깎아내어 거대한 모래폭포의 절벽 아래로 떨어집니다. 슈리마인들은 전통적으로 초월체에게 선물을 바치기 위해 아끼는 물건을 모래 속에 던져 넣었고, 그 결과 이런 절벽은 보물 사냥꾼들이 한몫 두둑이 챙기는 장소가 되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/47586ac16a69afe4ae91b5070b7aca6804b535b7-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "스칼라시",
+          "description": "슈리마 전역에서 무거운 짐을 실어 나르는 강인한 짐승인 스칼라시는 혹독한 사막 환경에 더없이 적합합니다. 심술궂기로 악명 높지만 귀히 여겨지며, 슈리마인들은 종종 신성한 보호의 문양을 가죽에 칠하고 토템과 부적으로 뿔을 장식합니다. 스칼라시 한 마리를 소유하는 것은 상당한 재산의 소유자임을 의미합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/13956f296da1731521acc645e64f0c20e4e1bbaf-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "버려진 자들",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/647cc84d0cd3908ec07dd6558a4aadbb62f30345-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "무한 평원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/79e5283ddbfdb97380c918c980c7696b1fc67b20-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도르문",
+          "description": "일부 슈리마인들은 도르문이라는 이름의 거대하고 느릿한 생물을 타고 다니는 유목민 생활을 택했습니다. 큰 키틴질의 골판으로 몸을 보호하는 도르문은 슈리마의 끝없는 가뭄과 혹독한 환경에 적응하여 진화했습니다. 도르문 기수는 이 생물을 깨끗하게 씻겨 주고 주위를 날아다니는 해충을 잡아 주며, 도르문은 밝혀지지 않은 감각을 사용하여 숨겨진 수원지를 찾습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8d420fbcfc864227ff139432de162aa9baa78590-1920x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "사막의 유목 민족",
+          "quote": {
+            "text": "현재 슈리마 사막의 유목 민족들은 척박한 환경 속에서 겨우 목숨을 부지하고 있죠.",
+            "source": {
+              "type": "region",
+              "id": "shurima"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Akshan",
+        "Amumu",
+        "Azir",
+        "KSante",
+        "Naafiri",
+        "Nasus",
+        "Rammus",
+        "Renekton",
+        "Sivir",
+        "Taliyah",
+        "Xerath"
+      ]
+    },
+    {
+      "id": "targon",
+      "name": "타곤",
+      "nameEn": "Targon",
+      "color": "#9AA8F5",
+      "map": {
+        "x": 784,
+        "y": 1408
+      },
+      "overview": [
+        "타곤 산은 룬테라에서 가장 거대한 산으로, 햇살 아래 단련된 이 장대한 바위산에는 룬테라의 최고봉이 한데 모여 있다. 문명에서 멀리 떨어진 이곳은 완전히 외딴 곳으로, 지독한 끈기의 소유자가 아니라면 접근조차 불가능한 땅이다. 타곤 산에는 수없이 많은 전설이 깃들어 있으며 전설에 회자되는 장소가 다 그러하듯, 타곤 산에도 몽상가와 미치광이, 모험가가 몰려든다. 어떤 이들은 지혜나 깨달음을 갈망해, 어떤 이들은 영예를 좇아, 어떤 이들은 저 산의 정상을 밟아 보겠다는 열망을 영혼 깊숙이 품어 이 불가능한 등반에 도전한다. 그러나 타곤 산을 오르는 일은 거의 불가능하며, 정상에 오른 후 살아 돌아온 극소수의 용감한 자들도 무엇을 보았는지 이야기하는 일은 거의 없다. 그중에는 공포에 질려 눈에서 총기가 사라진 이들도 있고, 인간으로선 이해하기 어려운 운명에 이끌려 성위라 불리우는 다른 세계의 초월적인 힘을 받아들인 결과 알아볼 수 없을 만큼 달라져버린 이들도 있다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8ad3cfba4b5d7cb812562108a6e90d07e0865b3f-1920x1041.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/d00f9e798c7e63fed1eaa8b92770f280d0c7f241.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/mount-targon/",
+      "videos": [],
+      "gallery": [
+        {
+          "title": "라코어 부족의 집",
+          "description": "타곤 산은 산맥이 제멋대로 뻗은 지역으로, 이곳에 사는 이들은 재간이 좋고 헌신적입니다. 수천 년 동안 유목민인 라코어 부족은 산을 직접 깎아 시장, 계절용 주거지, 의식의 방을 만들었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/68cbc6b051ee43da9255b97c14ad2bb60d01fe07-1920x959.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "타곤 산 주변",
+          "description": "타곤 산과 가장 가까운 곳에 정착하기로 한 라코어 부족에게 삶은 끝나지 않는 순례길입니다. 새로운 계절이 오면 그들은 태양을 따라 이주합니다. 그들은 동지와 하지 사이에 이주하여 일 년 내내 성스러운 빛 아래에서 살아갑니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4cdb09aef562abdbd594fa098cf255d62d6f2f5d-1920x1502.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도약의 길",
+          "description": "산을 지르는 가장 오래된 길들은 번쩍이는 금속으로 만들어진 고대 관문으로 표시되어 있습니다. 이중 가장 큰 관문은 라코어 부족 이주 단계의 각 끝을 나타냅니다. 라코어 부족은 이 관문을 넘는 순간을 기리며 태양이 비추는 눈부신 길을 따라 계속 나아 갑니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/07455820a21112e0a9f5406fbb686cb5224aa0ef-1868x948.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "사계절",
+          "description": "계곡의 낮은 지대는 라코어 부족이 수렵채집과 농사, 목축을 하기 좋습니다. 특히 봄부터 여름에는 고지대에서도 토종 동식물이 잘 자라는 것으로 알려져 있죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8d1e6c6954be9d1caec2c913ea8e554a3532dadb-1893x955.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "기이한 문양",
+          "description": "산기슭에서 양무리를 이끄는 양치기들은 타곤 산 바위 바깥으로 향하는 기이한 문양을 지나치기 쉽습니다. 고대 타곤인에게 이 문양은 천상의 존재가 이 산을 직접 만들어 냈다는 증거입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/0f8e56d7bb6459067adada96581760e5160ae75d-1920x908.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "돌에 새긴 문자",
+          "description": "오늘날 어떤 라코어 부족민들은 이러한 기이한 문양이 한때는 거대한 지도의 일부였으며, 천상 너머 미지의 세계를 나타낸다고 믿습니다. 다른 이들은 이와 같은 문양이 형제와 형제가 맞서 싸워 온 세계를 파괴할 끔찍한 전쟁을 암시한다고 말합니다. 이런 무시무시한 추측에도 이 문양의 실제 기원과 목적은 모두에게 불가사의로 남았습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/df7b47a1c0aee886ffc9fcf263e0b7c810f9fac8-1920x1067.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "산 정상의 영원한 겨울",
+          "description": "타곤 산의 가장 높은 봉우리에는 어떤 계절이든 매서운 바람과 험한 눈보라가 몰아쳐 겨울만 영원히 이어집니다. 기이한 지형은 잘못 발을 들인 방랑자들의 목숨을 위협하며, 이곳에서 동식물은 살아남기 어렵습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/f96baebc3f8a90be5f7c93ff777075152762565f-1048x1848.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "평생을 살아도 보기 힘든 광경",
+          "description": "타곤 산 주변의 하늘은 신비로운 빛으로 반짝입니다. 태양과 달의 빛, 어둠 속을 가로지르는 혜성, 룬테라 어디에서도 볼 수 없는 별자리가 가득하죠. 예로부터 라코어 부족은 이 모든 것이 위대하고 신비로운 천상의 존재, 성위라고 믿어 왔습니다. 필멸자의 머리로는 감히 상상할 수 없는 강력한 고대의 힘을 가진 존재들이죠. 몇 세대에 한 번씩 성위 중 하나가 가치 있는 등반자의 몸을 빌려 산에서 내려오는 경우가 있다고 하지만, 이러한 이야기는 전설로 여겨집니다. 머나먼 과거에는 성위가 세계의 운명을 빚었을 거라고 믿기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/f81004a39c5502d766169beb4a342c46b0030d36-1920x946.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "절벽 끝의 삶",
+          "description": "라코어 부족은 대개 타곤 산기슭에 머물며 사는 것에 만족하지만, 육지에서 온 순례자는 이곳에 이끌려 계절에 따라 이주하게 됩니다. 이 중 가장 용감하고도 무모한 이는 산봉우리까지 오르는 아주 위험한 모험을 자처하기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8f8cc99d35c30255602c13f6fa932cfae2ed7d22-1920x986.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "송별 의식",
+          "description": "신성한 송별 의식은 등정을 시작하는 이들을 축하하는 의식입니다. 이들의 운명이 타곤 산에 바쳐진 순간을 기념하는 것이죠. 산을 오른 자들은 보통 다시 돌아오지 못합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c80891fd84b48e85391bdf48298e23f7fd17496e-1080x1926.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "타곤 산 등정",
+          "description": "룬테라에서의 삶을 뒤로하고 떠나온 어떤 등정가는 타곤 산이 바위 자체가 살아 숨쉬기라도 하듯 팽창하고 수축하기를 계속하는 것 같다고 말합니다. 이 때문에 산꼭대기로 이끄는 안전한 길을 지도로 그리는 것이 불가능하죠. 등반길은 매번 모습을 달리하기 때문에, 어떤 이는 수개월의 시간 동안, 그리고 어떤 이는 하루 만에 등반을 마치기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/993c68c69a977d2d2d396978b519a50362a40f36-1080x1196.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "진정한 시험",
+          "description": "가장 노련한 등정가에게조차 가혹한 타곤 산 고지대는 살을 에는 듯한 바람과 극한의 폭풍, 잦은 눈사태가 끊이지 않습니다. 게다가, 대기가 희박해 숨 쉬는 매 순간이 고되고 고통스럽죠. 여기서 살아남은 이들은 지치지 않는 추위와 싸우며 보낸 무수한 밤을 이야기합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7bf7c5b72dee9615041cf4251823fa3f9846dec6-1897x769.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "죽은 자의 문양",
+          "description": "등정가들은 등반 중 서로에게 힘이 되어 줄 다른 이들과 함께 여정을 시작하려 합니다. 누군가 체력이 떨어지거나 다쳤을 때는 산 아래로부터 도움의 손길을 기대할 수 없기 때문이죠. 고도가 높아 사망자들의 시신은 부패하지 않고 서서히 굳어 바위와 하나가 되는 경우가 많습니다. 굳어진 시신은 산의 둥근 지형과 능선의 일부가 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/e4f3c862a6a2dc179577bfa6ce2705d51e79873c-529x1043.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "기이한 위험",
+          "description": "타곤 산에서 가장 위험한 것은 엄청난 고도가 아니라 산을 오르는 자들이 받는 시험입니다. 라코어 부족은 등정이 영혼을 시험하는 과정이라 믿습니다. 고립된 채 산을 오르다 보면 지치게 마련이고, 과거의 기억이나 후회가 환영으로 나타나 정신을 괴롭히기 때문이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8e8568122ed465be5fdf339ae5f6d471664f141d-1913x1109.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "산 정상에 도달하기",
+          "description": "극히 드물게 필멸자가 타곤 산 정상에 오르면 천상은 오로라로 황홀경을 연출하며 그 문을 엽니다. 구름 저 위, 반짝이는 별 아래에서 그 찬란한 광경을 본 이는 거의 없죠. 산 정상 너머에는 신적인 존재가 사는 황금과 은의 도시가 있다고도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/0a67b33846063c0c41e8cbe4a4c905aa224008ff-490x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "산속에 깎아놓은 마을",
+          "description": "라코어 부족은 수세대 동안 바위의 본래 모양에 따라 시장, 집, 다리, 의식의 방을 깎아 만들었습니다. 이와 같은 건물은 전혀 사치스럽지 않으며, 강설이나 태풍으로부터 보호해주는 것에 그치지 않고 놀라울 만한 편안함을 제공합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f8b550becb50f7ee601718f9bc2a4462cb71e837-1920x1112.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "라코어",
+          "description": "'마지막 태양의 부족'이라는 의미를 가진 것으로 알려진 라코어 부족에는 실력 있는 장인과, 세공인 및 상인이 많은 것으로 유명합니다. 그럼에도 이들은 겸손으로 가득 찬 소박한 삶을 지향하며 천상을 향해 기도를 올립니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0c2aa1357baa23f987e95a397cc9d87eab90698c-3000x1594.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "부족과 함께하는 삶",
+          "description": "라코어 부족은 수천 년 동안 타곤 산의 시험을 견뎌내 왔으며, 비교적 단순한 삶을 지내왔습니다. 사실, 그들은 산 위와 아래로부터의 위험을 항상 경계하고 있죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/be3954416ef289ba467f475b0b9f028e5f801027-1391x960.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "전사들",
+          "description": "라코어 부족은 다른 부족과의 전쟁을 원하지 않지만 다른 모든 부족과 외부 거주민보다 더 뛰어난 민병을 보유하고 있습니다. 이들의 영토에서 일어나는 싸움에서 라코어 부족을 압도하기란 불가능에 가깝습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/bca29de73df4e83a2da2e4652969ecfabc1db536-1362x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "솔라리",
+          "description": "모든 라코어 부족은 태양을 숭배합니다. 그중에서도 태양 숭배에 자신의 삶을 완전히 바친 자들을 솔라리라 부릅니다. 타곤 산에서 가장 영향력 있는 종파인 솔라리는 태양이 모든 생명의 근원이라고 믿습니다. 햇빛을 제외한 모든 빛은 거짓된 빛이자 솔라리의 미래를 위협하는 것으로 간주합니다. 사원 사제들은 신도들에게 태양이 파괴되는 날 온 세계가 암흑에 잠식당할 것이라고 가르칩니다. 따라서 솔라리는 성스러운 태양을 해하려는 자는 누구든 쓰러트릴 수 있도록 언제나 준비하고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/125771314c8f367251a614ebd62690282ffe3ca1-792x887.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "태양의 사원",
+          "description": "타곤 산의 동쪽 경사면에 위치한 솔라리 신전의 입구는 금빛 선이 빛나는 대리석을 조각해 만들었습니다. 분쟁의 시기에 사제나 서기관은 물이나 음식 없이 그저 태양이 선물하는 신성한 영양소로만 연명하며 외부 성소에서 명상하고 있을 수도 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a031f7f74df484804016c943434afa2df8233e95-1920x935.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "솔라리 기도원",
+          "description": "신성한 태양의 사원에서는 라코어 부족에서 가장 촉망받는 전사가 솔라리 사제의 정예 군사 계층인 라호락의 일원이 되려고 합니다. 이 특별한 성지는 반복적으로 천상에 올리는 주요 행사를 위해 지어졌으며, 각 행사는 세심히 놓은 원 안에서 진행됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/5759f4ea5c80ea7989a6ea88202438c121ecd95a-1920x1090.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "루나리",
+          "description": "솔라리가 이단으로 규정한 루나리는 신성한 달빛을 숭배하는 종파입니다. 이들은 루나리를 타곤 산에서 영원히 제거하려는 자들의 눈을 피해 은밀하게 믿음을 이어 가고 있습니다. 어떤 이들은 오래전에 루나리와 솔라리가 함께 다양한 천상의 존재들을 숭배하며 평화롭게 공존했다고 말합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e23e4d4e84f41c1ccff32a268989863b7f6caab6-857x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "미래를 향한 희망",
+          "description": "오랜 세월 솔라리가 죽인 수많은 루나리를 되살릴 방법은 없지만, 타곤 산 내 힘의 균형이 변하고 있는 것으로 보입니다. 달의 성위가 또 한 번 필멸자의 몸을 취했다는 소문이 돌고 있기 때문이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f8e81eab28158e1df0460581aeaccf7de355a765-753x541.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "순례자의 삶",
+          "description": "가파른 산비탈을 왕복해야 하는 타곤 산의 부족들은 장비를 최대한 적게 꾸립니다. 밧줄로 연결한 도르래 장치는 산 위나 아래로 짐을 옮기는 데 유용합니다. 무거운 도구와 장비는 산 주변의 쉼터에 보관하며, 필요하면 수리하거나 다시 만들기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/094bbdb05d066f30db1ba179238dd6681346d040-1492x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "등반 장비",
+          "description": "라코어 부족의 어린아이들조차 산악 지형에서 생존하는 데 필수적인 갈고리와 곡괭이 사용법을 훈련받습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/884433080c85f47489ebb9b78b8c35c5ee79b3fb-1498x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "종교 의식 도구",
+          "description": "향기로운 향료와 특별하고 희귀한 허브와 식물의 추출물을 담는 데 쓰이는 이 그릇은 돌을 깎아 만든 예식 그릇으로 종교 의식에 자주 쓰입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/749deb0e098f6c86d57f4cc3345ffa73a3d4355f-1581x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "천상의 지도",
+          "description": "타곤 산의 천문학자와 점성술사는 태양과 달, 별을 세밀하게 관찰해 성위의 뜻을 밝히고, 이 세계로 향하는 그들의 발걸음을 재촉합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0956aceefcea920a1dcc20f000ea5af3a017e31e-776x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "황금 아스트롤라베",
+          "description": "솔라리의 사제들은 아스트롤라베를 사용해 천상을 관측합니다. 이들은 특정한 천체의 움직임을 관측해 미래를 예견합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/93e530270cf3f9bb7d0d74169ef8e97e149ccbdf-1627x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "라호락의 무기",
+          "description": "솔라리 부족의 무기 장인은 화려한 도금 칼날을 만들어 태양의 신성한 빛을 비춥니다. 솔라리의 신성한 전사는 항시 이 무기를 잘 보이도록 소지하고 다닙니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/860bcaa90eb20ec155381a8f0c20f1065c9b747f-947x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "금단의 무기",
+          "description": "이와는 반대로 루나리의 무기는 보다 유려하고 쉽게 숨길 수 있도록 만들어지며, 이따금 무지갯빛을 띠는 월석을 세공해 만들어집니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/06b7146d8868c55df0e4b6a84edad98090e617f1-1180x888.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "타곤 산의 야수들",
+          "description": "타곤 산의 다양한 동식물종들은 저마다의 방식으로 혹독한 추위에 적응했습니다. 두꺼운 지방층과 털은 차가운 바람과 눈으로부터 몸을 보호하고 갈라진 발굽은 가파른 산비탈과 좁은 산길을 지날 수 있게 해주며 갈고리 형태의 발톱은 얼음 위에서 미끄러지지 않도록 해줍니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a8f77d985a23ee4e14c0288d378e1d81c6ddd1ba-1508x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "이비크",
+          "description": "독립성이 강한 희귀 초식 동물 이비크는 타곤 산의 저지대 평원에 서식합니다. 이비크의 달달한 지방유는 별미로 꼽히죠. 매년 동면기에 이비크는 눈 속에 완전히 몸을 묻고 동면에 들어가는데, 이들의 거칠고 충충한 회색 피부는 바위 사이에서 몸을 위장하는 데 도움이 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/acdab871f0c572b50c74f25be28d9f68491a7ea7-3084x1696.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "타무",
+          "description": "타무는 라코어 부족이 기르는 동물입니다. 타무의 무성한 털은 일 년에 두 번씩 깎아 보온 의복과 여러 직물로 만들어집니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/9e48da163eac7f034220ced594b2b10548b73885-3058x1709.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "볼로",
+          "description": "사냥감을 덮치기 전에 떨리는 울음소리를 내는 포식 동물 볼로는 공기 역학적인 날개 털 덕분에 열기류를 따라 긴 거리를 활강하며 이동할 수 있습니다. 주로 무리에서 이탈한 타무를 사냥합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0f1f0132b0ace98471795ae1eeafcce50563acf1-3035x1726.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "라코어 부족",
+          "quote": {
+            "text": "수천 년 동안 유목민인 라코어 부족은 산을 직접 깎아 시장, 계절용 주거지, 의식의 방을 만들었습니다.",
+            "source": {
+              "type": "region",
+              "id": "targon"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Aphelios",
+        "AurelionSol",
+        "Diana",
+        "Leona",
+        "Pantheon",
+        "Soraka",
+        "Taric",
+        "Zoe"
+      ]
+    },
+    {
+      "id": "bilgewater",
+      "name": "빌지워터",
+      "nameEn": "Bilgewater",
+      "color": "#4C8FE0",
+      "map": {
+        "x": 1593,
+        "y": 1207
+      },
+      "overview": [
+        "푸른 불꽃 제도에 위치한 빌지워터는 다른 항구 도시와는 다릅니다. 바다뱀 사냥꾼, 부두 건달, 밀수업자가 모여드는 이곳에서는 어마어마한 부와 야망도 눈 깜짝할 새에 사라지고 말죠. 그 누구도 다른 사람의 과거에 관심이 없기 때문에 법의 심판, 빚, 박해를 피해 도망쳐온 사람들이 새로운 시작을 꿈꿀 수 있는 곳이기도 합니다. 그렇기는 해도 매일 새벽 부둣가에는 지갑을 털린 채 목숨을 잃은 부주의한 여행자들이 발견됩니다...",
+        "빌지워터는 매우 위험하긴 하지만 정부의 족쇄와 무역 규제에서 벗어난 무궁무진한 기회가 있습니다. 불법 마법공학 기술부터 범죄 조직 수장의 가호까지, 돈만 있다면 무엇이든 살 수 있는 곳이니까요.",
+        "빌지워터의 마지막 '해적왕'이 사라지면서 도시는 과도기에 접어들었습니다. 유력한 선장들 대부분도 도시의 미래를 위해 노력하기로 합의했죠. 하지만 바다로 떠날 수 있는 배와 선원이 있는 한 빌지워터는 룬테라에서 가장 다채롭고 유기적인 도시 중 하나일 것입니다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/9700d7bf76ec15c8c526f7fea2a960e3846e44a6-2825x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/d9beea1a5d1cfc7ec6bbc100d3fb522175930f38.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/bilgewater/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 빌지워터",
+          "description": "학살의 부두에서 미스 포츈은 지명수배자 트위스티트 페이트와 그레이브즈를 붙잡기 위해 함정을 설치했습니다... 하지만 곧 함정에 빠진 것은 자신임을 깨닫게 됩니다.",
+          "url": "https://www.youtube.com/watch?v=Fao37s6Zf0Y",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/9700d7bf76ec15c8c526f7fea2a960e3846e44a6-2825x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "빌지워터 만",
+          "description": "거친 해협과 우뚝 솟은 절벽으로 둘러싸인 빌지워터 만은 이곳을 집이라고 부르는 사람들만큼이나 위험천만한 곳입니다. 방문객들은 무한해 보이는 기회에 현혹되어 이곳에 눌러앉곤 하죠. 그리고 오래 거주할수록 다른 사람들을 이용해서 부와 권력을 쌓는 방법을 배우게 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/e11375ab64f8a8f5c3eb7698b4fc2aa02d738fc4-1920x911.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도살자의 다리",
+          "description": "가장 큰 항구 위로 우뚝 솟은 절벽을 가로질러 세워진 도살자의 다리는 번화한 부두와 악명 높은 빈민가를 이어 주는 고대의 석조 건축물입니다. 여전히 나가카보로스 신전을 방문하러 이 다리를 건너는 사람들도 있지만, 대부분은 결투를 벌이거나 불법 물건을 교환하기 위해 찾아옵니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ff8c5296fd31d2ae93034ef8d97124b654397102-1920x734.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "새로운 시작",
+          "description": "천연 건축 자재가 부족한 빌지워터는 찾거나, 구하거나, 훔칠 수 있는 모든 자재를 동원해서 건설한 도시입니다. 재료는 건물의 벽돌부터 부서진 선체까지 다양합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ef261f0073747a41a230b54f96aa22de45e6b40d-1920x900.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "물 위의 삶",
+          "description": "빌지워터에서 가장 가난한 주민들은 미로와 같이 구불구불한 운하와 노출되지 않은 작은 만에 거주합니다. 이들에게 집과 거래를 위해 오가는 바다 사이에는 별다른 차이가 없습니다. 위험한 수로를 오고 가는 것은 일적인 위험 요소이기 전에 일상생활의 일부인 것이죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/d0956a86466d6d4cd9d00be6d1a1cb309d3cb27c-725x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "고대 건축물",
+          "description": "빌지워터 도시 내의 다양한 정착촌은 그보다 훨씬 오래된 문명의 유적 위에 세워졌습니다. 오랫동안 버려졌던 신전들은 주택과 일터로 바뀌었으며, 한 곳에서 다른 곳으로 연결되는 통로들이 설치되어 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/c1ce8492421f985cd5a8e2d901138b9ae153cb83-1440x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "학살의 부두",
+          "description": "바다 괴물들은 빌지워터 주변을 끊임없이 공격하고 있습니다. 그러나 수년에 걸쳐 거대한 괴물을 사냥하여 가공하는 산업이 큰 이익을 얻으면서 엄청나게 성장했습니다. 선박들은 사냥한 괴물들을 항구로 운송한 후 고기, 기름, 가죽, 두꺼운 비늘, 심지어는 뼈와 이빨까지 해체하여 번화한 부둣가의 시장에 내다 팝니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/c418d716abe97ea8f4414e1af4bf40b20a7ad713-1920x608.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도살업",
+          "description": "맥그레건의 도살장부터 핏빛 항구의 유명한 도살장들에 이르기까지, 학살의 부두는 밤낮으로 죽음을 팔아 돈을 법니다. 가장 성공한 선장만이 자신의 부두를 운영하리라는 희망을 품을 수 있기 때문에 대부분의 선장들은 귀중한 상품이 물속에서 썩기 전에 흥정을 통해 최고의 거래를 성사시켜야 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/1ee3c4c422800c368477df922c910481a3971aff-810x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "고지대",
+          "description": "빌지워터에는 일반적으로 인정되는 진리가 있습니다. 높은 곳으로 올라갈수록 익사할 가능성이 줄어든다는 것이죠. 주머니가 두둑한 사람들은 고지대의 선술집에서 좋은 술에 취해 흥겨운 대화를 나누곤 합니다. 대부분은 하루나 이틀 만에 다시 부둣가로 돌아와 음울한 다음 항해에 대해 선원들과 논쟁을 벌이지만 말입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/b2d3089700d3bcce2b7681904ca0329d5ea1532f-1920x828.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "부흐루 사원",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/8f0a049d18bbd29ef8e13764b1d7032d44ba304e-792x445.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바다뱀 군도",
+          "description": "대부분의 발로란 주민들에게 알려진 군도는 푸른 불꽃 제도이지만, 부흐루 토착민들에게는 바다뱀 군도만을 의미합니다. 전통 의학과 괴물 사냥 기술을 포함하는 부흐루의 고대 문화는 상당히 높은 평가를 받아 현대 기술에도 반영되며, 일부는 빌지워터의 일상생활에서 모방되기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/f35253b900a44562d6439bdb44e8bc5a21179bef-1920x859.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "나가카보로스",
+          "description": "부흐루 문화의 중심에는 생명과 성장, 영속의 운동을 관장하는 신인 나가카보로스가 있습니다. 여왕 바다뱀, 위대한 크라켄, 수염 달린 여신으로도 불리는 이 신은 거대한 괴물의 머리에 수많은 촉수가 달린 모습으로 묘사됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/6d76f6a956c0577e69a4d03c4ca16f0adcba51d9-1004x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "선장과 선원들",
+          "description": "빌지워터는 전 세계 바다뱀 사냥꾼, 부둣가 건달, 밀수업자들의 터전이자, 재판이나 빚, 학대를 피해 도망친 자들이 새로운 인생을 시작할 수 있는 곳입니다. 이 번잡한 거리에서는 아무도 타인의 과거에 관심이 없기 때문입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/106e20093011d65115c2b0a6b279093c0e4ebdf4-2513x1359.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "작살잡이",
+          "description": "작살잡이는 사냥 함선에서 가장 중요한 선원 중 한 명입니다. 괴물에게 갈고리를 걸어 해치우는 노련한 작살잡이를 중심으로 선원단이 구성되고, 선원들은 그 과정에서 온갖 지식을 배우곤 합니다. 대부분의 작살잡이는 뛰어난 작살 솜씨를 가졌으며 장비 없이 잠수할 정도로 용감하지만... 명성을 얻을 정도로 오래 살아남는 자는 극히 드뭅니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/483b34d20ed89af51aa77ecbff7a7bf26f44977a-1920x1009.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "뱃사공",
+          "description": "바다 묘지를 배회하는 이 음산한 뱃사공은 망자를 최후의 안식처로 인도한다고 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/2d4d8667c948f119060c0aef6c3dab09bcb209da-1343x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/61869f5a1dd2f778611d5beea387aa4e06607666-631x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바다뱀 뿔",
+          "description": "빌지워터의 해안을 지켜주는 뿔입니다. 뿔을 불면 파도의 방향이 바뀌어 바다 괴물들이 찾아내지 못하도록 빌지워터의 위치를 감춥니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f5bc9695b1b9d2760336ab5ea072b9026d965f49-1521x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도살장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/65157e2f563253cf1942575ececc2398ad9271b5-1188x1032.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도살장",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3591b6538cfaf2d85e90b3c2aef606b915eb5b25-1439x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "심연의 괴물",
+          "description": "빌지워터 근처에 서식하는 바다 괴물들이 여왕 바다뱀에 대한 믿음에 영향을 주었는지 아니면 그 반대인지는 알 수 없지만, 빌지워터의 다양한 문화에서 레비아탄은 중요한 의미를 차지하게 되었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f520ff56db873e5f6388587b941693b1edcb9ee9-1338x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "바다 괴물",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/745ac1c78a3d53735c0ecb5ac669e29996db4b9a-1556x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "학살의 부두",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/225473a461351281a6014493b2c5da5d335ee0f3-1133x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "현상금 게시판",
+          "description": "현상금 게시판에는 빌지워터의 공공법이 가장 잘 드러나 있습니다. 여기에는 빌지워터 지명 수배자들의 이름이 현상금에 따라 순서대로 적혀 있죠. 해적왕 갱플랭크는 주기적으로 자신의 현상금을 바다뱀 은화 한 닢씩 올리며 온 도시를 도발한다고 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0a8cc724cf95046756c66836f72346a63fd7251a-1214x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "수중 무덤",
+          "description": "빌지워터 사람들은 시체를 땅에 묻지 않고 바다로 돌려보냅니다. 항구의 묘지는 무수히 많은 부표로 이루어져 있으며 그 아래에는 죽은 자들의 시체가 가라앉아 있습니다. 부유한 사람들은 물에 떠 있는 사치스러운 묘비에 달린 수중 관에 매장되지만, 가난한 사람들은 종종 물에 잠긴 통에 연결된 낡은 닻에 한데 묶여 그대로 수장됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4a98fb02faf04e4d39fdc141d85aeee4f980cc00-829x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "무기",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a2eb4be001f594b5f4abf19d5c3249958589c0ee-1322x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "미스 포츈의 쌍권총",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5d87927a7e9438897612158ae94bc89149a51417-1920x1026.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "대포",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f8f622b5677ba2074b45f23ad1782c161b3a6292-1163x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "전통적인 사냥 도구",
+          "description": "가장 노련한 괴물 사냥꾼들은 종종 전통적인 방법이 최고의 방법이라는 사실을 알고 있습니다. 바다뱀 군도의 전통에 따라 만들어진 정교한 올가미와 무시무시한 갈고리는 바다 괴물을 유인하고 사냥하기 위한 것이며, 이러한 도구는 대를 이어 전해질 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0efad95f314b93f500f8f8baf95a1637098ea016-1920x1368.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "선장들",
+          "quote": {
+            "text": "빌지워터의 마지막 '해적왕'이 사라지면서 도시는 과도기에 접어들었습니다. 유력한 선장들 대부분도 도시의 미래를 위해 노력하기로 합의했죠.",
+            "source": {
+              "type": "region",
+              "id": "bilgewater"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Fizz",
+        "Gangplank",
+        "Graves",
+        "Illaoi",
+        "MissFortune",
+        "Nautilus",
+        "Pyke",
+        "TahmKench",
+        "TwistedFate"
+      ]
+    },
+    {
+      "id": "shadow-isles",
+      "name": "그림자 군도",
+      "nameEn": "Shadow Isles",
+      "color": "#35D6B8",
+      "map": {
+        "x": 1724,
+        "y": 1417
+      },
+      "overview": [
+        "과거 동맹국들과 사절들이 축복의 빛 군도로 불렀던 이곳은 한때 고결하고 현명한 문명이 자리 잡기도 했지만, 지금은 저주받은 땅이 되어 버렸습니다. 약 천 년 전, 마법으로 인해 전례 없는 대재앙이 발생하면서 물질 세계와 영혼 세계 사이의 장벽이 파괴되었고, 이로 인해 두 세계가 합쳐지면서 모든 생명이 순식간에 파멸을 맞았죠.",
+        "현재는 사악한 검은 안개가 군도를 영원히 뒤덮고 있으며, 토양은 암흑 마법에 의해 더럽혀지고 말았습니다. 이 음침한 땅에 상륙한 무모한 인간들은 서서히 생명력을 빼앗기게 되고, 결국 잠들지 않는 탐욕스러운 망령들에게 쫓기게 됩니다.",
+        "검은 안개 안에서 목숨을 잃는 자는 영원히 이 악몽 같은 땅을 떠도는 저주에 걸리게 됩니다. 설상가상으로 그림자 군도의 힘은 해가 갈수록 더 강해지고 있으며, 그 힘을 빌려 강력한 망령들이 룬테라를 점점 잠식하고 있습니다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/94e4bf2e1b30ba553b4fc0f93e94983837082210-2503x1080.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/9648da1fe76a45096b7095940d7991269d97d351.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/shadow-isles/",
+      "videos": [
+        {
+          "title": "룬테라 이야기: 그림자 군도",
+          "description": "그림자 군도의 손아귀는 소리 없이 다가와 희생자를 옭아맵니다.",
+          "url": "https://www.youtube.com/watch?v=BmgnO7Pusq0",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/94e4bf2e1b30ba553b4fc0f93e94983837082210-2503x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "검은 안개의 이야기 : 해로윙",
+          "description": "빌지워터에서 잘 알려진 이야기가 음산한 인형극으로 상연됩니다. \n하지만 오늘은 왠지 안개가 짙네요...",
+          "url": "https://www.youtube.com/watch?v=Tc3lFpaeXO8",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8695794cda89a5e09079af2fbd9060103bda59c3-1920x1080.jpg?accountingTag=LoL"
+        }
+      ],
+      "gallery": [
+        {
+          "title": "연맹의 광휘는 깨달음을 향한 여정의 시작입니다.",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5a9794156d8ad1ae33055107d87eed59adda19cc-810x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "빛의 신전의 벽과 바닥에는 파수꾼들의 이야기가 새겨져 있습니다.",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/e3d816def9dae4ac7aa07bd58b19239ff2aca812-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "월회귀선 반구의 발견으로 봉인 해제된 천상의 회랑",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c4e1b85a5427c40d3619daaf003a43f33ec5fc38-1918x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "파괴된 비밀의 회랑에는 흑마법이 소용돌이칩니다.",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ab3c2d4effe32c931570596363361436d64a2b19-1920x726.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "모든 추적자가 통과해야 하는 연결의 방",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/1fdeb58842d9fd21a721dd3e17572ed8ccb8bebb-810x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "그림자 군도 중심에 있는 이 분화구는 한때 고대 유물을 보관하던 거대한 회랑이었습니다.",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/ac8f27055808f5c375af1312c5584cae88124db0-1920x814.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도서관",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/856fb7a2df80df93e82e45cbdf55de0acf5ce079-556x1057.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도서관 성채",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0e7dcf2a07ffedc6b36794715ec147fd41d22f8d-1198x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "물에 잠긴 도시",
+          "description": "축복의 빛 군도의 수도인 헬리아는 해안가에 자리 잡고 있다. 그 결과, 대몰락 이후 도시의 대부분이 물에 잠기고 말았습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/a16b2a6f1de9d71d750ed8b14ebfcc8f07c8b6a4-1920x721.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "굴레에 갇힌 필경사",
+          "description": "축복의 빛 군도에 있던 하급 서기관들과 기록 보관원들은 어떤 참사가 일어났는지도 모른 채 대부분 필사대 앞에서 그대로 소멸되었습니다. 이 길 잃은 영혼은 끝없이 풀려 나오는 양피지에 자신의 고통을 미친듯이 휘갈기고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d65a839490400da28ae448bde17c607f7b2fcc1c-810x1058.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "강력한 의지",
+          "description": "가장 강력한 망령들은 대몰락 이후에도 성격과 욕망을 거의 그대로 유지하고 있으며, 약하고 상처 입기 쉬운 자들을 끝없이 괴롭히는 사악한 악령이 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/1ea9971724b9e783e3daaf0cef79f950c1f5060d-1097x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "잊힌 노래의 과부",
+          "description": "잊힌 노래의 과부는 재앙이 닥쳤을 때 새들에게 자유를 주려고 했던 새 수집가였지만, 지금은 기억할 수 없게 된 노래를 들으며 목적 없이 떠돌아다닙니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/1ca546dceeaaa8235afe6a6c3e061c818629382f-819x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "영혼의 길잡이",
+          "description": "영혼의 길잡이는 사악한 악령으로부터 약한 영혼을 안전하게 지켜 줍니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/91488631cd36573ee44bf09aa5c3009ad76eb719-899x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "끌어당김의 법칙",
+          "description": "그림자 군도에 발을 들여놓은 필멸자는 타락한 자의 영혼을 끌어들이게 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/f0d6298ad585b0e92cf20403bf0e636f8085912c-904x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "영원한 죽음",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8f93013a5aa14a3858ce6384fc8270eda1b644b3-813x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "헤카림",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5a0320ca7821477a38bb2ba97e1f98ebf3fd3da3-1448x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "그림자 군도 너머",
+          "description": "약한 영혼은 해로윙 기간에만 나타날 수 있지만 강력한 영혼은 항상 모습을 드러내며, 가끔은 그림자 군도 너머로 떠나기도 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/36187cfc2a4eb99e58c016a080479ead3de7a533-1874x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "쓰레쉬",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d79aa13198c86b89038844be4950adfe9f636823-1218x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "비옥한 땅",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a2dab6d1182615bbb21be6919357f2b6b8dc5875-1920x960.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "축복의 빛 군도",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/5d4e7caecc32fa879ccb404b6964ef4c282fb0cc-1920x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "외지인이 닿을 수 없는 곳",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/ad116c0774047f2ead38cf0c87598076ca5b1780-1923x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "건축학적 수수께끼",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8394b253655e8a9469590cbb8a0410f3a17ecf53-1080x1506.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "축복의 빛 군도의 다리",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/74fb331c5f5c74fcfb810a4fecbffdb8bbe8f234-1920x1085.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "도서관 내부",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7c2dde936d89497c8fe690028042f753a23e1ab6-805x1080.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "축복의 빛 군도의 주민들",
+          "description": null,
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c0f8e112090d753f0b5f79f426f66baaa27bee2a-1920x970.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [],
+      "champions": [
+        "Elise",
+        "Gwen",
+        "Hecarim",
+        "Kalista",
+        "Karthus",
+        "Maokai",
+        "Thresh",
+        "Vex",
+        "Viego",
+        "Yorick"
+      ]
+    },
+    {
+      "id": "ixtal",
+      "name": "이쉬탈",
+      "nameEn": "Ixtal",
+      "color": "#B9D45A",
+      "map": {
+        "x": 1311,
+        "y": 1356
+      },
+      "overview": [
+        "원소 마법으로 유명한 이쉬탈은 가장 먼저 슈리마 제국에 합류한 독립국 중 하나이다. 사실 이쉬탈 문화는 슈리마보다 훨씬 오래된 것으로 부흐루, 장엄한 헬리아, 금욕주의적인 타곤 등의 문명 형성에 영향을 미친 서부 이주민 문화의 일부다. 최초의 초월체 탄생에 큰 역할을 했을 가능성이 높다.",
+        "이쉬탈의 마법사들은 이웃을 멀리하고 주변의 야생을 방패처럼 이용해 공허와 다르킨으로부터 살아남았다. 이미 많은 것을 잃었지만, 전력을 다해 남은 것을 보호했다...",
+        "수천 년간 깊은 정글 속에 고립되어 있던 고고한 생태도시 이샤오칸은 현재 외부 영향을 거의 받지 않고 있다. 축복의 빛 군도의 대몰락과 뒤이은 룬 전쟁을 멀리서 지켜본 이쉬탈인들은 룬테라의 다른 모든 세력을 근본 없는 침략자로 보며, 불청객을 막기 위해 강력한 마법을 사용한다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/1a75d072fa01ec3d0cda3f87fc1bf18dce736424-5000x2811.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/670a63d489e907098afeafd2ce42a81e8e64bfcb.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/ixtal/",
+      "videos": [],
+      "gallery": [
+        {
+          "title": "미지의 변경 지대",
+          "description": "이쉬탈의 역사는 외부인들에게 알려진 바가 거의 없습니다. 녹서스, 빌지워터, 최근에는 필트오버 탐험가 조합까지 수년간 셀 수 없이 많은 사람이 신비로운 보물과 새로운 땅을 찾아 정글로 향했으나... 모두 흔적도 없이 사라졌습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/bb05a80c4083ed777d3da87a9e1d2ff1bd00833f-1600x900.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "이샤오칸",
+          "description": "사실 이쉬탈은 많은 이들이 상상하는 것처럼 버려진 황무지가 아닙니다. 이리저리 뻗어 있는 이샤오칸의 생태도시는 염탐하는 시선과 탐욕스러운 손길에서 벗어나 열대우림 깊숙한 곳에 안전하게 숨겨져 있습니다. 이샤오칸의 지배 가문 윤 탈이 자리한 대도시는 고대 슈리마인들이 최초의 태양 원판을 세우기 전부터 존재했습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/6b7e184e6b82d586d607f6a63261ae610811defa-3840x2160.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "물질 세계에 대한 통달",
+          "description": "각 생태도시는 교차하는 힘의 길로 연결되어 있으며, 특정 형태 혹은 분야의 원소 마법을 상징합니다. 가장 큰 생태도시에는 수만 명의 이쉬탈인 원소술사가 살고 있으며, 궁극의 경지에 오르기 위해 연구에 쏟은 시간을 기준으로 사회적 계층이 정해집니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a6dd4e10efce4060663ebde2e9ec18c76b8df21a-3840x2310.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "비전 지식",
+          "description": "대도시에서 멀어질수록 전문적이고 명망 있는 원소 마법을 만날 수 있습니다. 높은 산 위의 비교적 작은 생태도시에 사는 마법사들은 불, 바위, 자성에 대한 지식을 조합해 땅에서 추출한 귀중한 금속을 간단한 몸짓만으로 정교한 형태로 가공합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/7b11239cf024358011444e7d70bb2badbb6b33e2-6000x3155.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "원소 용",
+          "description": "특이하게도 이쉬탈 전역의 버려진 유적에는 상당한 수의 용이 살고 있습니다. 이 무시무시한 생물들은 공허에 대항한 슈리마의 전쟁 이후 인간의 편에 서서 싸운 적이 없습니다. 이제 용들은 간섭받지 않고 살아가는 것에 만족하고 있는 것으로 보입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/80253aa1b93f81efeb092a0f6618a62ae14cb912-6000x3365.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "액시오마타",
+          "description": "이쉬탈인에게 있어 세상은 자신만이 지배할 수 있는 물질적 힘의 거대한 융합체일 뿐입니다. 가장 단순한 것부터 가장 복잡한 것까지, 각 원소 마법은 숫자가 매겨진 액시옴에 의해 관리되며, 해당 마법을 가르치는 생태도시에서 신성한 것으로 취급받고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/941c0fcc77f3798faa6c852b91190b2b99a636a6-1900x1147.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "비달리온",
+          "description": "이샤오칸의 대도시에는 거대한 내실이 있습니다. 이 내실은 의도적으로 이쉬탈 정중앙에 배치되었으며, 이쉬탈인들은 그곳이 룬테라의 중심이라고 믿습니다. 안에는 마법을 물질적 형태로 짜낼 수 있는 고대 유물, 비달리온이 떠 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/d478dc1ab6bb424645305b416cb565a7663dc028-1920x1194.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "힘의 의복",
+          "description": "비달리온은 지배 계급인 윤 탈 신분에 막 오른 자에게 그들의 마법이 담긴 의복을 짜 주며, 은은하게 빛나는 이 옷은 착용자의 욕구에 반응합니다. 이는 타인을 이끌고 가르칠 진정한 원소의 달인이라는 지위의 증표입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3a62261ed08f4cf03c3f6f7e7530d072024de78c-1900x1040.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "이쉬탈인들은 액시오마타를 일상에 접목하기 위해 오랜 시간 노력해 왔습니다. 광부는 열여섯 번째 액시옴을 이용해 지면의 바위를 깃털 꾸러미처럼 손쉽게 들어 올려 옮길 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a5d67272579fdc6dc944045a40f7d59ca5fd5d0c-2550x3492.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "물질의 본질적인 특성을 깨닫고 이해하면, 더욱 쉽게 조종할 수 있습니다. 망치와 정으로 바위를 깎으려면 몇 시간이 걸리지만, 숙련된 원소술사는 같은 결과를 단 몇 분 만에 얻을 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/15561c8c7ad28e2eda6e4ae54ed0ba3074bb9627-4320x4200.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "액시옴에 숙달했다고 해서 자신이 휘두르는 원소의 힘으로부터 안전한 것은 아닙니다. 야금학자는 불을 내뿜는 것만으로도 용광로를 달굴 수 있지만, 주의하지 않으면 손을 델 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/b1df6d970fad36da7a40678251e7e778401a92f6-1900x2459.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "마법만으로는 인류를 먹여 살릴 수 없으나, 농경과 수렵 환경을 비약적으로 향상할 수 있습니다. 세 번째 액시옴으로 수면 아래에 원하는 조류를 만들어내면 초보 작살잡이라도 대어를 꿰어 올릴 수 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a57593d32a61f6ef5cd6cd72f2178164224aad35-2550x3300.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "전통에 따르면 중요한 메시지는 문자가 아닌 기억으로 보존해야 합니다. 대도시에서 소식을 가져오는 전언관은 다섯 번째 액시옴으로 신속히 이동하고 목소리를 증폭해 모두에게 공표합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/4d18f20326cb54a3fdc67c698176509a8faf3775-1470x1779.jpg?accountingTag=LoL"
+        },
+        {
+          "title": null,
+          "description": "마법과 국경 폐쇄로 안전을 확보하는 이쉬탈에는 군대가 없습니다. 직업 군인에 가장 가까운 직업은 생태도시 간 힘의 길을 끝없이 순찰하는 이샤오칸의 도로 파수꾼으로, 이들은 많은 존경을 받습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8bec005ffcd07e6f29e205d863e001f73977e95b-2550x3300.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "지배 계급",
+          "description": "셀 수 없이 오랜 세월 동안, 이쉬탈의 비밀은 가장 유능하고 현명한 원소술사들에 의해 지켜져 왔습니다. 윤 탈이 되는 데는 정해진 자격 요건이 없으나, 그 자리에 오르고자 하는 자들은 자기 능력의 한계를 시험받아야 하며 시험을 참관하는 모든 윤 탈에게 만장일치로 인정받아야 합니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0d552ab661f4b4aac1b01dcf40329ad4e82448ad-3000x1200.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "치안관",
+          "description": "가장 신뢰받는 윤 탈은 옴카, 졸렌, 파레사 등 이샤오칸 너머의 외진 마을 및 정착지에 치안관으로 선출될 수 있습니다. 이들의 임무는 주민 간의 분쟁을 해결하고, 윤 탈이 되려는 자들의 능력을 시험하며, 이쉬탈인들이 외부인들과 최대한 마주치지 않도록 하는 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/999f76bb27a44a0e57283bfc3f246f01f99f9552-2400x1016.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "특권층의 자녀들",
+          "description": "현재 윤 탈의 가장 높은 자리에 앉아 있는 자들은 열 명의 딸을 두고 있으며, 이들은 \"윤알라이\"라는 경칭으로 불립니다. 수 세대에 걸쳐 물려받은 재능에 걸맞게, 이들 모두는 상당히 어린 나이에 비달리온을 마주했습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/c250958652398a9bc63a891042ce2c9e8591ca32-1900x1014.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [
+        {
+          "name": "윤 탈",
+          "quote": {
+            "text": "이샤오칸의 지배 가문 윤 탈이 자리한 대도시는 고대 슈리마인들이 최초의 태양 원판을 세우기 전부터 존재했습니다.",
+            "source": {
+              "type": "region",
+              "id": "ixtal"
+            }
+          }
+        }
+      ],
+      "champions": [
+        "Malphite",
+        "Milio",
+        "Neeko",
+        "Nidalee",
+        "Qiyana",
+        "Rengar",
+        "Skarner",
+        "Zyra"
+      ]
+    },
+    {
+      "id": "void",
+      "name": "공허",
+      "nameEn": "The Void",
+      "color": "#A86CF2",
+      "map": {
+        "x": 1294,
+        "y": 1561
+      },
+      "overview": [
+        "이 우주가 탄생하던 날, 공허도 함께 생겨났다. 우주 너머에 자리한, 우리가 알 수 없는 ‘무’의 표상으로서. 공허는 채워지지 않는 허기의 힘이며, 그 주인인 미지의 주시자들이 마지막 파멸의 시간을 알리기를 기다리며 영겁의 세월을 보내고 있다.",
+        "필멸의 존재가 공허의 힘과 접촉하면 영겁의 비현실을 일별한 대가로 극도의 고뇌와 고통을 겪게 되며 제아무리 강인한 영혼의 소유자도 정신이 산산조각이 나 버린다. 공허의 영역에 살고 있는 생명체들은 지각력이 거의 없는 경우가 많으며, 룬테라 전체를 완전한 망각으로 끌어넣는다는 한 가지 목적만을 위해 만들어진 것처럼 보인다."
+      ],
+      "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7107e5dbca7887931748e7ae0924e6eda17ef6f4-1920x1064.jpg?accountingTag=LoL",
+      "video": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/universe/d02e1a8e54aa5b4ea0bcbb430c5e1bb697400fa5.webm?accountingTag=LoL",
+      "universeUrl": "https://universe.leagueoflegends.com/ko_KR/region/void/",
+      "videos": [],
+      "gallery": [
+        {
+          "title": "알 수 없는 힘",
+          "description": "룬테라에 처음 모습을 드러냈던 가공할 공허의 생명체들은 지금은 땅속 저 깊고 깊은 어둠 속에 잠들어 있다고 합니다. 그 말대로라면 수천 년을 잠들어 있는 셈이죠. 그들이 다시 일어나 모습을 드러낼 때가 다가오고 있습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/7107e5dbca7887931748e7ae0924e6eda17ef6f4-1920x1064.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "이케시아 함락",
+          "description": "고대 도시 이케시아의 장벽 앞에서 공허와의 위대하고도 끔찍한 전투가 펼쳐졌습니다. 그 후, 그 저주받은 도시 주변의 땅은 모두 황무지로 변해 버렸고 슈리마 지도상에서 완전히 사라졌습니다. 어리석은 바람일지 모르나, 인간들은 한때 자신들의 땅을 뒤흔들었던 공허의 공포가 사라지기만을 바랄 뿐이었습니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe/cff392be16fbc5d58802be94d37be8d40dcca3ef-1920x866.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "균열",
+          "description": "이케시아 외곽에는 균열이 자리 잡고 있습니다. 이제는 역사의 뒤안길로 사라져버린 그 옛날 언젠가 땅속 깊은 곳에서 공허가 터져 나왔다는 걸 보여주는 증거입니다. 용감한 이들과 호기심 넘치는 이들이 이 균열에 관심을 보이지만 그 아래 어둠 속으로 몸을 던져 볼 만큼 무모한 이는 없을 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/0201dc831ca0c28855514831cbe1cc5f825f20f8-1920x839.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "황폐화",
+          "description": "공허 생명체를 물리치는 방법은 별로 알려진 게 없는데, 그중 하나가 바로 이들을 굶겨 죽이는 것입니다. 주변에 유기체나 마법의 힘이 없으면 이들은 성장을 멈추다 휴면기에 들어갑니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/752045abbbe86c4f3cbdf76300a3cd680b97dfbe-1920x1019.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "공허 태생",
+          "description": "공허는 수많은 생물을 만들어 냈으나 어느 하나 똑같은 것이 없습니다. 공허 태생 생명체의 기이한 형태는 무시무시한 만큼 다양하며, 다만 공통점이 있다면 모두 끝없는 허기를 느끼며 괴상하게 고동치는 심장 때문에 끝없이 전진한다는 것입니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/279dabdfd5ce59faaec4ab2b89a2717145ea2b30-1920x1053.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "어둠의 갑옷",
+          "description": "전설에 따르면 막 룬테라의 대기에 발을 들인 공허 태생은 대체로 질긴 형태에 하얗고 유연하지만, 시간이 지나면서 몸의 분절이 어둡고 단단한 껍질로 덮이면서 어떤 무기도 뚫을 수 없게 됩니다.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/8ec09a29f4be18a50a7593cd1fc47d2198bb33ca-1920x2012.jpg?accountingTag=LoL"
+        },
+        {
+          "title": "공허의 손길",
+          "description": "수 세기 동안 지상의 수많은 필멸자가 공허의 부름에 답하거나 공허 속으로 끌려들어 갔습니다. 그중에서 극히 일부가 살아 돌아오긴 했지만 하나같이 다른 사람이 되어 돌아왔죠.",
+          "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/a44368fba7e954b300db46b11f37a1c5d4617ccd-1920x955.jpg?accountingTag=LoL"
+        }
+      ],
+      "factions": [],
+      "champions": [
+        "Belveth",
+        "Chogath",
+        "Kaisa",
+        "Kassadin",
+        "Khazix",
+        "KogMaw",
+        "Malzahar",
+        "RekSai",
+        "Velkoz"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "demacia-noxus",
+      "title": "데마시아와 녹서스",
+      "titleEn": "Demacia × Noxus",
+      "kind": "war",
+      "regions": [
+        "demacia",
+        "noxus"
+      ],
+      "champions": [
+        "Sion",
+        "XinZhao"
+      ],
+      "quotes": [
+        {
+          "text": "과거 사이온은 데마시아 왕을 맨손으로 목 졸라 살해한 전공으로 녹서스에서 존경을 받았다.",
+          "source": {
+            "type": "champion",
+            "id": "Sion"
+          }
+        },
+        {
+          "text": "신 짜오는 한 때 녹서스의 검투사로 싸우는 형벌에 처해져 셀 수 없이 많은 시합에서 살아남았지만 데마시아 군이 신 짜오를 해방시켜 준 후, 용감한 해방군인 데마시아 군에 목숨을 다해 충성하기로 맹세했다.",
+          "source": {
+            "type": "champion",
+            "id": "XinZhao"
+          }
+        }
+      ]
+    },
+    {
+      "id": "noxus-ionia",
+      "title": "녹서스의 아이오니아 침공",
+      "titleEn": "The Invasion of Ionia",
+      "kind": "war",
+      "regions": [
+        "noxus",
+        "ionia"
+      ],
+      "champions": [],
+      "quotes": [
+        {
+          "text": "그러나 12년 전 녹서스가 최초의 땅을 침략했을 때 모든 것이 바뀌었습니다.",
+          "source": {
+            "type": "region",
+            "id": "ionia"
+          }
+        },
+        {
+          "text": "제국의 군대가 끊임없이 아이오니아를 공격했고, 아이오니아는 몇 년 뒤 큰 희생을 치르고 나서야 이들을 몰아낼 수 있었습니다.",
+          "source": {
+            "type": "region",
+            "id": "ionia"
+          }
+        },
+        {
+          "text": "현재 아이오니아는 불안정한 평화 속에 자리 잡고 있습니다. 전쟁은 각 지역 사이에 분열을 가져왔습니다.",
+          "source": {
+            "type": "region",
+            "id": "ionia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "piltover-zaun",
+      "title": "필트오버와 자운",
+      "titleEn": "Piltover & Zaun",
+      "kind": "divide",
+      "regions": [
+        "piltover",
+        "zaun"
+      ],
+      "champions": [],
+      "quotes": [
+        {
+          "text": "자운과 필트오버는 원래 한 도시였고, 갈라선 지금도 공생 관계를 유지하고 있다.",
+          "source": {
+            "type": "region",
+            "id": "zaun"
+          }
+        },
+        {
+          "text": "필트오버로 들어오는 상품들의 상당 부분이 자운의 암시장으로 흘러들며, 필트오버의 규제가 너무 갑갑하다고 생각하는 마법공학 연구자들은 모든 것이 허용되는 자운으로 와 위험한 연구를 진행하기도 한다.",
+          "source": {
+            "type": "region",
+            "id": "zaun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "freljord-tribes",
+      "title": "프렐요드의 세 부족",
+      "titleEn": "The Three Tribes",
+      "kind": "internal",
+      "regions": [
+        "freljord"
+      ],
+      "champions": [
+        "Ashe",
+        "Sejuani",
+        "Lissandra"
+      ],
+      "quotes": [
+        {
+          "text": "수천 년 전, 세 자매 아바로사, 세릴다, 리산드라 사이의 동맹이 룬테라 전체를 소리 없이 위협한 전쟁으로 인해 깨졌습니다.",
+          "source": {
+            "type": "region",
+            "id": "freljord"
+          }
+        },
+        {
+          "text": "아바로사 부족의 냉기의 화신이자 전쟁의 어머니인 애쉬는 북방에서 가장 규모가 큰 군단을 이끌고 있다.",
+          "source": {
+            "type": "champion",
+            "id": "Ashe"
+          }
+        },
+        {
+          "text": "세주아니는 프렐요드에서 가장 공포스러운 부족 중 하나로 꼽히는 겨울 발톱 부족의 잔혹하고 무자비한 냉기의 화신이자 전쟁의 어머니이다.",
+          "source": {
+            "type": "champion",
+            "id": "Sejuani"
+          }
+        },
+        {
+          "text": "서리방패의 부단한 노력에도 불구하고 고대 신들과 수수께끼의 설인, 잠들지 못하는 정령 주술사의 신화와 전설은 사라지지 않았습니다.",
+          "source": {
+            "type": "region",
+            "id": "freljord"
+          }
+        }
+      ]
+    },
+    {
+      "id": "black-mist",
+      "title": "그림자 군도와 검은 안개",
+      "titleEn": "The Black Mist",
+      "kind": "curse",
+      "regions": [
+        "shadow-isles"
+      ],
+      "champions": [],
+      "quotes": [
+        {
+          "text": "현재는 사악한 검은 안개가 군도를 영원히 뒤덮고 있으며, 토양은 암흑 마법에 의해 더럽혀지고 말았습니다.",
+          "source": {
+            "type": "region",
+            "id": "shadow-isles"
+          }
+        },
+        {
+          "text": "검은 안개 안에서 목숨을 잃는 자는 영원히 이 악몽 같은 땅을 떠도는 저주에 걸리게 됩니다.",
+          "source": {
+            "type": "region",
+            "id": "shadow-isles"
+          }
+        },
+        {
+          "text": "그림자 군도의 힘은 해가 갈수록 더 강해지고 있으며, 그 힘을 빌려 강력한 망령들이 룬테라를 점점 잠식하고 있습니다.",
+          "source": {
+            "type": "region",
+            "id": "shadow-isles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shurima-void",
+      "title": "슈리마, 이케시아, 그리고 공허",
+      "titleEn": "Icathia & the Void",
+      "kind": "war",
+      "regions": [
+        "shurima",
+        "void"
+      ],
+      "champions": [],
+      "quotes": [
+        {
+          "text": "종종 이케시아 같은 국가가 반란을 일으켰지만, 무자비하게 짓밟혔습니다.",
+          "source": {
+            "type": "region",
+            "id": "shurima"
+          }
+        },
+        {
+          "text": "고대 도시 이케시아의 장벽 앞에서 공허와의 위대하고도 끔찍한 전투가 펼쳐졌습니다.",
+          "source": {
+            "type": "region",
+            "id": "void"
+          }
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "era": "태초",
+      "eraEn": "The Beginning",
+      "ordered": true,
+      "events": [
+        {
+          "id": "void-born",
+          "title": "공허의 탄생",
+          "regions": [
+            "void"
+          ],
+          "quotes": [
+            {
+              "text": "이 우주가 탄생하던 날, 공허도 함께 생겨났다.",
+              "source": {
+                "type": "region",
+                "id": "void"
+              }
+            }
+          ],
+          "champions": []
+        }
+      ],
+      "note": null
+    },
+    {
+      "era": "수천 년 전",
+      "eraEn": "Thousands of Years Ago",
+      "ordered": false,
+      "note": "이 시대 사건들 사이의 정확한 순서는 공식 자료에 명시되어 있지 않아요.",
+      "events": [
+        {
+          "id": "ixtal-elder",
+          "title": "슈리마보다 오래된 이쉬탈 문명",
+          "regions": [
+            "ixtal"
+          ],
+          "quotes": [
+            {
+              "text": "사실 이쉬탈 문화는 슈리마보다 훨씬 오래된 것으로",
+              "source": {
+                "type": "region",
+                "id": "ixtal"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "shurima-empire",
+          "title": "슈리마 제국의 번영",
+          "regions": [
+            "shurima"
+          ],
+          "quotes": [
+            {
+              "text": "슈리마 제국은 대륙 전체를 다스릴 정도로 번성했던 문명이었습니다.",
+              "source": {
+                "type": "region",
+                "id": "shurima"
+              }
+            },
+            {
+              "text": "과거 막강한 신성전사와 초월체 군단을 통해 남부의 여러 민족을 통일했고, 항구적인 평화를 유지했죠.",
+              "source": {
+                "type": "region",
+                "id": "shurima"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "icathia",
+          "title": "이케시아와 공허의 전투",
+          "regions": [
+            "shurima",
+            "void"
+          ],
+          "quotes": [
+            {
+              "text": "고대 도시 이케시아의 장벽 앞에서 공허와의 위대하고도 끔찍한 전투가 펼쳐졌습니다.",
+              "source": {
+                "type": "region",
+                "id": "void"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "shurima-fall",
+          "title": "마지막 황제의 초월 실패",
+          "regions": [
+            "shurima"
+          ],
+          "quotes": [
+            {
+              "text": "슈리마의 마지막 황제가 초월에 실패하면서 수도는 폐허가 되었고 제국의 영광스러운 역사는 신화로 전락했습니다.",
+              "source": {
+                "type": "region",
+                "id": "shurima"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "three-sisters",
+          "title": "세 자매의 동맹이 깨지다",
+          "regions": [
+            "freljord"
+          ],
+          "champions": [
+            "Lissandra"
+          ],
+          "quotes": [
+            {
+              "text": "수천 년 전, 세 자매 아바로사, 세릴다, 리산드라 사이의 동맹이 룬테라 전체를 소리 없이 위협한 전쟁으로 인해 깨졌습니다.",
+              "source": {
+                "type": "region",
+                "id": "freljord"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "era": "약 천 년 전",
+      "eraEn": "About a Thousand Years Ago",
+      "ordered": true,
+      "note": "대몰락 → 룬 전쟁 → 데마시아 건국 순서는 공식 자료에 근거해요.",
+      "events": [
+        {
+          "id": "ruination",
+          "title": "축복의 빛 군도의 대몰락",
+          "regions": [
+            "shadow-isles"
+          ],
+          "quotes": [
+            {
+              "text": "약 천 년 전, 마법으로 인해 전례 없는 대재앙이 발생하면서 물질 세계와 영혼 세계 사이의 장벽이 파괴되었고",
+              "source": {
+                "type": "region",
+                "id": "shadow-isles"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "rune-wars",
+          "title": "룬 전쟁",
+          "regions": [
+            "ixtal",
+            "demacia"
+          ],
+          "quotes": [
+            {
+              "text": "축복의 빛 군도의 대몰락과 뒤이은 룬 전쟁을 멀리서 지켜본",
+              "source": {
+                "type": "region",
+                "id": "ixtal"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "demacia-founded",
+          "title": "데마시아 건국",
+          "regions": [
+            "demacia"
+          ],
+          "quotes": [
+            {
+              "text": "악몽 같은 룬 전쟁 이후 마법을 피하기 위한 피신처로 세워진 수도",
+              "source": {
+                "type": "region",
+                "id": "demacia"
+              }
+            }
+          ],
+          "champions": []
+        }
+      ]
+    },
+    {
+      "era": "시기 미상",
+      "eraEn": "Undated",
+      "ordered": false,
+      "note": "공식 자료에 시기가 명시되지 않은 사건이에요.",
+      "events": [
+        {
+          "id": "noxus-rise",
+          "title": "녹서스의 건국과 확장",
+          "regions": [
+            "noxus"
+          ],
+          "quotes": [
+            {
+              "text": "녹시이는 한때 사나운 야만 부족이었으나 현재 영토의 수도가 된 고대 도시를 파괴한 뒤 그곳에 자리 잡았습니다.",
+              "source": {
+                "type": "region",
+                "id": "noxus"
+              }
+            },
+            {
+              "text": "해를 거듭할수록 국경을 넓혀 갔습니다.",
+              "source": {
+                "type": "region",
+                "id": "noxus"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "demacian-king",
+          "title": "데마시아 왕의 죽음",
+          "regions": [
+            "demacia",
+            "noxus"
+          ],
+          "champions": [
+            "Sion"
+          ],
+          "quotes": [
+            {
+              "text": "과거 사이온은 데마시아 왕을 맨손으로 목 졸라 살해한 전공으로 녹서스에서 존경을 받았다.",
+              "source": {
+                "type": "champion",
+                "id": "Sion"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "era": "12년 전",
+      "eraEn": "Twelve Years Ago",
+      "ordered": true,
+      "events": [
+        {
+          "id": "ionia-invasion",
+          "title": "녹서스의 아이오니아 침공",
+          "regions": [
+            "noxus",
+            "ionia"
+          ],
+          "quotes": [
+            {
+              "text": "그러나 12년 전 녹서스가 최초의 땅을 침략했을 때 모든 것이 바뀌었습니다.",
+              "source": {
+                "type": "region",
+                "id": "ionia"
+              }
+            }
+          ],
+          "champions": []
+        }
+      ],
+      "note": null
+    },
+    {
+      "era": "현재",
+      "eraEn": "The Present",
+      "ordered": false,
+      "events": [
+        {
+          "id": "jarvan",
+          "title": "자르반 4세의 즉위",
+          "regions": [
+            "demacia"
+          ],
+          "champions": [
+            "JarvanIV"
+          ],
+          "quotes": [
+            {
+              "text": "하지만 자르반 3세의 갑작스러운 죽음으로 유일한 후계자로서 왕좌에 오른 왕자 자르반 4세를 귀족들은 여전히 인정하지 않고 있다.",
+              "source": {
+                "type": "region",
+                "id": "demacia"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ionia-peace",
+          "title": "아이오니아의 불안한 평화",
+          "regions": [
+            "ionia"
+          ],
+          "quotes": [
+            {
+              "text": "현재 아이오니아는 불안정한 평화 속에 자리 잡고 있습니다.",
+              "source": {
+                "type": "region",
+                "id": "ionia"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "ashe-tribes",
+          "title": "애쉬에게 모여드는 부족들",
+          "regions": [
+            "freljord"
+          ],
+          "champions": [
+            "Ashe"
+          ],
+          "quotes": [
+            {
+              "text": "거칠고 독립적인 부족과 집단들은 좀 더 평화로운 미래를 위해 아바로사의 젊은 여왕 애쉬에게 충성을 바치기 시작했습니다.",
+              "source": {
+                "type": "region",
+                "id": "freljord"
+              }
+            }
+          ]
+        },
+        {
+          "id": "azir-rumor",
+          "title": "아지르 부활의 소문",
+          "regions": [
+            "shurima"
+          ],
+          "champions": [
+            "Azir"
+          ],
+          "quotes": [
+            {
+              "text": "바로 슈리마의 황제 아지르가 부활해 자신들을 새로운 번영의 시대로 이끌 것이라는 소문 말이죠.",
+              "source": {
+                "type": "region",
+                "id": "shurima"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pirate-king",
+          "title": "빌지워터 '해적왕'의 실종",
+          "regions": [
+            "bilgewater"
+          ],
+          "quotes": [
+            {
+              "text": "빌지워터의 마지막 '해적왕'이 사라지면서 도시는 과도기에 접어들었습니다.",
+              "source": {
+                "type": "region",
+                "id": "bilgewater"
+              }
+            }
+          ],
+          "champions": []
+        },
+        {
+          "id": "mist-spreads",
+          "title": "검은 안개의 확장",
+          "regions": [
+            "shadow-isles"
+          ],
+          "quotes": [
+            {
+              "text": "그림자 군도의 힘은 해가 갈수록 더 강해지고 있으며",
+              "source": {
+                "type": "region",
+                "id": "shadow-isles"
+              }
+            }
+          ],
+          "champions": []
+        }
+      ],
+      "note": null
+    }
+  ]
+}

@@ -71,12 +71,14 @@ export function DiscoverHero({ onStart }: DiscoverHeroProps) {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="eyebrow mb-4">Discover the World</p>
+          <p className="eyebrow mb-4">Runeterra</p>
           <h1 className="text-gradient-gold font-display text-display-xl uppercase drop-shadow-[0_6px_30px_rgb(0_0_0/0.6)]">
-            Runeterra
+            Explore Runeterra
           </h1>
+          <p className="mt-3 font-display text-display-sm uppercase tracking-[0.2em] text-text">A World Beyond the Rift</p>
           <p className="mt-5 max-w-xl text-body-lg text-text-secondary">
-            리그 오브 레전드의 무대, 룬테라. 서로 다른 문화와 역사를 지닌 여덟 지역으로 여정을 떠나 보세요.
+            리그 오브 레전드의 무대, 룬테라. 지도 위 열두 지역을 둘러보고, 그 땅의 챔피언과 세력, 역사를 따라 여정을 떠나
+            보세요.
           </p>
           <button
             type="button"
