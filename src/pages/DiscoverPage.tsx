@@ -57,19 +57,7 @@ export function DiscoverPage() {
     <div>
       <DiscoverHero onStart={() => document.getElementById('world-map')?.scrollIntoView({ behavior: 'smooth' })} />
 
-      {/* World intro */}
-      <section aria-label="세계관 소개" className="container-page section">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow">The World</p>
-          <h2 className="mt-3 font-display text-display-md uppercase text-text">A World of Many Realms</h2>
-          <p className="mt-6 text-body-lg text-text-secondary">
-            룬테라는 리그 오브 레전드와 그 세계관 이야기들이 펼쳐지는 세계예요. 이 아카이브의 지역·세력·역사 정보는 Riot
-            Games 공식 유니버스와 공식 룬테라 지도를 바탕으로 하고, 모든 인용문에 출처를 표시했어요.
-          </p>
-        </Reveal>
-      </section>
-
-      <Block id="world-map" eyebrow="World Map" title="Map of Runeterra" description="공식 룬테라 지도 위의 핀을 눌러 지역을 살펴보세요.">
+      <Block id="world-map" className="pt-section" eyebrow="World Map" title="Map of Runeterra" description="공식 룬테라 지도 위의 핀을 눌러 지역을 살펴보세요.">
         <WorldMap onOpenRegion={openRegion} />
       </Block>
 
@@ -111,19 +99,21 @@ export function DiscoverPage() {
 
 function Block({
   id,
+  className,
   eyebrow,
   title,
   description,
   children,
 }: {
   id?: string;
+  className?: string;
   eyebrow: string;
   title: string;
   description: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-label={title} className="container-page scroll-mt-header pb-section">
+    <section id={id} aria-label={title} className={`container-page scroll-mt-header pb-section ${className ?? ''}`}>
       <Reveal>
         <div className="mb-10">
           <p className="eyebrow">{eyebrow}</p>
