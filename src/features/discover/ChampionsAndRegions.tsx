@@ -102,7 +102,7 @@ export function ChampionsAndRegions({ onOpenChampion }: Props) {
                         style={{ background: home?.color }}
                       />
                     </span>
-                    <span className="w-full truncate text-center text-[13px] text-text-secondary group-hover:text-text">
+                    <span className="line-clamp-2 w-full break-keep text-center text-[13px] leading-tight text-text-secondary group-hover:text-text">
                       {c.name}
                     </span>
                   </button>

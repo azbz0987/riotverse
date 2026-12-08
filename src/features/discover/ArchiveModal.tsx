@@ -194,7 +194,7 @@ function RegionView({
                   loading="lazy"
                   className="aspect-square w-full rounded-md border-2 border-transparent object-cover transition-colors group-hover:border-[var(--region)]"
                 />
-                <span className="truncate text-[13px] text-text-secondary group-hover:text-text">{c.name}</span>
+                <span className="line-clamp-2 break-keep text-center text-[13px] leading-tight text-text-secondary group-hover:text-text">{c.name}</span>
               </button>
             </li>
           ))}

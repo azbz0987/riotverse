@@ -150,7 +150,7 @@ export function DesignSystemPreview() {
                     <div className="space-y-0.5 p-3">
                       <p className="text-body-sm font-semibold text-text">{c.name}</p>
                       <p className="text-data text-data-sm text-text-secondary">{c.hex}</p>
-                      <p className="truncate font-data text-[13px] text-text-muted">{c.token}</p>
+                      <p className="break-all font-data text-[13px] text-text-muted">{c.token}</p>
                     </div>
                   </div>
                 ))}
