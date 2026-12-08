@@ -3,7 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
 import { cn } from '@/lib/cn';
-import { MAP, REGIONS, SOURCES, getRegion } from '@/lib/regions';
+import { CREST_INK_DX, MAP, REGIONS, SOURCES, crest, getRegion } from '@/lib/regions';
 
 /**
  * The map is cropped to the inhabited part of the official 2048×2048 texture
@@ -15,8 +15,6 @@ const CROP_H = CROP.bottom - CROP.top;
 const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', zaun: 'right' };
 /** Piltover and Zaun share one official pin: their crests are drawn a little apart so both show. */
 const NUDGE: Record<string, string> = { piltover: '-1rem', zaun: '1rem' };
-/** Official region crests from the LoL Universe site (universe.leagueoflegends.com/images/*_crest_icon.png). */
-const crest = (id: string) => `${import.meta.env.BASE_URL}crests/${id}.png`;
 
 /** Pin position as % of the cropped map. */
 const pos = (x: number, y: number) => ({
@@ -83,7 +81,8 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 {/* Soft dark halo so the gold crest reads on any terrain */}
                 <span
                   aria-hidden
-                  className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--color-bg-deep)/0.75)_0%,transparent_70%)] md:h-16 md:w-16"
+                  className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--color-bg-deep)/0.7)_0%,transparent_70%)] md:h-12 md:w-12"
+                  style={{ left: `${50 + (CREST_INK_DX[r.id] ?? 0)}%` }}
                 />
                 {/*
                   Region-colour glow: blurred until only the colour remains, breathing in opacity only
@@ -92,9 +91,10 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] blur-[10px] transition-opacity duration-base md:h-12 md:w-12 md:blur-[14px]',
+                    'absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] blur-[7px] transition-opacity duration-base md:h-8 md:w-8 md:blur-[10px]',
                     active || hinted ? 'opacity-70' : selected ? 'opacity-0' : 'animate-glow',
                   )}
+                  style={{ left: `${50 + (CREST_INK_DX[r.id] ?? 0)}%` }}
                 />
                 {/* Crest */}
                 <img

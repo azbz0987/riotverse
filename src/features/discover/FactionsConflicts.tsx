@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
 import { cn } from '@/lib/cn';
 import { getChampion } from '@/lib/champions';
-import { CONFLICTS, MAP, REGIONS, getRegion } from '@/lib/regions';
+import { CONFLICTS, CREST_INK_DX, MAP, REGIONS, crest, getRegion } from '@/lib/regions';
 import type { Conflict, ConflictKind } from '@/types/region';
 import { QuoteBlock } from './QuoteBlock';
 
@@ -17,8 +17,7 @@ const NEAR = 160;
 const NUDGE: Record<string, number> = { piltover: -40, zaun: 40 };
 /** Crest size on the map, in map units. */
 const CREST = 76;
-/** Official region crests from the LoL Universe site. */
-const crest = (id: string) => `${import.meta.env.BASE_URL}crests/${id}.png`;
+
 
 const KIND: Record<ConflictKind, { label: string; color: string; dash?: string }> = {
   war: { label: '전쟁 · 침공', color: '#F0506E', dash: '18 12' },
@@ -69,7 +68,7 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
               return (
                 <g key={r.id} opacity={involved ? 1 : 0.5} style={{ transition: 'opacity 300ms' }}>
                   <circle cx={x} cy={y} r={CREST * 0.85} fill="url(#crest-halo)" />
-                  {involved && <circle cx={x} cy={y} r={CREST * 0.45} fill={r.color} opacity={0.6} filter="url(#crest-glow)" />}
+                  {involved && <circle cx={x + ((CREST_INK_DX[r.id] ?? 0) / 100) * CREST} cy={y} r={CREST * 0.45} fill={r.color} opacity={0.6} filter="url(#crest-glow)" />}
                   <image
                     href={crest(r.id)}
                     x={x - CREST / 2}
@@ -191,7 +190,13 @@ const CHIP =
 /** A line between two regions, or a ring around one region; clickable. */
 function ConflictMark({ conflict, active, onSelect }: { conflict: Conflict; active: boolean; onSelect: (id: string) => void }) {
   const style = KIND[conflict.kind];
-  const points = conflict.regions.map((id) => getRegion(id)?.map).filter((p): p is { x: number; y: number } => Boolean(p));
+  // Where each crest is drawn (Piltover / Zaun are spread apart), so marks line up with the crests.
+  const points = conflict.regions
+    .map((id) => {
+      const p = getRegion(id)?.map;
+      return p && { x: p.x + (NUDGE[id] ?? 0), y: p.y };
+    })
+    .filter((p): p is { x: number; y: number } => Boolean(p));
   const common = {
     stroke: style.color,
     strokeWidth: active ? 16 : 8,
@@ -222,8 +227,10 @@ function ConflictMark({ conflict, active, onSelect }: { conflict: Conflict; acti
   if (!a) return null;
   const cx = points.reduce((s, p) => s + p.x, 0) / points.length;
   const cy = points.reduce((s, p) => s + p.y, 0) / points.length;
+  // Wide enough to clear every crest it surrounds.
+  const spread = Math.max(...points.map((p) => Math.hypot(p.x - cx, p.y - cy)));
   return (
-    <circle cx={cx} cy={cy} r={active ? 96 : 80} {...common}>
+    <circle cx={cx} cy={cy} r={spread + (active ? 96 : 80)} {...common}>
       <title>{conflict.title}</title>
     </circle>
   );

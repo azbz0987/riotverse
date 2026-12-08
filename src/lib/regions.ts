@@ -44,3 +44,11 @@ export function sourceLabel(source: QuoteSource): string {
 const UNIVERSE_SLUG: Record<string, string> = { Renata: 'renataglasc' };
 export const universeChampionSlug = (championId: string) => UNIVERSE_SLUG[championId] ?? championId.toLowerCase();
 export const UNIVERSE_API = 'https://universe-meeps.leagueoflegends.com/v1/ko_kr';
+
+/** Official region crest (LoL Universe site, universe.leagueoflegends.com/images/*_crest_icon.png), served from public/crests. */
+export const crest = (id: string) => `${import.meta.env.BASE_URL}crests/${id}.png`;
+/**
+ * Horizontal offset (% of the crest box) from the image centre to where the crest's ink actually sits.
+ * A few crests are drawn off-centre (the Void's swirl leans left); glows follow the ink, not the box.
+ */
+export const CREST_INK_DX: Record<string, number> = { void: -8.6, ionia: -5.3, targon: -5.6 };
