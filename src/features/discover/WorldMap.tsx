@@ -11,8 +11,11 @@ import { CREST_INK_DX, MAP, REGIONS, SOURCES, crest, getRegion } from '@/lib/reg
  */
 const CROP = { top: 430, bottom: 1880 };
 const CROP_H = CROP.bottom - CROP.top;
-/** Piltover and Zaun sit side by side: their labels go out to the side instead of below, clear of Noxus and Ixtal. */
-const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', zaun: 'right' };
+/**
+ * Labels go below the crest, except where a neighbour is in the way: Piltover (next to Zaun) to the left,
+ * Ixtal (next to Shurima, above the Void) and Bilgewater (above Ixtal's label) to the right.
+ */
+const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', ixtal: 'right', bilgewater: 'right' };
 /** Piltover and Zaun share one official pin: their crests are drawn a little apart so both show. */
 const NUDGE: Record<string, string> = { piltover: '-1rem', zaun: '1rem' };
 
@@ -109,20 +112,23 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                     selected && !active && 'opacity-60',
                   )}
                 />
-                {/* Label: below the crest, or to the side for Piltover / Zaun */}
+                {/* Label: below the crest, or to the side where a neighbour is in the way */}
                 <span
                   className={cn(
                     'pointer-events-none absolute whitespace-nowrap',
                     LABEL_SIDE[r.id] === 'left'
-                      ? 'right-full top-1/2 mr-1.5 -translate-y-1/2'
+                      ? 'right-full top-1/2 mr-1 -translate-y-1/2'
                       : LABEL_SIDE[r.id] === 'right'
-                        ? 'left-full top-1/2 ml-1.5 -translate-y-1/2'
+                        ? 'left-full top-1/2 ml-1 -translate-y-1/2'
                         : 'left-1/2 top-full mt-1 -translate-x-1/2',
-                    'rounded-sm bg-bg/80 px-2 py-0.5 text-[13px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
-                    active || hinted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
+                    // No box: map-style lettering, a soft dark shadow keeps it legible on any terrain.
+                    'font-display text-[11px] font-semibold uppercase tracking-[0.1em] transition-[opacity,color] duration-base md:text-[13px] lg:text-[12px] xl:text-[13px]',
+                    '[text-shadow:0_1px_2px_rgb(0_0_0/0.95),0_0_10px_rgb(4_7_14/0.9),0_0_18px_rgb(4_7_14/0.7)]',
+                    active || hinted ? 'text-primary-hover' : 'text-text',
+                    active || hinted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-90',
                   )}
                 >
-                  {r.name}
+                  {r.nameEn}
                 </span>
               </button>
             );
