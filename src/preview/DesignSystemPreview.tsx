@@ -178,7 +178,7 @@ export function DesignSystemPreview() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {[
             ['Max width', '1440px', '.container-page'],
-            ['Side gutter', '20 / 32 / 48 / 64px', 'px-gutter'],
+            ['Side gutter', '5% / 4.5% of screen', 'px-gutter'],
             ['Section gap', '72 / 96 / 128 / 160px', 'py-section'],
             ['Card grid', '2 / 3 / 4 / 5 cols', '.grid-cards'],
           ].map(([label, value, cls]) => (

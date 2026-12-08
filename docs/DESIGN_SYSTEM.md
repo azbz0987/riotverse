@@ -106,7 +106,7 @@ tokens.css (CSS 변수)  →  tailwind.config.ts (클래스 이름)  →  컴포
 | 항목 | 값 | 사용 |
 | --- | --- | --- |
 | 최대 콘텐츠 너비 | **1440px** | `.container-page` |
-| 좌우 여백 (gutter) | 20 / 32 / **48** / **64**px | `px-gutter` (PC는 1024px 이상 48, 1440px 이상 64) |
+| 좌우 여백 (gutter) | 화면 너비의 **5%** (모바일) / **4.5%** (768px 이상) — `5vw` / `4.5vw` | `px-gutter`. 창 크기에 비례해 부드럽게 변함 (375px ≈ 19px · 768px ≈ 35px · 1024px ≈ 46px · 1440px ≈ 65px) |
 | 섹션 간격 | 72 / 96 / 128 / 160px | `.section` 또는 `py-section` |
 | 헤더 높이 | 60px (모바일·태블릿) / 72px (PC) | `h-header`, 본문 `pt-header` |
 | 카드 그리드 | 2 / 3 / 4 / 5열 (모바일 / 태블릿 / 노트북 / 데스크톱) | `.grid-cards` |

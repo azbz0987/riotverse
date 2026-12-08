@@ -67,7 +67,13 @@
 
   /* ---------- Layout ---------- */
   --container-max: 1440px;
-  --gutter: 20px; /* mobile */
+  /*
+   * Side gutter as a share of the screen width (vw = % of the viewport), so margins scale
+   * smoothly with the window instead of jumping between fixed pixel steps.
+   * vw (not %) keeps negative-margin bleeds (-mx-gutter) and offsets (right-gutter) equal to
+   * the container padding: a % would be measured against each element's own parent box.
+   */
+  --gutter: 5vw; /* mobile: 375px → ~19px */
   --header-height: 60px;
   --section-gap: 72px;
 
@@ -86,14 +92,13 @@
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 32px;
+    --gutter: 4.5vw; /* tablet and up: 768px → ~35px · 1024px → ~46px · 1440px → ~65px */
     --section-gap: 96px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 48px;
     --header-height: 72px;
     --section-gap: 128px;
   }
@@ -101,7 +106,6 @@
 
 @media (min-width: 1440px) {
   :root {
-    --gutter: 64px;
     --section-gap: 160px;
   }
 }

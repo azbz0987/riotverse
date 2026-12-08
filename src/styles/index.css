@@ -31,7 +31,7 @@
 }
 
 @layer components {
-  /* Page container: max 1440px with responsive side gutters (20 / 32 / 48 / 64px). */
+  /* Page container: max 1440px with side gutters as a share of the screen width (5vw / 4.5vw). */
   .container-page {
     @apply mx-auto w-full max-w-container px-gutter;
   }
