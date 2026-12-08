@@ -31,7 +31,7 @@ export function RegionCard({ region, index, active, onSelect }: RegionCardProps)
       aria-label={`${region.name} 탐험하기, 소속 챔피언 ${champions.length}명`}
       style={{ '--region': region.color } as CSSProperties}
       className={cn(
-        'group relative flex aspect-[4/5] w-full flex-col justify-end frame overflow-hidden border bg-surface text-left transition-[border-color,box-shadow,transform] duration-base ease-cinematic sm:aspect-[3/4]',
+        'group relative flex aspect-[4/5] w-full flex-col justify-end overflow-hidden rounded-lg border bg-surface text-left transition-[border-color,box-shadow,transform] duration-base ease-cinematic sm:aspect-[3/4]',
         active
           ? 'border-[var(--region)] shadow-[0_0_0_1px_var(--region),0_0_36px_-6px_var(--region)]'
           : 'border-border hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--region)_70%,transparent)] hover:shadow-[0_18px_40px_-18px_var(--region)]',

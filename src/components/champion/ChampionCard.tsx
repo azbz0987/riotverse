@@ -20,7 +20,7 @@ interface ChampionCardProps {
 
 /**
  * Portrait champion card (loading-screen art, 11:20).
- * Hover / focus: art zooms, gold frame and the frame's corner ticks light up.
+ * Hover / focus: art zooms, gold frame and corner ornaments light up.
  * The whole card links to /champions/:id; the heart is a separate button.
  */
 export const ChampionCard = memo(function ChampionCard({
@@ -38,7 +38,7 @@ export const ChampionCard = memo(function ChampionCard({
       <Link
         to={championPath(id)}
         aria-label={`${name}, ${title}, ${roles.map((r) => ROLE_LABEL_KO[r]).join('·')}`}
-        className="relative block aspect-[11/20] frame overflow-hidden border border-border bg-surface shadow-card transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/70 hover:shadow-glow-primary focus-visible:border-primary"
+        className="relative block aspect-[11/20] overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/70 hover:shadow-glow-primary focus-visible:border-primary"
       >
         {/* Art */}
         <img
@@ -59,6 +59,16 @@ export const ChampionCard = memo(function ChampionCard({
         {/* Scrim for text legibility */}
         <span aria-hidden className="absolute inset-0 bg-scrim-bottom" />
 
+        {/* Gold corner ornaments, revealed on hover */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-2 opacity-0 transition-opacity duration-base group-hover:opacity-100 group-focus-within:opacity-100"
+        >
+          <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-primary" />
+          <span className="absolute right-0 top-0 h-4 w-4 border-r border-t border-primary" />
+          <span className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-primary" />
+          <span className="absolute bottom-0 right-0 h-4 w-4 border-b border-r border-primary" />
+        </span>
 
         {/* Caption */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3 md:p-4">
@@ -69,7 +79,7 @@ export const ChampionCard = memo(function ChampionCard({
               {roles.map((role) => (
                 <li
                   key={role}
-                  className="frame-sm border border-text/15 bg-bg/50 px-1.5 py-[3px] font-data text-[12px] font-semibold leading-none tracking-wider text-text-secondary"
+                  className="rounded-sm border border-text/15 bg-bg/50 px-1.5 py-[3px] font-data text-[12px] font-semibold leading-none tracking-wider text-text-secondary"
                 >
                   {ROLE_LABEL[role]}
                 </li>

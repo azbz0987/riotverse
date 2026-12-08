@@ -96,7 +96,7 @@ export function ChampionsPage() {
             placeholder="챔피언 이름, 칭호, 초성 검색"
             label="챔피언 검색"
             resultCount={results.length}
-            className="lg:max-w-[18rem] xl:max-w-sm"
+            className="lg:max-w-xs xl:max-w-sm"
           />
           <FilterTab label="포지션 필터" options={roleOptions} value={role} onChange={setRole} />
         </div>

@@ -40,7 +40,7 @@ interface SkeletonProps {
 /** Placeholder block with a gold-tinted shimmer. Size it with className. */
 export function Skeleton({ className }: SkeletonProps) {
   return (
-    <div aria-hidden className={cn('frame-sm relative overflow-hidden bg-surface', className)}>
+    <div aria-hidden className={cn('relative overflow-hidden rounded-md bg-surface', className)}>
       <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-primary/[0.06] to-transparent" />
     </div>
   );
@@ -48,5 +48,5 @@ export function Skeleton({ className }: SkeletonProps) {
 
 /** Skeleton matching ChampionCard's 11:20 portrait shape. */
 export function ChampionCardSkeleton() {
-  return <Skeleton className="aspect-[11/20] w-full frame" />;
+  return <Skeleton className="aspect-[11/20] w-full rounded-lg" />;
 }

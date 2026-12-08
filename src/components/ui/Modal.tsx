@@ -98,7 +98,7 @@ export function Modal({ open, onClose, title, hideTitle, size = 'md', children, 
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={transition.base}
             className={cn(
-              'relative flex max-h-full w-full flex-col overflow-hidden border border-border bg-surface-raised shadow-raised frame',
+              'relative flex max-h-full w-full flex-col overflow-hidden border border-border bg-surface-raised shadow-raised md:rounded-lg',
               sizes[size],
               className,
             )}
@@ -113,7 +113,7 @@ export function Modal({ open, onClose, title, hideTitle, size = 'md', children, 
                 type="button"
                 onClick={onClose}
                 aria-label="닫기"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center frame-sm bg-bg/50 text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-bg/50 text-text-secondary transition-colors hover:bg-surface-overlay hover:text-text"
               >
                 <X className="h-5 w-5" />
               </button>

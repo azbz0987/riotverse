@@ -131,7 +131,7 @@ export function SkinsPage() {
       <section aria-label="스킨 목록" className="container-page pt-6 md:pt-8">
         {/* Active theme / champion summary */}
         {(activeTheme || activeChampion) && (
-          <div className="mb-6 flex flex-col gap-4 frame border border-border bg-surface/60 p-5 md:flex-row md:items-start md:justify-between">
+          <div className="mb-6 flex flex-col gap-4 rounded-lg border border-border bg-surface/60 p-5 md:flex-row md:items-start md:justify-between">
             <div className="min-w-0 space-y-2">
               {activeTheme && (
                 <>

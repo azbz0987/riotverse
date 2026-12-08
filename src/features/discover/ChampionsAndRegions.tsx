@@ -61,7 +61,7 @@ export function ChampionsAndRegions({ onOpenChampion }: Props) {
                 onClick={() => choose(r.id)}
                 style={{ '--region': r.color ?? 'rgb(var(--color-primary))' } as CSSProperties}
                 className={cn(
-                  'inline-flex items-center gap-1.5 frame-sm border px-2.5 py-1 text-caption transition-colors',
+                  'inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-caption transition-colors',
                   active
                     ? 'border-[var(--region)] bg-[color-mix(in_srgb,var(--region)_18%,transparent)] text-text'
                     : 'border-border bg-bg/40 text-text-secondary hover:border-border-strong hover:text-text',
@@ -94,7 +94,7 @@ export function ChampionsAndRegions({ onOpenChampion }: Props) {
                         src={championIcon(c.id)}
                         alt=""
                         loading="lazy"
-                        className="aspect-square w-full frame-sm border-2 border-border object-cover transition-[border-color,transform] duration-base group-hover:-translate-y-0.5 group-hover:border-[var(--region)]"
+                        className="aspect-square w-full rounded-md border-2 border-border object-cover transition-[border-color,transform] duration-base group-hover:-translate-y-0.5 group-hover:border-[var(--region)]"
                       />
                       <span
                         aria-hidden

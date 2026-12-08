@@ -95,7 +95,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
                 >
                   <span
                     className={cn(
-                      'relative block h-14 w-14 overflow-hidden frame-sm border-2 transition-[border-color,box-shadow,filter] duration-base md:h-16 md:w-16',
+                      'relative block h-14 w-14 overflow-hidden rounded-md border-2 transition-[border-color,box-shadow,filter] duration-base md:h-16 md:w-16',
                       selected
                         ? 'border-primary shadow-glow-primary'
                         : 'border-border-strong grayscale-[60%] group-hover:border-primary/60 group-hover:grayscale-0',
@@ -136,7 +136,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
             id={`${baseId}-panel`}
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${current.key}`}
-            className="relative min-h-[16rem] frame overflow-hidden border border-border bg-bg/60 p-6 md:p-8"
+            className="relative min-h-[16rem] overflow-hidden rounded-lg border border-border bg-bg/60 p-6 md:p-8"
           >
             <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
             <AnimatePresence mode="wait" initial={false}>
@@ -156,7 +156,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
                       alt=""
                       width={64}
                       height={64}
-                      className="h-16 w-16 shrink-0 frame-sm border border-primary/50 md:h-20 md:w-20"
+                      className="h-16 w-16 shrink-0 rounded-md border border-primary/50 md:h-20 md:w-20"
                     />
                     <div className="min-w-0">
                       <p className="eyebrow">

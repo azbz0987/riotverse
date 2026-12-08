@@ -94,7 +94,7 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
                 onClick={() => onSelect(theme.id)}
                 aria-pressed={active}
                 className={cn(
-                  'group relative flex h-full w-full flex-col frame overflow-hidden border bg-surface text-left transition-[border-color,box-shadow] duration-base',
+                  'group relative flex h-full w-full flex-col overflow-hidden rounded-lg border bg-surface text-left transition-[border-color,box-shadow] duration-base',
                   dragging ? 'cursor-grabbing' : 'cursor-pointer',
                   active ? 'border-primary shadow-glow-primary' : 'border-border hover:border-primary/60',
                 )}
@@ -111,7 +111,7 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
                     />
                   )}
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
-                  <span className="text-data absolute right-3 top-3 frame-sm bg-bg/85 px-2 py-0.5 text-data-sm text-text">
+                  <span className="text-data absolute right-3 top-3 rounded-sm bg-bg/60 px-2 py-0.5 text-data-sm text-text backdrop-blur-md">
                     {theme.count}종
                   </span>
                 </span>

@@ -24,7 +24,7 @@ export const SkinCard = memo(function SkinCard({ skin, themeName, onOpen, priori
       onClick={() => onOpen(skin)}
       aria-label={`${skin.name} 크게 보기`}
       aria-haspopup="dialog"
-      className="group relative block aspect-[16/10] w-full frame overflow-hidden border border-border bg-surface text-left shadow-card transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/70 hover:shadow-glow-primary focus-visible:border-primary"
+      className="group relative block aspect-[16/10] w-full overflow-hidden rounded-lg border border-border bg-surface text-left shadow-card transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/70 hover:shadow-glow-primary focus-visible:border-primary"
     >
       <img
         src={splashArt(skin.championId, skin.num)}

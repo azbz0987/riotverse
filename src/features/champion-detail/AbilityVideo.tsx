@@ -38,7 +38,7 @@ export function AbilityVideo({ championKey, slot, formats, abilityName, classNam
     return () => observer.disconnect();
   }, [reduced]);
 
-  const frame = cn('relative aspect-video w-full frame overflow-hidden border border-border bg-bg', className);
+  const frame = cn('relative aspect-video w-full overflow-hidden rounded-md border border-border bg-bg', className);
 
   if (formats.length === 0 || status === 'error') {
     return (
@@ -82,7 +82,7 @@ export function AbilityVideo({ championKey, slot, formats, abilityName, classNam
           />
         ))}
       </video>
-      <span className="pointer-events-none absolute bottom-2 right-2 frame-sm bg-bg/85 px-1.5 py-0.5 font-data text-[12px] tracking-wider text-text-secondary">
+      <span className="pointer-events-none absolute bottom-2 right-2 rounded-sm bg-bg/70 px-1.5 py-0.5 font-data text-[12px] tracking-wider text-text-secondary backdrop-blur-sm">
         PREVIEW
       </span>
     </div>

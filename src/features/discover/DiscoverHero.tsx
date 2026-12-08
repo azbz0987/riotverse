@@ -83,7 +83,7 @@ export function DiscoverHero({ onStart }: DiscoverHeroProps) {
           <button
             type="button"
             onClick={onStart}
-            className="group mt-9 inline-flex items-center gap-3 frame-sm border border-primary/40 bg-primary/5 px-6 py-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:border-primary hover:bg-primary/15"
+            className="group mt-9 inline-flex items-center gap-3 rounded-sm border border-primary/40 bg-primary/5 px-6 py-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:border-primary hover:bg-primary/15"
           >
             Begin the Journey
             <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />

@@ -65,7 +65,7 @@ export function DetailHero({ champion, skin, isFavorite, onToggleFavorite }: Det
               {champion.roles.map((r) => (
                 <dd
                   key={r}
-                  className="frame-sm border border-primary/50 bg-bg/70 px-2.5 py-1 font-data text-xs font-semibold tracking-wider text-primary"
+                  className="rounded-sm border border-primary/50 bg-bg/50 px-2.5 py-1 font-data text-xs font-semibold tracking-wider text-primary backdrop-blur-sm"
                 >
                   {ROLE_LABEL[r]}
                 </dd>

@@ -21,7 +21,7 @@ export function LoadMoreButton({ shown, total, onClick, label }: LoadMoreButtonP
       <button
         type="button"
         onClick={onClick}
-        className="frame-sm border border-primary/40 bg-primary/5 px-6 py-2.5 text-body-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/15"
+        className="rounded-sm border border-primary/40 bg-primary/5 px-6 py-2.5 text-body-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/15"
       >
         {label}
       </button>
