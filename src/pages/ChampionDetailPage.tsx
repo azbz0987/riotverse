@@ -79,9 +79,11 @@ function ChampionDetailView({ champion }: { champion: ChampionDetail }) {
       <AbilitiesSection champion={champion} />
       {champion.skins.length > 0 && <SkinGallery champion={champion} selected={skinIndex} onSelect={setSkinIndex} />}
       <RelatedChampions champion={champion} />
-      <p className="container-page pb-10 pt-2 text-caption text-text-muted">
-        챔피언·스킬·스킨 데이터: Riot Games Data Dragon <span className="text-data">{DATA_VERSION}</span>
-      </p>
+      <div className="bg-bg-deep/60">
+        <p className="container-page pb-10 pt-2 text-caption text-text-muted">
+          챔피언·스킬·스킨 데이터: Riot Games Data Dragon <span className="text-data">{DATA_VERSION}</span>
+        </p>
+      </div>
     </article>
   );
 }
