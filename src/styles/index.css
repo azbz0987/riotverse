@@ -78,6 +78,47 @@
     @apply font-data tabular-nums;
   }
 
+  /*
+   * RIOTVERSE frame language (replaces generic rounded corners).
+   * .frame    — cards, panels, modals: top-left / bottom-right corners cut (bevel), gold ticks on the
+   *             other two corners that brighten on hover / focus.
+   * .frame-sm — chips, tags, inputs, small tiles: a small bevel only.
+   * The bevel uses CSS corner-shape, so borders, shadows and focus rings follow the cut;
+   * browsers without it get square corners.
+   */
+  .frame {
+    position: relative;
+    --frame-tick: 14px;
+  }
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    --c: rgb(var(--color-primary));
+    background:
+      linear-gradient(var(--c), var(--c)) top right / var(--frame-tick) 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) top right / 2px var(--frame-tick) no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / var(--frame-tick) 2px no-repeat,
+      linear-gradient(var(--c), var(--c)) bottom left / 2px var(--frame-tick) no-repeat;
+    opacity: 0.65;
+    transition: opacity var(--duration-base) var(--ease-cinematic);
+  }
+  .frame:is(:hover, :focus-within)::after {
+    opacity: 1;
+  }
+  @supports (corner-shape: bevel) {
+    .frame {
+      border-radius: 14px 0;
+      corner-shape: bevel;
+    }
+    .frame-sm {
+      border-radius: 6px 0;
+      corner-shape: bevel;
+    }
+  }
+
   /* Gold gradient text for hero titles. */
   .text-gradient-gold {
     @apply bg-gradient-gold bg-clip-text text-transparent;

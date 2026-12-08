@@ -47,7 +47,7 @@ export function LoreTimeline({ selectedId, onSelect, onOpenRegion, onOpenChampio
                       aria-pressed={active}
                       style={{ '--region': color } as CSSProperties}
                       className={cn(
-                        'flex w-full items-center gap-2.5 rounded-sm border px-3 py-2 text-left text-body-sm transition-colors',
+                        'flex w-full items-center gap-2.5 frame-sm border px-3 py-2 text-left text-body-sm transition-colors',
                         active
                           ? 'border-[var(--region)] bg-[color-mix(in_srgb,var(--region)_14%,transparent)] text-text'
                           : 'border-transparent text-text-secondary hover:border-border hover:text-text',
@@ -74,7 +74,7 @@ export function LoreTimeline({ selectedId, onSelect, onOpenRegion, onOpenChampio
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.4, ease: EASE_CINEMATIC }}
-            className="overflow-hidden rounded-lg border border-border bg-surface"
+            className="frame overflow-hidden border border-border bg-surface"
           >
             {(() => {
               const img = getRegion(current.event.regions[0])?.image;
@@ -120,4 +120,4 @@ export function LoreTimeline({ selectedId, onSelect, onOpenRegion, onOpenChampio
 }
 
 const CHIP =
-  'inline-flex items-center gap-1.5 rounded-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';
+  'inline-flex items-center gap-1.5 frame-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';

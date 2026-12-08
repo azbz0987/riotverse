@@ -80,7 +80,7 @@ export function OverviewSection({ champion }: { champion: ChampionDetail }) {
           <div>
             <h3 className="eyebrow mb-1">Base Stats</h3>
             <p className="mb-6 text-caption text-text-muted">1레벨 기본값 · 레벨당 성장치</p>
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border [&>div:last-child:nth-child(odd)]:col-span-2">
+            <dl className="grid grid-cols-2 gap-px frame overflow-hidden border border-border bg-border [&>div:last-child:nth-child(odd)]:col-span-2">
               {statRows(champion.stats, champion.resource).map((row) => (
                 <div key={row.label} className="flex flex-col gap-1 bg-surface px-4 py-3.5">
                   <dt className="text-caption text-text-muted">{row.label}</dt>

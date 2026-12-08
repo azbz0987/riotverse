@@ -11,7 +11,7 @@ import type { SkinEntry } from '@/types/skin';
 
 /** Shared look for the viewer's action chips ("… 테마 보기", "… 상세 보기"). */
 const CHIP =
-  'rounded-sm border border-primary/40 bg-primary/5 px-2.5 py-1 text-caption text-primary transition-colors hover:border-primary hover:bg-primary/15';
+  'frame-sm border border-primary/40 bg-primary/5 px-2.5 py-1 text-caption text-primary transition-colors hover:border-primary hover:bg-primary/15';
 
 interface SkinModalProps {
   /** The currently filtered list; ← / → move through it. */

@@ -47,7 +47,7 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
         className,
       )}
     >
-      <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-surface/70 p-1">
+      <div className="frame-sm flex shrink-0 gap-1 border border-border bg-surface/70 p-1">
         {options.map((option) => {
           const active = option.value === value;
           return (
@@ -58,7 +58,7 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
               aria-checked={active}
               onClick={() => onChange(option.value)}
               className={cn(
-                'relative inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-4 text-body-sm font-medium transition-colors duration-base',
+                'relative inline-flex h-9 shrink-0 items-center gap-2 frame-sm px-3 text-body-sm xl:px-4 font-medium transition-colors duration-base',
                 active ? 'text-text-inverse' : 'text-text-secondary hover:bg-surface-overlay/60 hover:text-text',
               )}
             >
@@ -66,7 +66,7 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
                 <motion.span
                   layoutId={`filter-pill-${groupId}`}
                   transition={transition.base}
-                  className="absolute inset-0 rounded-md bg-primary"
+                  className="frame-sm absolute inset-0 bg-primary"
                 />
               )}
               {option.icon && <span className="relative [&>svg]:h-4 [&>svg]:w-4">{option.icon}</span>}

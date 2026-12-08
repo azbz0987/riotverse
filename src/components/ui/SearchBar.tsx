@@ -44,7 +44,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
         autoComplete="off"
         spellCheck={false}
         className={cn(
-          'w-full rounded-md border border-border-strong bg-surface/80 text-text placeholder:text-text-muted',
+          'w-full frame-sm border border-border-strong bg-surface/80 text-text placeholder:text-text-muted',
           'transition-[border-color,box-shadow,background-color] duration-base ease-cinematic',
           'hover:border-primary/50 focus:border-primary focus:bg-surface focus:shadow-glow-primary focus:outline-none focus-visible:ring-0',
           '[&::-webkit-search-cancel-button]:appearance-none',

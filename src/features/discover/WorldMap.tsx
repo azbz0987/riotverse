@@ -45,7 +45,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
-      <div className="relative overflow-hidden rounded-lg border border-border bg-bg-deep">
+      <div className="frame overflow-hidden border border-border bg-bg-deep">
         <motion.div
           className="relative w-full"
           style={{ aspectRatio: `${MAP.size} / ${CROP_H}`, transformOrigin: `${origin.left} ${origin.top}` }}
@@ -163,7 +163,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
               exit={{ opacity: 0, x: -12 }}
               transition={{ duration: 0.45, ease: EASE_CINEMATIC }}
               style={{ '--region': selected.color } as MotionStyle}
-              className="flex h-full flex-col overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--region)_55%,transparent)] bg-surface"
+              className="frame flex h-full flex-col overflow-hidden border border-[color-mix(in_srgb,var(--region)_55%,transparent)] bg-surface"
             >
               {selected.image && (
                 <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:min-h-[6rem] lg:flex-1">
@@ -188,7 +188,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 <button
                   type="button"
                   onClick={() => onOpenRegion(selected.id)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--region)_55%,transparent)] px-3 py-1.5 text-caption font-medium text-[var(--region)] transition-colors hover:bg-[color-mix(in_srgb,var(--region)_15%,transparent)]"
+                  className="inline-flex items-center gap-1.5 frame-sm border border-[color-mix(in_srgb,var(--region)_55%,transparent)] px-3 py-1.5 text-caption font-medium text-[var(--region)] transition-colors hover:bg-[color-mix(in_srgb,var(--region)_15%,transparent)]"
                 >
                   지역 자세히 보기 <ArrowRight className="h-3.5 w-3.5" />
                 </button>
@@ -243,7 +243,7 @@ function HintPanel({ onSelect, onHover }: { onSelect: (id: string) => void; onHo
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="relative isolate flex h-full flex-col overflow-hidden rounded-lg border border-primary/25 bg-bg-deep"
+      className="frame isolate flex h-full flex-col overflow-hidden border border-primary/25 bg-bg-deep"
     >
       {/* Drifting region art */}
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -264,10 +264,6 @@ function HintPanel({ onSelect, onHover }: { onSelect: (id: string) => void; onHo
         <span className="absolute inset-0 bg-gradient-to-b from-bg-deep/30 via-bg-deep/70 to-bg-deep/95" />
       </div>
 
-      {/* Gold corner marks */}
-      {['left-2 top-2 border-l border-t', 'right-2 top-2 border-r border-t', 'bottom-2 left-2 border-b border-l', 'bottom-2 right-2 border-b border-r'].map((c) => (
-        <span key={c} aria-hidden className={cn('pointer-events-none absolute h-4 w-4 border-primary/60', c)} />
-      ))}
 
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6">
         <div>

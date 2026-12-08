@@ -16,7 +16,7 @@ export function EmptyState({ icon: Icon = SearchX, title, description, action, c
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center gap-5 rounded-lg border border-dashed border-border-strong bg-surface/40 px-6 py-16 text-center md:py-24',
+        'flex flex-col items-center justify-center gap-5 frame border border-border bg-surface/40 px-6 py-16 text-center md:py-24',
         className,
       )}
     >

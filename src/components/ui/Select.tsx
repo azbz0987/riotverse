@@ -31,7 +31,7 @@ export function Select<T extends string>({ value, onChange, options, label, icon
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         className={cn(
-          'h-11 w-full cursor-pointer appearance-none rounded-md border border-border-strong bg-surface/80 pr-10 text-body-sm text-text',
+          'h-11 w-full cursor-pointer appearance-none frame-sm border border-border-strong bg-surface/80 pr-10 text-body-sm text-text',
           'transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/50 focus:border-primary focus:shadow-glow-primary focus:outline-none focus-visible:ring-0',
           icon ? 'pl-10' : 'pl-4',
         )}

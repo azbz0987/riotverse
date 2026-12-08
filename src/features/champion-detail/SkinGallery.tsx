@@ -209,7 +209,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
             if (e.key === 'ArrowRight') go(1);
             if (e.key === 'ArrowLeft') go(-1);
           }}
-          className="relative mt-10 aspect-[1215/717] cursor-grab select-none overflow-hidden rounded-lg border border-border bg-surface active:cursor-grabbing"
+          className="relative mt-10 aspect-[1215/717] cursor-grab select-none frame overflow-hidden border border-border bg-surface active:cursor-grabbing"
         >
           {/*
             The slides use z-index to put the incoming image over the outgoing one.
@@ -301,7 +301,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
                     aria-label={s.name}
                     title={s.name}
                     className={cn(
-                      'relative block w-full overflow-hidden rounded-md border-2 transition-[border-color,opacity,box-shadow] duration-base',
+                      'relative block w-full overflow-hidden frame-sm border-2 transition-[border-color,opacity,box-shadow] duration-base',
                       dragging ? 'cursor-grabbing' : 'cursor-pointer',
                       active
                         ? 'border-primary shadow-glow-primary'

@@ -139,7 +139,7 @@ function MajorFactions({ onOpenRegion }: { onOpenRegion: (id: string) => void })
             <button
               type="button"
               onClick={() => onOpenRegion(r.id)}
-              className="h-full w-full rounded-md border border-border bg-surface/60 p-4 text-left transition-colors hover:border-border-strong"
+              className="h-full w-full frame-sm border border-border bg-surface/60 p-4 text-left transition-colors hover:border-border-strong"
             >
               <span className="flex items-center gap-2 text-caption" style={{ color: r.color }}>
                 <span className="h-2 w-2 rotate-45" style={{ background: r.color }} />

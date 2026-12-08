@@ -137,7 +137,7 @@ function RegionView({
         <Section title="정치 구조 · 주요 세력" color={region.color}>
           <ul className="grid gap-4 md:grid-cols-2">
             {region.factions.map((f) => (
-              <li key={f.name} className="rounded-md border border-border bg-bg/40 p-4">
+              <li key={f.name} className="frame-sm border border-border bg-bg/40 p-4">
                 <p className="mb-2 text-heading-sm text-text">{f.name}</p>
                 <QuoteBlock quote={f.quote} color={region.color} />
               </li>
@@ -192,7 +192,7 @@ function RegionView({
                   src={championIcon(c.id)}
                   alt=""
                   loading="lazy"
-                  className="aspect-square w-full rounded-md border-2 border-transparent object-cover transition-colors group-hover:border-[var(--region)]"
+                  className="aspect-square w-full frame-sm border-2 border-transparent object-cover transition-colors group-hover:border-[var(--region)]"
                 />
                 <span className="line-clamp-2 break-keep text-center text-[13px] leading-tight text-text-secondary group-hover:text-text">{c.name}</span>
               </button>
@@ -208,7 +208,7 @@ function RegionView({
               <li key={v.url}>
                 <a href={v.url} target="_blank" rel="noreferrer" className="group flex gap-3">
                   {v.image && (
-                    <span className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-md">
+                    <span className="relative aspect-video w-32 shrink-0 overflow-hidden frame-sm">
                       <img src={v.image} alt="" loading="lazy" className="h-full w-full object-cover" />
                       <span className="absolute inset-0 flex items-center justify-center bg-bg/30">
                         <Play className="h-5 w-5 fill-current text-text" />
@@ -291,7 +291,7 @@ function RecordCard({ record: g }: { record: Region['gallery'][number] }) {
   }, [open]);
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-md border border-border bg-bg/40">
+    <li className="frame flex flex-col overflow-hidden border border-border bg-bg/40">
       <img src={g.image} alt={g.title ?? ''} loading="lazy" className="aspect-video w-full object-cover" />
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         {g.title && <p className="text-body-sm font-semibold text-text">{g.title}</p>}
@@ -338,7 +338,7 @@ function RegionChips({ ids, onPush }: { ids: string[]; onPush: (t: ArchiveTarget
 }
 
 const CHIP =
-  'inline-flex items-center gap-1.5 rounded-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';
+  'inline-flex items-center gap-1.5 frame-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';
 
 // ---------------------------------------------------------------------------
 

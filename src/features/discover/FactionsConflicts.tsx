@@ -44,7 +44,7 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
       {/* Relationship map */}
       <div>
-        <div className="relative overflow-hidden rounded-lg border border-border bg-bg-deep">
+        <div className="frame overflow-hidden border border-border bg-bg-deep">
           <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="block w-full" role="img" aria-label="세력 간 갈등 관계도">
             <image href={MAP.image} x={0} y={0} width={MAP.size} height={MAP.size} opacity={0.38} preserveAspectRatio="none" />
             {CONFLICTS.map((c) => (
@@ -120,7 +120,7 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
                   onClick={() => onSelect(c.id)}
                   style={{ '--kind': KIND[c.kind].color } as CSSProperties}
                   className={cn(
-                    'rounded-sm border px-3 py-1.5 text-caption transition-colors',
+                    'frame-sm border px-3 py-1.5 text-caption transition-colors',
                     active
                       ? 'border-[var(--kind)] bg-[color-mix(in_srgb,var(--kind)_15%,transparent)] text-text'
                       : 'border-border bg-bg/40 text-text-secondary hover:border-border-strong hover:text-text',
@@ -141,7 +141,7 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.4, ease: EASE_CINEMATIC }}
-            className="rounded-lg border border-border bg-surface p-5 md:p-6"
+            className="frame border border-border bg-surface p-5 md:p-6"
           >
             <p className="eyebrow" style={{ color: KIND[selected.kind].color }}>
               {KIND[selected.kind].label} · {selected.titleEn}
@@ -185,7 +185,7 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
 }
 
 const CHIP =
-  'inline-flex items-center gap-1.5 rounded-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';
+  'inline-flex items-center gap-1.5 frame-sm border border-border bg-bg/40 px-2.5 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text';
 
 /** A line between two regions, or a ring around one region; clickable. */
 function ConflictMark({ conflict, active, onSelect }: { conflict: Conflict; active: boolean; onSelect: (id: string) => void }) {
