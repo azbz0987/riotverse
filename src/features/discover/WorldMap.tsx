@@ -107,8 +107,13 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
         </p>
       </div>
 
-      {/* Preview panel */}
-      <div className="lg:min-h-full">
+      {/*
+        Preview panel. On PC it is pinned to the map's height: the wrapper takes no height of
+        its own (absolute fill), so the row is exactly as tall as the map and the panel matches it.
+        The artwork flexes to fill the space; the text scrolls if a short map leaves too little room.
+      */}
+      <div className="relative">
+        <div className="lg:absolute lg:inset-0">
         <AnimatePresence mode="wait" initial={false}>
           {selected ? (
             <motion.article
@@ -118,10 +123,10 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
               exit={{ opacity: 0, x: -12 }}
               transition={{ duration: 0.45, ease: EASE_CINEMATIC }}
               style={{ '--region': selected.color } as MotionStyle}
-              className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--region)_55%,transparent)] bg-surface"
+              className="flex h-full flex-col overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--region)_55%,transparent)] bg-surface"
             >
               {selected.image && (
-                <div className="relative aspect-[16/9] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:min-h-[6rem] lg:flex-1">
                   <img src={selected.image} alt="" className="h-full w-full object-cover" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface to-transparent" />
                   <button
@@ -134,7 +139,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                   </button>
                 </div>
               )}
-              <div className="space-y-3 p-5">
+              <div className="space-y-3 p-5 lg:min-h-0 lg:shrink lg:overflow-y-auto">
                 <p className="eyebrow" style={{ color: selected.color }}>
                   {selected.nameEn}
                 </p>
@@ -155,7 +160,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="flex h-full flex-col justify-center gap-4 rounded-lg border border-dashed border-border-strong bg-surface/40 p-6"
+              className="flex h-full flex-col justify-center gap-4 overflow-y-auto rounded-lg border border-dashed border-border-strong bg-surface/40 p-6"
             >
               <p className="eyebrow">Select a Pin</p>
               <p className="text-body-sm text-text-secondary">지도 위의 핀을 눌러 지역을 살펴보세요.</p>
@@ -176,6 +181,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </div>
   );
