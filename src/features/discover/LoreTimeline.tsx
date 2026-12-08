@@ -33,7 +33,7 @@ export function LoreTimeline({ selectedId, onSelect, onOpenRegion, onOpenChampio
             <p className="font-display text-display-sm uppercase text-text">{era.era}</p>
             <p className="text-caption text-text-muted">
               {era.eraEn}
-              {era.note && <span className="ml-2 text-text-muted/80">· {era.note}</span>}
+              {era.note && <span className="ml-2 text-text-muted">· {era.note}</span>}
             </p>
             <ul className={cn('mt-3 flex flex-col gap-1.5', !era.ordered && 'border-l border-dashed border-border pl-3')}>
               {era.events.map((e) => {

@@ -27,8 +27,8 @@
 
   /* ---------- Color · text ---------- */
   --color-text: 232 237 244; /* #E8EDF4  primary text */
-  --color-text-secondary: 169 180 196; /* #A9B4C4  body, descriptions */
-  --color-text-muted: 125 139 161; /* #7D8BA1  captions, placeholders (AA on bg) */
+  --color-text-secondary: 188 198 212; /* #BCC6D4  body, descriptions */
+  --color-text-muted: 150 163 184; /* #96A3B8  captions, placeholders (AA on bg and surfaces) */
   --color-text-inverse: 8 13 24; /* #080D18  text on gold */
 
   /* ---------- Color · status ---------- */

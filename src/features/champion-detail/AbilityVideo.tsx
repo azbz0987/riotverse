@@ -82,7 +82,7 @@ export function AbilityVideo({ championKey, slot, formats, abilityName, classNam
           />
         ))}
       </video>
-      <span className="pointer-events-none absolute bottom-2 right-2 rounded-sm bg-bg/70 px-1.5 py-0.5 font-data text-[10px] tracking-wider text-text-secondary backdrop-blur-sm">
+      <span className="pointer-events-none absolute bottom-2 right-2 rounded-sm bg-bg/70 px-1.5 py-0.5 font-data text-[12px] tracking-wider text-text-secondary backdrop-blur-sm">
         PREVIEW
       </span>
     </div>

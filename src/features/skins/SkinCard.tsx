@@ -48,7 +48,7 @@ export const SkinCard = memo(function SkinCard({ skin, themeName, onOpen, priori
           '[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100',
         )}
       >
-        {themeName && <span className="eyebrow mb-1.5 truncate text-[11px]">{themeName}</span>}
+        {themeName && <span className="eyebrow mb-1.5 truncate text-[13px]">{themeName}</span>}
         <span className="truncate text-heading-sm text-text">{skin.name}</span>
         <span className="mt-0.5 truncate text-caption text-text-secondary">{skin.championName}</span>
       </span>

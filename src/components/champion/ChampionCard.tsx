@@ -79,7 +79,7 @@ export const ChampionCard = memo(function ChampionCard({
               {roles.map((role) => (
                 <li
                   key={role}
-                  className="rounded-sm border border-text/15 bg-bg/50 px-1.5 py-[3px] font-data text-[10px] font-semibold leading-none tracking-wider text-text-secondary"
+                  className="rounded-sm border border-text/15 bg-bg/50 px-1.5 py-[3px] font-data text-[12px] font-semibold leading-none tracking-wider text-text-secondary"
                 >
                   {ROLE_LABEL[role]}
                 </li>

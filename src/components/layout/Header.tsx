@@ -52,7 +52,7 @@ export function Header({ collectionCount = 0 }: HeaderProps) {
             >
               <Heart className="h-5 w-5" strokeWidth={1.75} />
               {collectionCount > 0 && (
-                <span className="text-data absolute right-1 top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-text-inverse">
+                <span className="text-data absolute right-1 top-1 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[12px] font-bold text-text-inverse">
                   {collectionCount > 99 ? '99+' : collectionCount}
                 </span>
               )}

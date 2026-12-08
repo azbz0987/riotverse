@@ -118,7 +118,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                       : LABEL_SIDE[r.id] === 'right'
                         ? 'left-full top-1/2 ml-1.5 -translate-y-1/2'
                         : 'left-1/2 top-full mt-1 -translate-x-1/2',
-                    'rounded-sm bg-bg/80 px-2 py-0.5 text-[11px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
+                    'rounded-sm bg-bg/80 px-2 py-0.5 text-[13px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
                     active || hinted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
                   )}
                 >
@@ -129,7 +129,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
           })}
         </motion.div>
 
-        <p className="absolute bottom-2 right-3 text-[10px] text-text-muted">
+        <p className="absolute bottom-2 right-3 text-[12px] text-text-muted">
           지도 ·{' '}
           <a href={SOURCES.map} target="_blank" rel="noreferrer" className="hover:text-text">
             Riot Games 공식 룬테라 지도
@@ -178,7 +178,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                   {selected.nameEn}
                 </p>
                 <h3 className="text-heading-lg text-text">{selected.name}</h3>
-                <p className="line-clamp-5 text-body-sm text-text-secondary">{selected.overview[0]}</p>
+                <p className="line-clamp-4 text-body-sm text-text-secondary xl:line-clamp-5">{selected.overview[0]}</p>
                 <button
                   type="button"
                   onClick={() => onOpenRegion(selected.id)}
@@ -282,7 +282,7 @@ function HintPanel({ onSelect, onHover }: { onSelect: (id: string) => void; onHo
                 onBlur={() => hover(null)}
                 style={{ '--region': r.color } as CSSProperties}
                 className={cn(
-                  'group flex w-full items-center gap-2 border-b border-text/10 py-1.5 text-left text-caption transition-colors',
+                  'group flex w-full items-center gap-2 border-b border-text/10 py-1 text-left xl:py-1.5 text-caption transition-colors',
                   hovered === r.id ? 'text-text' : 'text-text-secondary hover:text-text',
                 )}
               >

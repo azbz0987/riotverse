@@ -42,7 +42,7 @@ export function OverviewSection({ champion }: { champion: ChampionDetail }) {
         {/* Story */}
         <div>
           <SectionTitle eyebrow="01 — Story" title="Biography" />
-          <p className="mt-8 whitespace-pre-line text-body-lg text-text-secondary first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.25rem] first-letter:leading-[0.9] first-letter:text-primary">
+          <p className="mt-8 whitespace-pre-line text-body-lg text-text-secondary first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-[3.375rem] first-letter:leading-[0.9] first-letter:text-primary">
             {champion.lore}
           </p>
         </div>

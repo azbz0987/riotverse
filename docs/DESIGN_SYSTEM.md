@@ -56,8 +56,8 @@ tokens.css (CSS 변수)  →  tailwind.config.ts (클래스 이름)  →  컴포
 | 토큰 | Tailwind | HEX | 대비(bg 기준) | 용도 |
 | --- | --- | --- | --- | --- |
 | `--color-text` | `text-text` | `#E8EDF4` | 약 16:1 | 제목, 본문 강조 |
-| `--color-text-secondary` | `text-text-secondary` | `#A9B4C4` | 약 9:1 | 본문, 설명 |
-| `--color-text-muted` | `text-text-muted` | `#7D8BA1` | 약 5.6:1 | 캡션, placeholder (AA 충족) |
+| `--color-text-secondary` | `text-text-secondary` | `#BCC6D4` | 약 11:1 | 본문, 설명 |
+| `--color-text-muted` | `text-text-muted` | `#96A3B8` | 약 7.6:1 | 캡션, placeholder (AA 충족) |
 | `--color-text-inverse` | `text-text-inverse` | `#080D18` | — | 금색 버튼 위 텍스트 |
 
 ### Status · Difficulty
@@ -83,21 +83,21 @@ tokens.css (CSS 변수)  →  tailwind.config.ts (클래스 이름)  →  컴포
 
 | 토큰 | 폰트 · 굵기 | 크기 (모바일 → 데스크톱) | 행간 | 자간 | 용도 |
 | --- | --- | --- | --- | --- | --- |
-| `text-display-xl` | Cinzel 700 | 44 → 88px | 1.05 | 0.04em | 메인 히어로 |
-| `text-display-lg` | Cinzel 700 | 36 → 64px | 1.1 | 0.04em | 페이지 히어로 |
-| `text-display-md` | Cinzel 600 | 28 → 44px | 1.15 | 0.05em | 섹션 타이틀 |
-| `text-display-sm` | Cinzel 600 | 20 → 28px | 1.25 | 0.06em | 모달 제목, 모바일 메뉴 |
-| `text-heading-lg` | Pretendard 700 | 24 → 32px | 1.35 | -0.01em | 한글 큰 제목 |
-| `text-heading-md` | Pretendard 700 | 20 → 24px | 1.4 | -0.01em | 카드 그룹 제목 |
-| `text-heading-sm` | Pretendard 600 | 18px | 1.45 | -0.005em | 카드 이름 |
-| `text-body-lg` | Pretendard 400 | 17px | 1.75 | 0 | 리드 문단 |
-| `text-body` | Pretendard 400 | 16px | 1.7 | 0 | 기본 본문 |
-| `text-body-sm` | Pretendard 400 | 14px | 1.6 | 0 | 보조 본문, 입력창 |
-| `text-caption` | Pretendard 400 | 13px | 1.5 | 0 | 캡션, 메타 정보 |
-| `text-overline` | Pretendard 600 | 12px | 1.4 | 0.28em | 섹션 눈썹 (`.eyebrow` = 이 크기 + 금색 + 대문자) |
-| `text-data-lg` | Inter 600 | 32 → 48px | 1 | -0.02em | 통계 숫자 |
-| `text-data-md` | Inter 600 | 20px | 1.2 | -0.01em | 수치 |
-| `text-data-sm` | Inter 500 | 13px | 1.3 | 0 | 카운트 배지 |
+| `text-display-xl` | Cinzel 700 | 46 → 90px | 1.05 | 0.04em | 메인 히어로 |
+| `text-display-lg` | Cinzel 700 | 38 → 66px | 1.1 | 0.04em | 페이지 히어로 |
+| `text-display-md` | Cinzel 600 | 30 → 46px | 1.15 | 0.05em | 섹션 타이틀 |
+| `text-display-sm` | Cinzel 600 | 22 → 30px | 1.25 | 0.06em | 모달 제목, 모바일 메뉴 |
+| `text-heading-lg` | Pretendard 700 | 26 → 34px | 1.35 | -0.01em | 한글 큰 제목 |
+| `text-heading-md` | Pretendard 700 | 22 → 26px | 1.4 | -0.01em | 카드 그룹 제목 |
+| `text-heading-sm` | Pretendard 600 | 20px | 1.45 | -0.005em | 카드 이름 |
+| `text-body-lg` | Pretendard 400 | 19px | 1.75 | 0 | 리드 문단 |
+| `text-body` | Pretendard 400 | 18px | 1.7 | 0 | 기본 본문 |
+| `text-body-sm` | Pretendard 400 | 16px | 1.6 | 0 | 보조 본문, 입력창 |
+| `text-caption` | Pretendard 400 | 15px | 1.5 | 0 | 캡션, 메타 정보 |
+| `text-overline` | Pretendard 600 | 14px | 1.4 | 0.28em | 섹션 눈썹 (`.eyebrow` = 이 크기 + 금색 + 대문자) |
+| `text-data-lg` | Inter 600 | 34 → 50px | 1 | -0.02em | 통계 숫자 |
+| `text-data-md` | Inter 600 | 22px | 1.2 | -0.01em | 수치 |
+| `text-data-sm` | Inter 500 | 15px | 1.3 | 0 | 카운트 배지 |
 
 ---
 

@@ -48,8 +48,8 @@ const COLORS: { group: string; items: { name: string; token: string; hex: string
     group: 'Text',
     items: [
       { name: 'Text', token: '--color-text', hex: '#E8EDF4', className: 'bg-text' },
-      { name: 'Text Secondary', token: '--color-text-secondary', hex: '#A9B4C4', className: 'bg-text-secondary' },
-      { name: 'Text Muted', token: '--color-text-muted', hex: '#7D8BA1', className: 'bg-text-muted' },
+      { name: 'Text Secondary', token: '--color-text-secondary', hex: '#BCC6D4', className: 'bg-text-secondary' },
+      { name: 'Text Muted', token: '--color-text-muted', hex: '#96A3B8', className: 'bg-text-muted' },
     ],
   },
   {
@@ -150,7 +150,7 @@ export function DesignSystemPreview() {
                     <div className="space-y-0.5 p-3">
                       <p className="text-body-sm font-semibold text-text">{c.name}</p>
                       <p className="text-data text-data-sm text-text-secondary">{c.hex}</p>
-                      <p className="truncate font-data text-[11px] text-text-muted">{c.token}</p>
+                      <p className="truncate font-data text-[13px] text-text-muted">{c.token}</p>
                     </div>
                   </div>
                 ))}
@@ -185,7 +185,7 @@ export function DesignSystemPreview() {
             <div key={label} className="rounded-lg border border-border bg-surface p-5">
               <p className="text-caption text-text-muted">{label}</p>
               <p className="text-data mt-1 text-data-md text-text">{value}</p>
-              <p className="mt-2 font-data text-[11px] text-accent">{cls}</p>
+              <p className="mt-2 font-data text-[13px] text-accent">{cls}</p>
             </div>
           ))}
         </div>

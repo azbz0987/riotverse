@@ -6,7 +6,7 @@ export function QuoteBlock({ quote, color }: { quote: Quote; color?: string }) {
   return (
     <figure className="border-l-2 pl-4" style={{ borderColor: color ?? 'rgb(var(--color-primary))' }}>
       <blockquote className="text-body-sm text-text-secondary">“{quote.text}”</blockquote>
-      <figcaption className="mt-1.5 text-[11px] text-text-muted">{sourceLabel(quote.source)}</figcaption>
+      <figcaption className="mt-1.5 text-[13px] text-text-muted">{sourceLabel(quote.source)}</figcaption>
     </figure>
   );
 }

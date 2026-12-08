@@ -127,7 +127,7 @@ function RegionView({
           href={region.universeUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 inline-flex items-center gap-1 text-[11px] text-text-muted hover:text-accent"
+          className="mt-4 inline-flex items-center gap-1 text-[13px] text-text-muted hover:text-accent"
         >
           출처: League of Legends 공식 유니버스 <ArrowUpRight className="h-3 w-3" />
         </a>
@@ -194,7 +194,7 @@ function RegionView({
                   loading="lazy"
                   className="aspect-square w-full rounded-md border-2 border-transparent object-cover transition-colors group-hover:border-[var(--region)]"
                 />
-                <span className="truncate text-[11px] text-text-secondary group-hover:text-text">{c.name}</span>
+                <span className="truncate text-[13px] text-text-secondary group-hover:text-text">{c.name}</span>
               </button>
             </li>
           ))}
@@ -432,7 +432,7 @@ function ChampionView({ championId, onPush }: { championId: string; onPush: (t: 
               href={bio.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1 text-[11px] text-text-muted hover:text-accent"
+              className="mt-4 inline-flex items-center gap-1 text-[13px] text-text-muted hover:text-accent"
             >
               출처: League of Legends 공식 유니버스 · 챔피언 전기 <ArrowUpRight className="h-3 w-3" />
             </a>
