@@ -53,6 +53,10 @@
     'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-data: 'Inter', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 
+  /* ---------- Typography · long-form sizes (mobile; tablet and up below) ---------- */
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-body-lg: 1.125rem; /* 18px */
+
   /* ---------- Radius ---------- */
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -93,6 +97,8 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 4.5vw; /* tablet and up: 768px → ~35px · 1024px → ~46px · 1440px → ~65px */
+    --fs-body: 1.125rem; /* 18px */
+    --fs-body-lg: 1.1875rem; /* 19px */
     --section-gap: 96px;
   }
 }

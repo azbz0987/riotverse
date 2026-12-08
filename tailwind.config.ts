@@ -70,8 +70,9 @@ export default {
         'heading-lg': ['clamp(1.625rem, 1.425rem + 0.8vw, 2.125rem)', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '700' }],
         'heading-md': ['clamp(1.375rem, 1.275rem + 0.4vw, 1.625rem)', { lineHeight: '1.4', letterSpacing: '-0.01em', fontWeight: '700' }],
         'heading-sm': ['1.25rem', { lineHeight: '1.45', letterSpacing: '-0.005em', fontWeight: '600' }],
-        'body-lg': ['1.1875rem', { lineHeight: '1.75', fontWeight: '400' }],
-        body: ['1.125rem', { lineHeight: '1.7', fontWeight: '400' }],
+        // Long-form text is 1px smaller on mobile (< 768px) so lines hold more characters: see tokens.css.
+        'body-lg': ['var(--fs-body-lg)', { lineHeight: '1.75', fontWeight: '400' }],
+        body: ['var(--fs-body)', { lineHeight: '1.7', fontWeight: '400' }],
         'body-sm': ['1rem', { lineHeight: '1.6', fontWeight: '400' }],
         caption: ['0.9375rem', { lineHeight: '1.5', fontWeight: '400' }],
         overline: ['0.875rem', { lineHeight: '1.4', letterSpacing: '0.28em', fontWeight: '600' }],

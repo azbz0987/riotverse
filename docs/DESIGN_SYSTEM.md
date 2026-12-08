@@ -90,8 +90,8 @@ tokens.css (CSS 변수)  →  tailwind.config.ts (클래스 이름)  →  컴포
 | `text-heading-lg` | Pretendard 700 | 26 → 34px | 1.35 | -0.01em | 한글 큰 제목 |
 | `text-heading-md` | Pretendard 700 | 22 → 26px | 1.4 | -0.01em | 카드 그룹 제목 |
 | `text-heading-sm` | Pretendard 600 | 20px | 1.45 | -0.005em | 카드 이름 |
-| `text-body-lg` | Pretendard 400 | 19px | 1.75 | 0 | 리드 문단 |
-| `text-body` | Pretendard 400 | 18px | 1.7 | 0 | 기본 본문 |
+| `text-body-lg` | Pretendard 400 | 18 → 19px | 1.75 | 0 | 리드 문단 |
+| `text-body` | Pretendard 400 | 17 → 18px | 1.7 | 0 | 기본 본문 |
 | `text-body-sm` | Pretendard 400 | 16px | 1.6 | 0 | 보조 본문, 입력창 |
 | `text-caption` | Pretendard 400 | 15px | 1.5 | 0 | 캡션, 메타 정보 |
 | `text-overline` | Pretendard 600 | 14px | 1.4 | 0.28em | 섹션 눈썹 (`.eyebrow` = 이 크기 + 금색 + 대문자) |
