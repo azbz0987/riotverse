@@ -170,7 +170,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
       <SectionTitle
         eyebrow="03 — Skins"
         title="Skin Gallery"
-        description={`${champion.name}의 스킨 ${count}종. 3초마다 다음 스킨으로 넘어가고, 선택한 스킨은 페이지 상단 이미지에도 적용돼요.`}
+        description={`${champion.name}의 스킨 ${count}종.`}
       />
 
       {/* Moving the mouse over the photo or the strip pauses; scrolling the page does not count. */}
