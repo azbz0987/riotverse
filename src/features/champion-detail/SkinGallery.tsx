@@ -192,7 +192,7 @@ export function SkinGallery({ champion, selected, onSelect }: SkinGalleryProps) 
       <SectionTitle
         eyebrow="Skins"
         title="Skin Gallery"
-        description={`${champion.name}의 스킨 ${count}종.`}
+        description={`${champion.name}의 스킨 ${count}종`}
       />
 
       {/* Moving the mouse over the photo or the strip pauses; scrolling the page does not count. */}

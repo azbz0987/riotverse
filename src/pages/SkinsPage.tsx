@@ -90,7 +90,7 @@ export function SkinsPage() {
             <div>
               <p className="eyebrow">Featured Themes</p>
               <h2 className="mt-2 font-display text-display-sm uppercase text-text">Skin Themes</h2>
-              <p className="mt-2 text-body-sm text-text-secondary">같은 세계관과 콘셉트로 묶인 스킨 라인이에요.</p>
+              <p className="mt-2 text-body-sm text-text-secondary">또 다른 세계에서 펼쳐지는 챔피언들의 이야기</p>
             </div>
           }
         />
