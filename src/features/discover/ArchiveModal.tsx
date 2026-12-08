@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, Play } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '@/components/ui/Modal';
+import { cn } from '@/lib/cn';
 import { championPath, getChampion } from '@/lib/champions';
 import { championIcon, splashArt } from '@/lib/ddragon';
 import {
@@ -266,15 +267,54 @@ function RecordGrid({ records, className }: { records: Region['gallery']; classN
   return (
     <ul className={`grid gap-4 md:grid-cols-2 ${className ?? ''}`}>
       {records.map((g, i) => (
-        <li key={i} className="overflow-hidden rounded-md border border-border bg-bg/40">
-          <img src={g.image} alt={g.title ?? ''} loading="lazy" className="aspect-video w-full object-cover" />
-          <div className="space-y-1.5 p-4">
-            {g.title && <p className="text-body-sm font-semibold text-text">{g.title}</p>}
-            {g.description && <p className="line-clamp-4 text-caption text-text-secondary">{g.description}</p>}
-          </div>
-        </li>
+        <RecordCard key={i} record={g} />
       ))}
     </ul>
+  );
+}
+
+/** One official record. Long descriptions start clamped to four lines with a toggle to read the rest. */
+function RecordCard({ record: g }: { record: Region['gallery'][number] }) {
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const [open, setOpen] = useState(false);
+  const [clamped, setClamped] = useState(false);
+
+  // Only offer the toggle when the text is actually cut off (depends on width and font).
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const check = () => !open && setClamped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
+
+  return (
+    <li className="flex flex-col overflow-hidden rounded-md border border-border bg-bg/40">
+      <img src={g.image} alt={g.title ?? ''} loading="lazy" className="aspect-video w-full object-cover" />
+      <div className="flex flex-1 flex-col gap-1.5 p-4">
+        {g.title && <p className="text-body-sm font-semibold text-text">{g.title}</p>}
+        {g.description && (
+          <p ref={textRef} className={cn('text-caption text-text-secondary', !open && 'line-clamp-4')}>
+            {g.description}
+          </p>
+        )}
+        {(clamped || open) && (
+          <div className="mt-auto flex justify-end pt-1">
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              className="inline-flex items-center gap-1 text-caption font-medium text-text-secondary transition-colors hover:text-text"
+            >
+              {open ? '접기' : '더 보기'}
+              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />
+            </button>
+          </div>
+        )}
+      </div>
+    </li>
   );
 }
 

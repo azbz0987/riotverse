@@ -22,15 +22,17 @@ export function Expandable({ preview, rest, hasMore, moreLabel = '더 보기', l
       {preview}
       {hasMore && open && rest}
       {hasMore && (
+        <div className="mt-3 flex justify-end">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className="mt-3 inline-flex items-center gap-1 text-caption font-medium text-text-secondary transition-colors hover:text-text"
+          className="inline-flex items-center gap-1 text-caption font-medium text-text-secondary transition-colors hover:text-text"
         >
           {open ? lessLabel : moreLabel}
           <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} />
         </button>
+        </div>
       )}
     </div>
   );
