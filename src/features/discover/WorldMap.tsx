@@ -1,6 +1,6 @@
-import { AnimatePresence, motion, type MotionStyle } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, type MotionStyle } from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
 import { cn } from '@/lib/cn';
 import { MAP, REGIONS, SOURCES, getRegion } from '@/lib/regions';
@@ -31,6 +31,8 @@ interface WorldMapProps {
  */
 export function WorldMap({ onOpenRegion }: WorldMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /** Region hovered in the side list: its pin lights up on the map. */
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const selected = getRegion(selectedId);
 
   // Zoom towards the selected pin (transform origin = pin position).
@@ -57,6 +59,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
 
           {REGIONS.map((r) => {
             const active = r.id === selectedId;
+            const hinted = !selected && r.id === hoveredId;
             return (
               <button
                 key={r.id}
@@ -80,7 +83,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 <span
                   className={cn(
                     'relative block h-3.5 w-3.5 rotate-45 border-2 border-bg-deep bg-[var(--region)] shadow-[0_0_14px_var(--region)] transition-transform duration-base md:h-4 md:w-4',
-                    active ? 'scale-150' : 'group-hover:scale-125',
+                    active ? 'scale-150' : hinted ? 'scale-150' : 'group-hover:scale-125',
                   )}
                 />
                 {/* Label (Piltover and Zaun share one official pin: Piltover's label goes above) */}
@@ -89,7 +92,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                     'pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap',
                     LABEL_ABOVE.has(r.id) ? 'bottom-full mb-2' : 'top-full mt-2',
                     'rounded-sm bg-bg/80 px-2 py-0.5 text-[11px] font-semibold text-text backdrop-blur-sm transition-opacity duration-base md:text-caption',
-                    active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
+                    active || hinted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 md:opacity-80',
                   )}
                 >
                   {r.name}
@@ -155,34 +158,115 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
               </div>
             </motion.article>
           ) : (
-            <motion.div
-              key="hint"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex h-full flex-col justify-center gap-4 overflow-y-auto rounded-lg border border-dashed border-border-strong bg-surface/40 p-6"
-            >
-              <p className="eyebrow">Select a Pin</p>
-              <p className="text-body-sm text-text-secondary">지도 위의 핀을 눌러 지역을 살펴보세요.</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {REGIONS.map((r) => (
-                  <li key={r.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(r.id)}
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-bg/40 px-2 py-1 text-caption text-text-secondary transition-colors hover:border-border-strong hover:text-text"
-                    >
-                      <span className="h-2 w-2 rotate-45" style={{ background: r.color }} />
-                      {r.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            <HintPanel key="hint" onSelect={setSelectedId} onHover={setHoveredId} />
           )}
         </AnimatePresence>
         </div>
       </div>
     </div>
+  );
+}
+
+/** Regions with official art, for the idle panel's slowly changing backdrop. */
+const BACKDROPS = REGIONS.filter((r) => r.image);
+const BACKDROP_MS = 5000;
+
+/**
+ * Idle state of the side panel, styled like an atlas plate: official region art drifting
+ * behind a dark veil, gold corner marks, and the twelve regions as an index. Hovering an
+ * entry lights its pin on the map; hovering also shows that region's art behind the panel.
+ */
+function HintPanel({ onSelect, onHover }: { onSelect: (id: string) => void; onHover: (id: string | null) => void }) {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (reduce || hovered) return;
+    const t = window.setInterval(() => setIndex((i) => (i + 1) % BACKDROPS.length), BACKDROP_MS);
+    return () => window.clearInterval(t);
+  }, [reduce, hovered]);
+
+  // Clear the map highlight when the panel goes away.
+  useEffect(() => () => onHover(null), [onHover]);
+
+  const hover = (id: string | null) => {
+    setHovered(id);
+    onHover(id);
+    if (id) {
+      const i = BACKDROPS.findIndex((r) => r.id === id);
+      if (i >= 0) setIndex(i);
+    }
+  };
+  const backdrop = BACKDROPS[index];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4 }}
+      className="relative isolate flex h-full flex-col overflow-hidden rounded-lg border border-primary/25 bg-bg-deep"
+    >
+      {/* Drifting region art */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <AnimatePresence initial={false}>
+          {backdrop?.image && (
+            <motion.img
+              key={backdrop.id}
+              src={backdrop.image}
+              alt=""
+              initial={{ opacity: 0, scale: 1.08 }}
+              animate={{ opacity: 0.5, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ opacity: { duration: 1.2 }, scale: { duration: BACKDROP_MS / 1000 + 1.2, ease: 'linear' } }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+        </AnimatePresence>
+        <span className="absolute inset-0 bg-gradient-to-b from-bg-deep/30 via-bg-deep/70 to-bg-deep/95" />
+      </div>
+
+      {/* Gold corner marks */}
+      {['left-2 top-2 border-l border-t', 'right-2 top-2 border-r border-t', 'bottom-2 left-2 border-b border-l', 'bottom-2 right-2 border-b border-r'].map((c) => (
+        <span key={c} aria-hidden className={cn('pointer-events-none absolute h-4 w-4 border-primary/60', c)} />
+      ))}
+
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6">
+        <div>
+          <p className="eyebrow">Atlas of Runeterra</p>
+          <p className="mt-2 font-display text-heading-lg uppercase text-text">{backdrop?.nameEn ?? 'Runeterra'}</p>
+          <span aria-hidden className="mt-3 block h-px w-12 bg-primary/60" />
+          <p className="mt-3 text-caption text-text-secondary">핀을 누르거나 아래에서 지역을 골라 보세요.</p>
+        </div>
+
+        <ul className="mt-auto grid grid-cols-2 gap-x-3 pt-5" onMouseLeave={() => hover(null)}>
+          {REGIONS.map((r) => (
+            <li key={r.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(r.id)}
+                onMouseEnter={() => hover(r.id)}
+                onFocus={() => hover(r.id)}
+                onBlur={() => hover(null)}
+                style={{ '--region': r.color } as CSSProperties}
+                className={cn(
+                  'group flex w-full items-center gap-2 border-b border-text/10 py-1.5 text-left text-caption transition-colors',
+                  hovered === r.id ? 'text-text' : 'text-text-secondary hover:text-text',
+                )}
+              >
+                <span
+                  className={cn(
+                    'h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--region)] transition-transform',
+                    hovered === r.id && 'scale-150 shadow-[0_0_8px_var(--region)]',
+                  )}
+                />
+                <span className="truncate">{r.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.div>
   );
 }
