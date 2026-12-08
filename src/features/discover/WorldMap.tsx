@@ -12,10 +12,10 @@ import { CREST_INK_DX, MAP, REGIONS, SOURCES, crest, getRegion } from '@/lib/reg
 const CROP = { top: 430, bottom: 1880 };
 const CROP_H = CROP.bottom - CROP.top;
 /**
- * Labels go below the crest, except where a neighbour is in the way: Piltover (next to Zaun) to the left,
+ * Labels go below the crest, except where a neighbour is in the way: Piltover and Zaun out to either side,
  * Ixtal (next to Shurima, above the Void) and Bilgewater (above Ixtal's label) to the right.
  */
-const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', ixtal: 'right', bilgewater: 'right' };
+const LABEL_SIDE: Record<string, 'left' | 'right'> = { piltover: 'left', zaun: 'right', ixtal: 'right', bilgewater: 'right' };
 /** Piltover and Zaun share one official pin: their crests are drawn a little apart so both show. */
 const NUDGE: Record<string, string> = { piltover: '-1rem', zaun: '1rem' };
 
