@@ -46,29 +46,37 @@ export function RegionDetail({ region, onSelect, onClose }: RegionDetailProps) {
         >
           {/* Banner */}
           <div className="relative isolate flex min-h-[440px] items-end overflow-hidden md:h-[70svh]">
-            {region.video && !prefersReducedMotion() ? (
-              <video
-                key={region.video}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                poster={region.image ?? undefined}
-                aria-hidden
-                className="absolute inset-0 -z-10 h-full w-full object-cover"
-              >
-                <source src={region.video} type="video/webm" />
-              </video>
-            ) : (
-              region.image && <img src={region.image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-            )}
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/40 to-bg/30" />
+            {/*
+              Media layer (video + region tint), masked to fade to transparent at the top and bottom.
+              A mask reveals the real page background behind it, so the edges dissolve into the page
+              with no visible seam, whatever the colors of the video or the tint.
+            */}
             <div
               aria-hidden
-              className="absolute inset-0 -z-10 opacity-60 mix-blend-soft-light"
-              style={{ background: `radial-gradient(ellipse at bottom left, ${region.color}, transparent 60%)` }}
-            />
+              className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent_0%,black_32%,black_58%,transparent_100%)]"
+            >
+              {region.video && !prefersReducedMotion() ? (
+                <video
+                  key={region.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={region.image ?? undefined}
+                  className="absolute inset-0 h-full w-full object-cover"
+                >
+                  <source src={region.video} type="video/webm" />
+                </video>
+              ) : (
+                region.image && <img src={region.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              )}
+              <div className="absolute inset-0 bg-bg/20" />
+              <div
+                className="absolute inset-0 opacity-60 mix-blend-soft-light"
+                style={{ background: `radial-gradient(ellipse at bottom left, ${region.color}, transparent 60%)` }}
+              />
+            </div>
 
             <div className="container-page relative flex w-full flex-col gap-6 pb-10 pt-24 md:flex-row md:items-end md:justify-between md:pb-14">
               <div>
