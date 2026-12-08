@@ -125,10 +125,16 @@ export default {
         'spin-slow': {
           to: { transform: 'rotate(360deg)' },
         },
+        // Opacity only, so it never fights a centring transform.
+        glow: {
+          '0%, 100%': { opacity: '0.2' },
+          '50%': { opacity: '0.55' },
+        },
       },
       animation: {
         shimmer: 'shimmer 1.6s var(--ease-cinematic) infinite',
         'spin-slow': 'spin-slow 1.4s linear infinite',
+        glow: 'glow 3.2s ease-in-out infinite',
       },
     },
   },

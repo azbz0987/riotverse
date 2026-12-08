@@ -13,6 +13,12 @@ const VIEW = { x: 0, y: 430, w: 2048, h: 1450 };
 const LABEL_ABOVE = new Set(['piltover']);
 /** Regions closer than this (map units) are circled together instead of joined by a line. */
 const NEAR = 160;
+/** Piltover and Zaun share one official pin: their crests are drawn a little apart (map units). */
+const NUDGE: Record<string, number> = { piltover: -40, zaun: 40 };
+/** Crest size on the map, in map units. */
+const CREST = 76;
+/** Official region crests from the LoL Universe site. */
+const crest = (id: string) => `${import.meta.env.BASE_URL}crests/${id}.png`;
 
 const KIND: Record<ConflictKind, { label: string; color: string; dash?: string }> = {
   war: { label: '전쟁 · 침공', color: '#F0506E', dash: '18 12' },
@@ -45,24 +51,36 @@ export function FactionsConflicts({ selectedId, onSelect, onOpenRegion, onOpenCh
             {CONFLICTS.map((c) => (
               <ConflictMark key={c.id} conflict={c} active={c.id === selected.id} onSelect={onSelect} />
             ))}
+            <defs>
+              {/* Dark halo so gold crests read on any terrain */}
+              <radialGradient id="crest-halo">
+                <stop offset="0%" stopColor="#04070E" stopOpacity={0.8} />
+                <stop offset="100%" stopColor="#04070E" stopOpacity={0} />
+              </radialGradient>
+              <filter id="crest-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="22" />
+              </filter>
+            </defs>
             {REGIONS.map((r) => {
               const involved = selected.regions.includes(r.id);
               const above = LABEL_ABOVE.has(r.id);
+              const x = r.map.x + (NUDGE[r.id] ?? 0);
+              const y = r.map.y;
               return (
-                <g key={r.id} opacity={involved ? 1 : 0.5}>
-                  <rect
-                    x={r.map.x - 16}
-                    y={r.map.y - 16}
-                    width={32}
-                    height={32}
-                    transform={`rotate(45 ${r.map.x} ${r.map.y})`}
-                    fill={r.color}
-                    stroke="#04070E"
-                    strokeWidth={6}
+                <g key={r.id} opacity={involved ? 1 : 0.5} style={{ transition: 'opacity 300ms' }}>
+                  <circle cx={x} cy={y} r={CREST * 0.85} fill="url(#crest-halo)" />
+                  {involved && <circle cx={x} cy={y} r={CREST * 0.45} fill={r.color} opacity={0.6} filter="url(#crest-glow)" />}
+                  <image
+                    href={crest(r.id)}
+                    x={x - CREST / 2}
+                    y={y - CREST / 2}
+                    width={CREST}
+                    height={CREST}
+                    preserveAspectRatio="xMidYMid meet"
                   />
                   <text
-                    x={r.map.x}
-                    y={above ? r.map.y - 44 : r.map.y + 78}
+                    x={x}
+                    y={above ? y - CREST / 2 - 16 : y + CREST / 2 + 52}
                     textAnchor="middle"
                     fontSize={involved ? 60 : 46}
                     fontWeight={involved ? 700 : 500}

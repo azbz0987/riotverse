@@ -80,18 +80,21 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                 }
                 className="group absolute -translate-x-1/2 -translate-y-1/2"
               >
-                {/* Soft dark halo so the gold crest reads on any terrain, plus a slow pulse in the region colour */}
+                {/* Soft dark halo so the gold crest reads on any terrain */}
                 <span
                   aria-hidden
                   className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(var(--color-bg-deep)/0.75)_0%,transparent_70%)] md:h-16 md:w-16"
                 />
+                {/*
+                  Region-colour glow: blurred until only the colour remains, breathing in opacity only
+                  (no transform animation, so it stays centred on the crest).
+                */}
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] opacity-25 md:h-8 md:w-8',
-                    !selected && 'animate-ping',
+                    'absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--region)] blur-[10px] transition-opacity duration-base md:h-12 md:w-12 md:blur-[14px]',
+                    active || hinted ? 'opacity-70' : selected ? 'opacity-0' : 'animate-glow',
                   )}
-                  style={{ animationDuration: '2.4s' }}
                 />
                 {/* Crest */}
                 <img
