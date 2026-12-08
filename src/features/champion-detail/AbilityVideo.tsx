@@ -44,7 +44,7 @@ export function AbilityVideo({ championKey, slot, formats, abilityName, classNam
     return (
       <div className={cn(frame, 'flex flex-col items-center justify-center gap-2 border-dashed text-center')}>
         <VideoOff className="h-6 w-6 text-text-muted" aria-hidden />
-        <p className="px-6 text-caption text-text-muted">이 스킬은 공식 미리보기 영상이 없어요.</p>
+        <p className="px-6 text-caption text-text-muted">이 스킬은 공식 미리보기 영상이 없어요</p>
       </div>
     );
   }

@@ -92,7 +92,7 @@ export function OverviewSection({ champion }: { champion: ChampionDetail }) {
               ))}
             </dl>
             <p className="mt-3 text-caption text-text-muted">
-              Riot Data Dragon 기준 수치이며, 실제 게임 패치에 따라 다를 수 있어요.
+              Riot Data Dragon 기준 수치이며, 실제 게임 패치에 따라 다를 수 있어요
             </p>
           </div>
         </div>

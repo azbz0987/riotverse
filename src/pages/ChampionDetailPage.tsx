@@ -37,8 +37,8 @@ export function ChampionDetailPage() {
           title={notFound ? '챔피언을 찾을 수 없어요' : '정보를 불러오지 못했어요'}
           description={
             notFound
-              ? `'${id}'에 해당하는 챔피언이 없습니다. 주소를 확인하거나 목록에서 다시 찾아 주세요.`
-              : '네트워크 상태를 확인한 뒤 다시 시도해 주세요.'
+              ? `'${id}'라는 이름의 챔피언은 룬테라에 없어요`
+              : '네트워크 상태를 확인한 뒤 다시 시도해 주세요'
           }
           action={
             notFound ? (

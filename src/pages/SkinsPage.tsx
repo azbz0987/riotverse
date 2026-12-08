@@ -215,7 +215,7 @@ export function SkinsPage() {
         )}
 
         <p className="mt-12 text-caption text-text-muted">
-          스킨 이미지: Riot Games Data Dragon · 스킨 테마: Community Dragon(게임 클라이언트 데이터).
+          스킨 이미지: Riot Games Data Dragon · 스킨 테마: Community Dragon(게임 클라이언트 데이터)
         </p>
       </section>
 

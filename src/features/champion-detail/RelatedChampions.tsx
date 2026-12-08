@@ -21,7 +21,7 @@ export function RelatedChampions({ champion }: { champion: Champion }) {
         <SectionTitle
           eyebrow="Explore"
           title="You May Also Like"
-          description={`${ROLE_LABEL[mainRole]} 포지션에서 ${withJosa(champion.name, '와', '과')} 같은 유형을 가진 챔피언이에요.`}
+          description={`${ROLE_LABEL[mainRole]} 포지션에서 ${withJosa(champion.name, '와', '과')} 어깨를 나란히 하는 챔피언들`}
           action={
             <ButtonLink to={`/champions?role=${mainRole}`} variant="ghost" rightIcon={<ArrowRight />}>
               {ROLE_LABEL[mainRole]} 전체 보기
