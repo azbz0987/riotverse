@@ -82,16 +82,17 @@ export function SkinsPage() {
 
       {/* Theme intro */}
       <section aria-label="스킨 테마 소개" className="container-page pt-12 md:pt-16">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow">Featured Themes</p>
-            <h2 className="mt-2 font-display text-display-sm uppercase text-text">Skin Themes</h2>
-            <p className="mt-2 text-body-sm text-text-secondary">
-              같은 세계관과 콘셉트로 묶인 스킨 라인이에요. 카드를 누르면 그 테마만 모아 볼 수 있어요.
-            </p>
-          </div>
-        </div>
-        <ThemeShowcase activeTheme={filters.theme} onSelect={chooseTheme} />
+        <ThemeShowcase
+          activeTheme={filters.theme}
+          onSelect={chooseTheme}
+          header={
+            <div>
+              <p className="eyebrow">Featured Themes</p>
+              <h2 className="mt-2 font-display text-display-sm uppercase text-text">Skin Themes</h2>
+              <p className="mt-2 text-body-sm text-text-secondary">같은 세계관과 콘셉트로 묶인 스킨 라인이에요.</p>
+            </div>
+          }
+        />
       </section>
 
       {/* Toolbar */}
@@ -198,12 +199,14 @@ export function SkinsPage() {
                 <p className="text-data text-caption text-text-muted">
                   {shown.length.toLocaleString('ko-KR')} / {results.length.toLocaleString('ko-KR')}
                 </p>
-                <Button
-                  variant="secondary"
+                {/* Same bordered style as the viewer's "… 테마 보기 / 상세 보기" chips, a size larger */}
+                <button
+                  type="button"
                   onClick={() => setPaging({ key: filterKey, visible: visible + PAGE_SIZE })}
+                  className="rounded-sm border border-primary/40 bg-primary/5 px-6 py-2.5 text-body-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/15"
                 >
                   스킨 더 보기
-                </Button>
+                </button>
               </div>
             )}
           </>
@@ -220,8 +223,7 @@ export function SkinsPage() {
         )}
 
         <p className="mt-12 text-caption text-text-muted">
-          스킨 이미지: Riot Games Data Dragon · 스킨 테마: Community Dragon(게임 클라이언트 데이터). 크로마는 별도 이미지가
-          없어 제외했어요.
+          스킨 이미지: Riot Games Data Dragon · 스킨 테마: Community Dragon(게임 클라이언트 데이터).
         </p>
       </section>
 
