@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrainCircuit, Loader2, RotateCcw, SkipForward, Undo2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buttonClasses } from '@/components/ui/Button';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { DATA_VERSION } from '@/lib/champions';
 import { cn } from '@/lib/cn';
@@ -80,7 +80,7 @@ export function DraftLabPage() {
           <h1 className="mt-3 font-display text-display-lg uppercase text-text">AI Draft Lab</h1>
           <p className="mt-2 font-display text-heading-md uppercase tracking-[0.2em] text-primary">Build Your Perfect Team</p>
           <p className="mt-4 max-w-2xl text-body-lg text-text-secondary">
-            실제 대회 밴픽 순서 그대로 양 팀의 밴과 픽을 진행하고, AI가 두 조합의 시너지와 상성, 단계별 강약점까지 분석하는 밴픽 시뮬레이터
+            실제 대회 순서로 완성하는 양 팀의 밴픽, 그리고 AI가 짚어 내는 두 조합의 시너지와 상성
           </p>
         </div>
       </header>
@@ -116,16 +116,16 @@ export function DraftLabPage() {
               레드팀 AI 대전
             </label>
             {step?.kind === 'ban' && !aiTurn && (
-              <button type="button" onClick={() => select(null)} className={buttonClasses({ variant: 'ghost', size: 'sm' })}>
-                <SkipForward className="h-4 w-4" /> 밴 없음
-              </button>
+              <Button variant="ghost" size="sm" leftIcon={<SkipForward />} onClick={() => select(null)} className="px-2.5">
+                밴 없음
+              </Button>
             )}
-            <button type="button" onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex} className={cn(buttonClasses({ variant: 'ghost', size: 'sm' }), 'disabled:opacity-40')}>
-              <Undo2 className="h-4 w-4" /> 선택 취소
-            </button>
-            <button type="button" onClick={reset} disabled={!stepIndex} className={cn(buttonClasses({ variant: 'secondary', size: 'sm' }), 'disabled:opacity-40')}>
-              <RotateCcw className="h-4 w-4" /> 초기화
-            </button>
+            <Button variant="ghost" size="sm" leftIcon={<Undo2 />} onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex} className="px-2.5">
+              선택 취소
+            </Button>
+            <Button variant="ghost" size="sm" leftIcon={<RotateCcw />} onClick={reset} disabled={!stepIndex} className="px-2.5">
+              초기화
+            </Button>
           </div>
         </div>
       </div>
@@ -152,7 +152,7 @@ export function DraftLabPage() {
             <BrainCircuit aria-hidden className="h-4 w-4 text-primary" /> AI Analysis
           </h2>
           <p className="text-body-sm text-text-secondary">
-            {complete ? '양 팀 조합이 완성됐어요' : `밴픽 ${DRAFT_ORDER.length - stepIndex}단계 남음`}
+            {complete ? '양 팀 조합 완성' : `밴픽 ${DRAFT_ORDER.length - stepIndex}단계 남음`}
           </p>
           <button
             type="button"
@@ -163,7 +163,7 @@ export function DraftLabPage() {
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <BrainCircuit className="h-4 w-4" />}
             {loading ? '분석 중' : result ? '다시 분석' : 'AI 분석 실행'}
           </button>
-          {loading && <p aria-live="polite" className="text-caption text-text-muted">무료 AI 모델이 해설을 쓰는 중이에요 · 10~30초</p>}
+          {loading && <p aria-live="polite" className="text-caption text-text-muted">무료 AI 모델 해설 작성 중 · 10~30초</p>}
         </div>
       </section>
 

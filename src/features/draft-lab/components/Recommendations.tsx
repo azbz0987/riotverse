@@ -32,9 +32,9 @@ export function Recommendations({ step, items, disabled, onSelect }: Recommendat
       </header>
 
       {!step ? (
-        <p className="text-body-sm text-text-muted">밴픽 완료 · AI 분석으로 두 조합을 비교할 수 있어요</p>
+        <p className="text-body-sm text-text-muted">밴픽 완료 · AI 분석으로 두 조합 비교</p>
       ) : !items.length ? (
-        <p className="text-body-sm text-text-muted">추천할 챔피언이 없어요</p>
+        <p className="text-body-sm text-text-muted">추천 챔피언 없음</p>
       ) : (
         <ol className="flex flex-col gap-2.5">
             {items.map((r, i) => {

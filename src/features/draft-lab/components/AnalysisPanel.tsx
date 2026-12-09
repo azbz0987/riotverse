@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Crown, Shield, Swords, Target } from 'lucide-react';
+import { Crown, Shield, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getChampion } from '@/lib/champions';
 import { championIcon } from '@/lib/ddragon';
@@ -26,7 +26,6 @@ const METRIC_ROWS: { key: keyof TeamMetrics; label: string }[] = [
   { key: 'utility', label: '보호·회복' },
 ];
 
-const PHASE_LABEL = { early: '초반', mid: '중반', late: '후반' } as const;
 
 function Card({ title, icon, children, className, i = 0 }: { title: string; icon?: ReactNode; children: ReactNode; className?: string; i?: number }) {
   return (
@@ -113,7 +112,7 @@ function TeamScore({ team, report, picks, i }: { team: Team; report: TeamReport;
   );
 }
 
-function Bullets({ items, team, empty = '해당하는 내용이 없어요' }: { items: string[]; team?: Team; empty?: string }) {
+function Bullets({ items, team, empty = '해당 내용 없음' }: { items: string[]; team?: Team; empty?: string }) {
   if (!items.length) return <p className="text-body-sm text-text-muted">{empty}</p>;
   return (
     <ul className="flex flex-col gap-2">
@@ -162,10 +161,10 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
         </span>
         <span className="text-text-muted">
           {source.kind === 'ai'
-            ? '점수는 시뮬레이터 규칙으로 계산하고, 해설은 AI가 작성했어요'
+            ? '점수는 시뮬레이터 규칙 계산 · 해설은 AI 작성'
             : source.reason === 'not-configured'
-              ? 'AI 서버가 연결되지 않아 규칙 기반 분석으로 보여 줘요'
-              : 'AI 서버에 연결하지 못해 규칙 기반 분석으로 보여 줘요'}
+              ? 'AI 서버 미연결 · 규칙 기반 분석'
+              : 'AI 서버 연결 실패 · 규칙 기반 분석'}
         </span>
       </motion.div>
 
@@ -184,8 +183,7 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
       </motion.section>
 
       {/* Indicators */}
-      <div className="grid gap-5 lg:grid-cols-5 md:gap-6">
-        <Card title="조합 지표" icon={<Shield aria-hidden className="h-4 w-4 text-primary" />} className="lg:col-span-3" i={4}>
+      <Card title="조합 지표" icon={<Shield aria-hidden className="h-4 w-4 text-primary" />} i={4}>
           {/* AD / AP */}
           <div className="mb-5 flex flex-col gap-3">
             {(['blue', 'red'] as const).map((t) => {
@@ -216,13 +214,13 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
               <li key={key} className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2 md:gap-3">
                 <div className="flex items-center justify-end gap-2">
                   <span className="text-data w-7 shrink-0 whitespace-nowrap text-right text-caption text-text-muted">{blue.metrics[key]}</span>
-                  <div className="flex h-2 w-full max-w-[12rem] justify-end overflow-hidden rounded-full bg-bg-deep">
+                  <div className="flex h-2 w-full justify-end overflow-hidden rounded-full bg-bg-deep">
                     <motion.div className="h-full rounded-full bg-info" initial={{ width: 0 }} animate={{ width: `${blue.metrics[key] * 10}%` }} transition={{ duration: 0.8, delay: 0.5 }} />
                   </div>
                 </div>
                 <span className="w-[4.75rem] text-center text-[12px] text-text-secondary sm:w-[5.5rem] sm:text-caption">{label}</span>
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-full max-w-[12rem] overflow-hidden rounded-full bg-bg-deep">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-bg-deep">
                     <motion.div className="h-full rounded-full bg-danger" initial={{ width: 0 }} animate={{ width: `${red.metrics[key] * 10}%` }} transition={{ duration: 0.8, delay: 0.5 }} />
                   </div>
                   <span className="text-data w-7 shrink-0 whitespace-nowrap text-caption text-text-muted">{red.metrics[key]}</span>
@@ -232,40 +230,12 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
           </ul>
         </Card>
 
-        {/* Phases */}
-        <Card title="게임 단계별 유불리" icon={<Target aria-hidden className="h-4 w-4 text-primary" />} className="lg:col-span-2" i={5}>
-          <ul className="flex flex-col gap-4">
-            {analysis.phaseNotes.map((p) => {
-              const b = blue.phases[p.phase];
-              const r = red.phases[p.phase];
-              const share = b + r ? (b / (b + r)) * 100 : 50;
-              return (
-                <li key={p.phase}>
-                  <div className="mb-1.5 flex items-center justify-between text-caption">
-                    <span className="text-data text-info">{b}</span>
-                    <span className="font-semibold text-text">{PHASE_LABEL[p.phase]}</span>
-                    <span className="text-data text-danger">{r}</span>
-                  </div>
-                  <div className="relative flex h-2.5 overflow-hidden rounded-full bg-bg-deep">
-                    <motion.div className="h-full bg-info" initial={{ width: '50%' }} animate={{ width: `${share}%` }} transition={{ duration: 0.9, delay: 0.5 }} />
-                    <div className="h-full flex-1 bg-danger" />
-                    <span aria-hidden className="absolute inset-y-0 left-1/2 w-px bg-text/60" />
-                  </div>
-                  <p className="mt-1.5 text-caption text-text-secondary">{p.note}</p>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-4 text-[12px] text-text-muted">클래스와 성장 수치로 추정한 힘의 흐름이에요</p>
-        </Card>
-      </div>
-
       <Card title="챔피언 시너지" i={6}>
         <TeamColumns render={(t) => <Bullets items={analysis.teams[t].synergy} team={t} />} />
       </Card>
 
       <Card title="상성 분석" icon={<Swords aria-hidden className="h-4 w-4 text-primary" />} i={7}>
-        <TeamColumns render={(t) => <Bullets items={analysis.teams[t].counters} team={t} empty="상대 조합에 대해 두드러지는 상성 요소가 없어요" />} />
+        <TeamColumns render={(t) => <Bullets items={analysis.teams[t].counters} team={t} empty="두드러진 상성 요소 없음" />} />
         {analysis.lanes.length > 0 && (
           <ul className="mt-6 flex flex-col divide-y divide-border/60 border-t border-border/60">
             {analysis.lanes.map((l) => (
@@ -289,19 +259,16 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
         {(['blue', 'red'] as const).map((t, n) => (
           <Card key={t} title={`${t === 'blue' ? 'Blue' : 'Red'} · 강점과 약점`} i={8 + n}>
             <p className="mb-2 text-caption font-semibold text-success">강점</p>
-            <Bullets items={analysis.teams[t].strengths} team={t} empty="두드러진 강점이 아직 없어요" />
+            <Bullets items={analysis.teams[t].strengths} team={t} empty="두드러진 강점 없음" />
             <p className="mb-2 mt-5 text-caption font-semibold text-danger">약점</p>
-            <Bullets items={analysis.teams[t].weaknesses} team={t} empty="눈에 띄는 약점이 없어요" />
+            <Bullets items={analysis.teams[t].weaknesses} team={t} empty="눈에 띄는 약점 없음" />
           </Card>
         ))}
       </div>
 
-      <Card title="핵심 승리 조건" icon={<Crown aria-hidden className="h-4 w-4 text-primary" />} i={10}>
-        <TeamColumns render={(t) => <Bullets items={analysis.teams[t].winConditions} team={t} />} />
-      </Card>
 
       <p className="text-[12px] text-text-muted">
-        승률·픽률 같은 통계가 아닌, Riot Data Dragon의 챔피언 정보(클래스, 공식 성향 지표, 기본 능력치, 스킬 설명)로 계산한 조합 분석이에요
+        승률·픽률 통계가 아닌 Riot Data Dragon 챔피언 정보(클래스, 공식 성향 지표, 기본 능력치, 스킬 설명) 기반 조합 분석
       </p>
     </div>
   );

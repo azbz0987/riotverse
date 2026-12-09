@@ -46,22 +46,29 @@ const SYSTEM = `당신은 리그 오브 레전드 밴픽 분석가입니다. 사
 - teams.blue와 teams.red의 counters는 "그 팀이 상대 팀을 상대로" 노릴 점이나 조심할 점입니다.
 - lanes는 양 팀이 모두 픽한 포지션만, phaseNotes는 early, mid, late 세 개를 모두 쓰세요.`;
 
-const SYSTEM_EN = `You are a League of Legends draft analyst writing the commentary for a draft simulator. Write in English.
+const SYSTEM_EN = `You are a League of Legends draft analyst writing commentary for a Korean draft simulator.
 
-Input: for each team, the five champions with position, Riot class tags and kit traits (0-10, extracted by rules from Riot Data Dragon stats and ability text, with the abilities their crowd control comes from), team totals, a phase power estimate, lane matchups and the simulator's own rule-based notes.
+Input: for each team, the five champions (Korean name + position), Riot class tags and kit traits (0-10, extracted by rules from Riot Data Dragon stats and ability text, with the abilities their crowd control comes from), team totals, lane matchups and the simulator's own rule-based notes (already in the right Korean style; follow that style).
 
-Write like a caster explaining the draft:
-- Every list item is ONE complete sentence of 10 to 24 words that names the champions involved and explains why (e.g. "Ornn and Nautilus chain their knock-ups, so Jinx gets free time to clean up teamfights").
-- strengths, weaknesses, synergy, counters and winConditions: 2 to 4 items each. counters = what this team should exploit or fear in the enemy draft.
-- lanes: one sentence per lane in laneMatchups, naming both champions.
-- phaseNotes: exactly early, mid and late. favored MUST equal phaseLeader for that phase; explain it in one sentence.
-- verdict: 2 sentences comparing the drafts, mentioning the score gap.
-- Never mention win rates, pick or ban rates, tiers or patch statistics: that data does not exist here. Never invent exact ability numbers.
-- Use ONLY the champion names given in the input; never mention any other champion.
-- No period at the end of a list item; the verdict may use one period between its two sentences. Answer with JSON only.`;
+OUTPUT LANGUAGE: Korean only. Use the Korean champion names from the input exactly.
+STYLE (very important): terse esports note style, noun-ending phrases, NOT conversational.
+- Never end with 요, 니다, 다, 세요 or any polite/sentence ending. End with a noun or noun phrase
+- Join ideas with " · " or "→" instead of full sentences
+- Good: "오른·노틸러스의 에어본 연계 → 징크스 후속 딜 확보", "얇은 앞라인 · 한타 시 딜러 노출 위험"
+- Bad: "오른과 노틸러스가 연계할 수 있어요", "딜러가 노출되기 쉽습니다"
+- No period at the end. Each item under 45 Korean characters
+
+Content:
+- strengths, weaknesses, synergy, counters: 2 to 3 items each, naming the champions involved. counters = what this team should exploit or watch out for against the enemy draft
+- winConditions: 1 to 2 items
+- lanes: one item per lane in laneMatchups, naming both champions
+- phaseNotes: early, mid, late; favored must equal phaseLeader
+- verdict: one line comparing both drafts with the score gap, same terse style
+- Never mention win rates, pick or ban rates, tiers or patch statistics. Never invent exact ability numbers
+- Use ONLY champions in the input. Answer with JSON only`;
 
 /** Free Cloudflare Workers AI model with JSON mode (10,000 Neurons/day on the Free plan). */
-const WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const WORKERS_AI_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
 
 export interface DraftAnalysisEnv {
   /** Claude (paid). Used first when set. */
@@ -83,24 +90,16 @@ function promptInput(body: AnalysisRequest) {
   };
 }
 
-/** English champion name from the Data Dragon id ("LeeSin" → "Lee Sin"); the site's data only has Korean names. */
-const NAME_OVERRIDES: Record<string, string> = {
-  MonkeyKing: 'Wukong', Kaisa: "Kai'Sa", Khazix: "Kha'Zix", Chogath: "Cho'Gath", Velkoz: "Vel'Koz", Belveth: "Bel'Veth",
-  KogMaw: "Kog'Maw", RekSai: "Rek'Sai", KSante: "K'Sante", Nunu: 'Nunu & Willump', DrMundo: 'Dr. Mundo', JarvanIV: 'Jarvan IV',
-  Renata: 'Renata Glasc', Leblanc: 'LeBlanc', FiddleSticks: 'Fiddlesticks',
-};
-const englishName = (id: string) => NAME_OVERRIDES[id] ?? id.replace(/([a-z])([A-Z])/g, '$1 $2');
-
 /** Compact, model-friendly view of the draft (smaller open models follow this better than the raw analysis). */
 function compactInput(body: AnalysisRequest) {
-  const nameOf = new Map([...body.teams.blue, ...body.teams.red].map((c) => [c.id, englishName(c.id)]));
+  const nameOf = new Map([...body.teams.blue, ...body.teams.red].map((c) => [c.id, c.name]));
   const team = (t: 'blue' | 'red') => {
     const r = body.local.teams[t];
     return {
       score: r.score,
       champions: body.teams[t].map((c) => {
         const { evidence, phase: _phase, apShare: _ap, ...traits } = c.traits as Record<string, unknown> & { evidence?: { hardCC?: string[] } };
-        return { name: englishName(c.id), position: c.role, classes: c.tags, ...traits, hardCrowdControl: evidence?.hardCC ?? [] };
+        return { name: c.name, position: c.role, classes: c.tags, ...traits, hardCrowdControl: evidence?.hardCC ?? [] };
       }),
       totals: r.metrics,
       phasePower: r.phases,
@@ -171,7 +170,7 @@ export async function handleDraftAnalysis(request: Request, env: DraftAnalysisEn
   }
   if (!body?.teams?.blue?.length || !body?.teams?.red?.length) return json({ error: 'incomplete_draft' }, 400, cors);
 
-  const provider = env.ANTHROPIC_API_KEY ? 'Claude Opus 5.5' : 'Llama 3.3 70B · Cloudflare Workers AI';
+  const provider = env.ANTHROPIC_API_KEY ? 'Claude Opus 5.5' : 'Llama 4 Scout';
   const out = env.ANTHROPIC_API_KEY ? await withClaude(body, env.ANTHROPIC_API_KEY) : await withWorkersAi(body, env.AI!);
   if (out instanceof Response) {
     cors && Object.entries(cors).forEach(([k, v]) => out.headers.set(k, v));
