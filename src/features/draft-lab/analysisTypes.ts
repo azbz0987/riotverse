@@ -75,4 +75,6 @@ export interface AiNarrative {
   lanes: { role: RoleKey; note: string }[];
   phaseNotes: PhaseNote[];
   verdict: string;
+  /** Model that wrote the text, e.g. "Llama 3.3 70B · Cloudflare Workers AI". */
+  provider?: string;
 }

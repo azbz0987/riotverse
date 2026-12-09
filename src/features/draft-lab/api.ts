@@ -12,7 +12,7 @@ import { teamsOf, type DraftState, type Pick, type Team } from './draft';
 const ENDPOINT: string | null =
   import.meta.env.VITE_DRAFT_API_URL || (import.meta.env.DEV ? `${import.meta.env.BASE_URL}api/draft-analysis` : null);
 
-export type AnalysisSource = { kind: 'ai' } | { kind: 'local'; reason: 'not-configured' | 'unavailable' };
+export type AnalysisSource = { kind: 'ai'; provider: string } | { kind: 'local'; reason: 'not-configured' | 'unavailable' };
 
 function buildRequest(state: DraftState, local: DraftAnalysis): AnalysisRequest {
   const teams = teamsOf(state);
@@ -33,6 +33,22 @@ const isNarrative = (x: unknown): x is AiNarrative => {
   return !!n && typeof n.verdict === 'string' && !!n.teams?.blue && !!n.teams?.red && Array.isArray(n.phaseNotes);
 };
 
+/** Site style: no period at the end of a sentence. */
+const noStop = (t: string) => t.trim().replace(/\.+$/, '');
+const tidy = (n: AiNarrative): AiNarrative => {
+  const team = (t: AiNarrative['teams']['blue']) => ({
+    strengths: t.strengths.map(noStop), weaknesses: t.weaknesses.map(noStop), synergy: t.synergy.map(noStop),
+    counters: t.counters.map(noStop), winConditions: t.winConditions.map(noStop),
+  });
+  return {
+    ...n,
+    teams: { blue: team(n.teams.blue), red: team(n.teams.red) },
+    lanes: n.lanes.map((l) => ({ ...l, note: noStop(l.note) })),
+    phaseNotes: n.phaseNotes.map((p) => ({ ...p, note: noStop(p.note) })),
+    verdict: noStop(n.verdict),
+  };
+};
+
 /**
  * Asks the AI endpoint to explain the draft. Scores always come from the local
  * engine; the AI only replaces the text. Any failure falls back to the local text.
@@ -44,12 +60,13 @@ export async function analyzeWithAi(state: DraftState, local: DraftAnalysis, sig
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(buildRequest(state, local)),
-      signal,
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(45_000)]) : AbortSignal.timeout(45_000),
     });
     if (res.status === 503) return { analysis: local, source: { kind: 'local', reason: 'not-configured' } };
     if (!res.ok) throw new Error(String(res.status));
-    const ai: unknown = await res.json();
-    if (!isNarrative(ai)) throw new Error('shape');
+    const raw: unknown = await res.json();
+    if (!isNarrative(raw)) throw new Error('shape');
+    const ai = tidy(raw);
     const merged: DraftAnalysis = {
       ...local,
       source: 'ai',
@@ -61,9 +78,9 @@ export async function analyzeWithAi(state: DraftState, local: DraftAnalysis, sig
       phaseNotes: local.phaseNotes.map((p) => ai.phaseNotes.find((a) => a.phase === p.phase) ?? p),
       verdict: ai.verdict,
     };
-    return { analysis: merged, source: { kind: 'ai' } };
+    return { analysis: merged, source: { kind: 'ai', provider: ai.provider ?? 'AI' } };
   } catch (e) {
-    if ((e as Error).name === 'AbortError') throw e;
+    if ((e as Error).name === 'AbortError' && signal?.aborted) throw e;
     return { analysis: local, source: { kind: 'local', reason: 'unavailable' } };
   }
 }

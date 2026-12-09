@@ -163,6 +163,7 @@ export function DraftLabPage() {
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <BrainCircuit className="h-4 w-4" />}
             {loading ? '분석 중' : result ? '다시 분석' : 'AI 분석 실행'}
           </button>
+          {loading && <p aria-live="polite" className="text-caption text-text-muted">무료 AI 모델이 해설을 쓰는 중이에요 · 10~30초</p>}
         </div>
       </section>
 

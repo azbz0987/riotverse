@@ -158,7 +158,7 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
             source.kind === 'ai' ? 'border-primary/60 text-primary' : 'border-border-strong text-text-secondary',
           )}
         >
-          {source.kind === 'ai' ? 'Claude AI 분석' : '테스트용 분석 로직'}
+          {source.kind === 'ai' ? `AI 분석 · ${source.provider}` : '테스트용 분석 로직'}
         </span>
         <span className="text-text-muted">
           {source.kind === 'ai'

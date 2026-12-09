@@ -7,3 +7,6 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ALLOWED_ORIGINS = "https://azbz0987.github.io,http://localhost:5180"
+
+[ai]
+binding = "AI"
