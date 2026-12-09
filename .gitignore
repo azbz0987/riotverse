@@ -7,3 +7,6 @@ dist
 # Local tooling and personal notes
 .claude/
 claude_prompt.txt
+.env
+.env.*
+!.env.example

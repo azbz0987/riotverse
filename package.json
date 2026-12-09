@@ -10,14 +10,17 @@
     "typecheck": "tsc -b",
     "data:champions": "node scripts/build-champions.mjs",
     "data:skins": "node scripts/build-skins.mjs",
-    "data:runeterra": "node scripts/build-runeterra.mjs"
+    "data:runeterra": "node scripts/build-runeterra.mjs",
+    "data:draft": "node scripts/build-draft-traits.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",

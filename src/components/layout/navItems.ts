@@ -10,5 +10,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/champions', label: 'Champions', labelKo: '챔피언' },
   { to: '/skins', label: 'Skins', labelKo: '스킨' },
   { to: '/discover', label: 'Discover', labelKo: '세계관' },
-  { to: '/collection', label: 'My Collection', labelKo: '내 컬렉션' },
+  { to: '/draft-lab', label: 'AI Draft Lab', labelKo: 'AI 밴픽' },
 ];
