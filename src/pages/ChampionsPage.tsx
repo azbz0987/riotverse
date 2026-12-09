@@ -145,8 +145,8 @@ export function ChampionsPage() {
           </>
         ) : (
           <EmptyState
-            title="조건에 맞는 챔피언이 없어요"
-            description="검색어를 바꾸거나 포지션 필터를 초기화해 주세요"
+            title="조건에 맞는 챔피언 없음"
+            description="검색어 변경 또는 포지션 필터 초기화"
             action={
               <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={reset}>
                 필터 초기화

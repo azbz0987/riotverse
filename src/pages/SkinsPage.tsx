@@ -204,8 +204,8 @@ export function SkinsPage() {
           </>
         ) : (
           <EmptyState
-            title="조건에 맞는 스킨이 없어요"
-            description="검색어를 바꾸거나 챔피언·테마 필터를 해제해 주세요"
+            title="조건에 맞는 스킨 없음"
+            description="검색어 변경 또는 챔피언·테마 필터 해제"
             action={
               <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={reset}>
                 전체 초기화

@@ -7,12 +7,15 @@ import { PageLoader } from '@/components/ui/Loading';
 import { ChampionDetailPage } from '@/pages/ChampionDetailPage';
 import { ChampionsPage } from '@/pages/ChampionsPage';
 import { HomePage } from '@/pages/HomePage';
-import { DesignSystemPreview } from '@/preview/DesignSystemPreview';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 
 // The skins page carries ~2,000 entries of data: load it only when visited.
 const SkinsPage = lazy(() => import('@/pages/SkinsPage').then((m) => ({ default: m.SkinsPage })));
 const DraftLabPage = lazy(() => import('@/pages/DraftLabPage').then((m) => ({ default: m.DraftLabPage })));
 const DiscoverPage = lazy(() => import('@/pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage })));
+const DesignSystemPreview = lazy(() =>
+  import('@/preview/DesignSystemPreview').then((m) => ({ default: m.DesignSystemPreview })),
+);
 
 /**
  * Routes so far:
@@ -22,11 +25,12 @@ const DiscoverPage = lazy(() => import('@/pages/DiscoverPage').then((m) => ({ de
  * - /skins            SKINS gallery
  * - /discover         DISCOVER (Runeterra regions, ?region=<slug>)
  * - /draft-lab        AI DRAFT LAB (ban/pick simulator)
- * - everything else   design-system preview until the main page exists
+ * - /design-system    design tokens and UI kit reference
+ * - everything else   404
  */
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename={import.meta.env.BASE_URL} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
         <Header />
         <main className="pt-header">
@@ -38,7 +42,8 @@ export function App() {
               <Route path="/skins" element={<SkinsPage />} />
               <Route path="/discover" element={<DiscoverPage />} />
               <Route path="/draft-lab" element={<DraftLabPage />} />
-              <Route path="*" element={<DesignSystemPreview />} />
+              <Route path="/design-system" element={<DesignSystemPreview />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>

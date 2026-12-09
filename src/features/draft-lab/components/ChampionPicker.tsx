@@ -103,7 +103,7 @@ export function ChampionPicker({ step, teams, unavailable, disabled, onSelect }:
           })}
         </ul>
       ) : (
-        <EmptyState title="찾는 챔피언이 없어요" description="검색어나 포지션 필터를 바꿔 주세요" />
+        <EmptyState title="찾는 챔피언 없음" description="검색어 또는 포지션 필터 변경" />
       )}
     </section>
   );

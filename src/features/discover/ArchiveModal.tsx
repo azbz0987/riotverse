@@ -403,13 +403,13 @@ function ChampionView({ championId, onPush }: { championId: string; onPush: (t: 
       </div>
 
       <Section title="소속 지역" color={color}>
-        {regions.length ? <RegionChips ids={regions.map((r) => r.id)} onPush={onPush} /> : <p className="text-caption text-text-muted">공식 유니버스에 소속 지역 정보가 없어요.</p>}
+        {regions.length ? <RegionChips ids={regions.map((r) => r.id)} onPush={onPush} /> : <p className="text-caption text-text-muted">공식 유니버스 소속 지역 정보 없음</p>}
       </Section>
 
       <Section title="배경 스토리" color={color}>
         {bio.status === 'loading' && <p className="text-body-sm text-text-muted">공식 스토리를 불러오는 중…</p>}
         {bio.status === 'error' && (
-          <p className="text-body-sm text-text-muted">공식 스토리를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+          <p className="text-body-sm text-text-muted">공식 스토리 불러오기 실패 · 잠시 후 다시 시도</p>
         )}
         {bio.status === 'ready' && (
           <>

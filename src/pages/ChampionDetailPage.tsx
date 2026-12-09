@@ -21,7 +21,9 @@ import type { ChampionDetail } from '@/types/champion';
 export function ChampionDetailPage() {
   const { id = '' } = useParams();
   const state = useChampionDetail(id);
-  useDocumentTitle(state.status === 'ready' ? state.champion.name : undefined);
+  useDocumentTitle(
+    state.status === 'ready' ? state.champion.name : state.status === 'not-found' ? '챔피언 없음' : undefined,
+  );
 
   // Canonical lowercase URL: /champions/Ahri → /champions/ahri
   if (id !== id.toLowerCase()) return <Navigate to={`/champions/${id.toLowerCase()}`} replace />;
@@ -33,11 +35,11 @@ export function ChampionDetailPage() {
     return (
       <div className="container-page py-section">
         <EmptyState
-          title={notFound ? '챔피언을 찾을 수 없어요' : '정보를 불러오지 못했어요'}
+          title={notFound ? '챔피언을 찾을 수 없음' : '정보 불러오기 실패'}
           description={
             notFound
-              ? `'${id}'라는 이름의 챔피언은 룬테라에 없어요`
-              : '네트워크 상태를 확인한 뒤 다시 시도해 주세요'
+              ? `'${id}' 챔피언 정보 없음`
+              : '네트워크 확인 후 다시 시도'
           }
           action={
             notFound ? (

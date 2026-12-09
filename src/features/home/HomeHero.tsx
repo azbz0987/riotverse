@@ -26,7 +26,7 @@ export function HomeHero({ nextId }: { nextId: string }) {
   return (
     <section aria-label="RIOTVERSE 소개" className="relative isolate flex min-h-[calc(100svh-var(--header-height))] items-end overflow-hidden bg-bg md:items-center">
       {/* Background: poster underneath, video on top once it can play */}
-      <img src={HERO_VIDEO.poster} alt="" fetchPriority="high" className="absolute inset-0 -z-30 h-full w-full object-cover object-[70%_20%]" />
+      <img src={HERO_VIDEO.poster} alt="" {...{ fetchpriority: 'high' }} className="absolute inset-0 -z-30 h-full w-full object-cover object-[70%_20%]" />
       {!failed && (
         <video
           muted

@@ -31,7 +31,6 @@ export interface ChampionTraits {
   };
 }
 
-export const TRAITS_VERSION: string = data.version;
 const TRAITS = data.traits as Record<string, ChampionTraits>;
 
 /** Every champion in champions.json has an entry (same Data Dragon build). */
