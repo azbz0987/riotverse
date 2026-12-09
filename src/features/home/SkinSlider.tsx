@@ -1,11 +1,13 @@
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ButtonLink } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/motion/Reveal';
+import { useDragScroll } from '@/hooks/useDragScroll';
+import { cn } from '@/lib/cn';
 import { splashArt } from '@/lib/ddragon';
 import { SLIDER_SKINS, type SlideSkin } from './content';
 
@@ -15,11 +17,13 @@ function SkinSlide({ item }: { item: SlideSkin }) {
     <Link
       to={`/skins?theme=${theme.id}`}
       aria-label={`${skin.name} · ${theme.name} 테마 스킨 보기`}
+      draggable={false}
       className="group relative block aspect-[1215/717] overflow-hidden rounded-lg border border-border bg-surface transition-[border-color,box-shadow] duration-base ease-cinematic hover:border-primary/70 hover:shadow-glow-primary focus-visible:border-primary"
     >
       <SafeImage
         src={splashArt(skin.championId, skin.num)}
         loading="lazy"
+        draggable={false}
         width={1215}
         height={717}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-cinematic group-hover:scale-105"
@@ -34,14 +38,14 @@ function SkinSlide({ item }: { item: SlideSkin }) {
 }
 
 export function SkinSlider() {
-  const trackRef = useRef<HTMLUListElement>(null);
+  const { ref: trackRef, dragging } = useDragScroll<HTMLUListElement>();
   const [edge, setEdge] = useState({ start: true, end: false });
 
   const update = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
     setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
-  }, []);
+  }, [trackRef]);
 
   useEffect(() => {
     update();
@@ -88,7 +92,10 @@ export function SkinSlider() {
           ref={trackRef}
           onScroll={update}
           aria-label="대표 스킨"
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-gutter px-gutter pb-4 [scrollbar-width:none] md:mt-12 md:gap-5 xl:scroll-px-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] xl:px-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] [&::-webkit-scrollbar]:hidden"
+          className={cn(
+            dragging ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory',
+            "mt-10 flex gap-4 overflow-x-auto scroll-px-gutter px-gutter pb-4 [scrollbar-width:none] md:mt-12 md:gap-5 xl:scroll-px-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] xl:px-[max(var(--gutter),calc((100vw-var(--container-max))/2+var(--gutter)))] [&::-webkit-scrollbar]:hidden",
+          )}
         >
           {SLIDER_SKINS.map((item) => (
             <li key={item.skin.id} className="w-[82vw] shrink-0 snap-start sm:w-[60vw] md:w-[44vw] lg:w-[34vw] xl:w-[30rem]">

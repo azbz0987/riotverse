@@ -5,9 +5,6 @@ import type { SkinEntry, SkinTheme } from '@/types/skin';
 
 const pick = (ids: string[]) => ids.map((id) => getChampion(id)).filter((c): c is Champion => Boolean(c));
 
-/** Hero backdrops: Data Dragon base splash art, rotated in order. */
-export const HERO_CHAMPIONS = pick(['Ahri', 'Yasuo', 'Jinx', 'Thresh']);
-
 /**
  * Editorial selection of well-known champions.
  * Not a popularity ranking: the site has no play-rate data.
