@@ -4,7 +4,7 @@ import { championPath } from '@/lib/champions';
 import { cn } from '@/lib/cn';
 import { loadingArt } from '@/lib/ddragon';
 import { DifficultyMeter } from '@/components/ui/DifficultyMeter';
-import { ROLE_LABEL, ROLE_LABEL_KO, type Champion } from '@/types/champion';
+import { ROLE_LABEL, ROLE_LABEL_KO, type Champion, type Role } from '@/types/champion';
 
 interface ChampionCardProps {
   champion: Champion;
@@ -18,6 +18,9 @@ interface ChampionCardProps {
  * Hover / focus: art zooms, gold frame and corner ornaments light up.
  * The whole card links to /champions/:id; the heart is a separate button.
  */
+
+/** Phones: short position chips so several fit on one line. Tablet and PC keep the full label. */
+const ROLE_CHIP_SHORT: Record<Role, string> = { top: 'TOP', jungle: 'JUG', mid: 'MID', adc: 'AD', support: 'SUP' };
 export const ChampionCard = memo(function ChampionCard({
   champion,
   priority,
@@ -74,7 +77,8 @@ export const ChampionCard = memo(function ChampionCard({
                   key={role}
                   className="rounded-sm border border-text/15 bg-bg/50 px-1.5 py-[3px] font-data text-[12px] font-semibold leading-none tracking-wider text-text-secondary"
                 >
-                  {ROLE_LABEL[role]}
+                  <span className="md:hidden">{ROLE_CHIP_SHORT[role]}</span>
+                  <span className="hidden md:inline">{ROLE_LABEL[role]}</span>
                 </li>
               ))}
             </ul>
