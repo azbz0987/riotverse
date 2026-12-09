@@ -4,11 +4,11 @@ import { ChampionCard } from '@/components/champion/ChampionCard';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterTab, type FilterOption } from '@/components/ui/FilterTab';
+import { PositionIcon } from '@/components/ui/PositionIcon';
 import { LoadMoreButton } from '@/components/ui/LoadMoreButton';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Select } from '@/components/ui/Select';
-import { useCollection } from '@/features/collection/CollectionProvider';
 import { useChampionFilters } from '@/features/champions/useChampionFilters';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useCardGridColumns } from '@/hooks/useMediaQuery';
@@ -34,7 +34,6 @@ function readPages(filterKey: string): number {
 export function ChampionsPage() {
   useDocumentTitle('Champions');
   const { query, role, sort, setQuery, setRole, setSort, reset, isFiltered } = useChampionFilters();
-  const { isFavorite, toggleFavorite } = useCollection();
 
   // Keep typing responsive: the grid re-renders with the deferred value.
   const deferredQuery = useDeferredValue(query);
@@ -64,7 +63,7 @@ export function ChampionsPage() {
     const counts = countByRole(CHAMPIONS, deferredQuery);
     return [
       { value: 'all', label: 'ALL', count: counts.all },
-      ...ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r], count: counts[r] })),
+      ...ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r], icon: <PositionIcon role={r} />, count: counts[r] })),
     ];
   }, [deferredQuery]);
 
@@ -133,8 +132,6 @@ export function ChampionsPage() {
                   <ChampionCard
                     champion={champion}
                     priority={i < EAGER_CARDS}
-                    isFavorite={isFavorite(champion.id)}
-                    onToggleFavorite={toggleFavorite}
                   />
                 </li>
               ))}

@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { FilterTab, type FilterOption } from '@/components/ui/FilterTab';
+import { PositionIcon } from '@/components/ui/PositionIcon';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { CHAMPIONS, queryChampions, type RoleFilter } from '@/lib/champions';
 import { championIcon } from '@/lib/ddragon';
@@ -20,7 +21,7 @@ interface ChampionPickerProps {
 
 const ROLE_OPTIONS: FilterOption<RoleFilter>[] = [
   { value: 'all', label: '전체' },
-  ...ROLES.map((r) => ({ value: r as RoleFilter, label: POSITION_SHORT[r] })),
+  ...ROLES.map((r) => ({ value: r as RoleFilter, label: POSITION_SHORT[r], icon: <PositionIcon role={r} /> })),
 ];
 
 export function ChampionPicker({ step, teams, unavailable, disabled, onSelect }: ChampionPickerProps) {

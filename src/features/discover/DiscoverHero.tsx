@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { Button } from '@/components/ui/Button';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { preloadImageWithin } from '@/lib/preloadImage';
@@ -79,14 +80,9 @@ export function DiscoverHero({ onStart }: DiscoverHeroProps) {
           <p className="mt-5 max-w-xl text-body-lg text-text-secondary">
             마법과 전설이 살아 숨 쉬는 세계, 룬테라의 열두 지역과 그 이야기
           </p>
-          <button
-            type="button"
-            onClick={onStart}
-            className="group mt-9 inline-flex items-center gap-3 rounded-sm border border-primary/40 bg-primary/5 px-6 py-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-primary transition-colors hover:border-primary hover:bg-primary/15"
-          >
+          <Button variant="secondary" onClick={onStart} rightIcon={<ChevronDown />} className="mt-9">
             Begin the Journey
-            <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-          </button>
+          </Button>
         </motion.div>
       </div>
 

@@ -10,7 +10,6 @@ import { OverviewSection } from '@/features/champion-detail/OverviewSection';
 import { RelatedChampions } from '@/features/champion-detail/RelatedChampions';
 import { SkinGallery } from '@/features/champion-detail/SkinGallery';
 import { useChampionDetail } from '@/features/champions/useChampionDetail';
-import { useCollection } from '@/features/collection/CollectionProvider';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { DATA_VERSION } from '@/lib/champions';
 import type { ChampionDetail } from '@/types/champion';
@@ -42,11 +41,11 @@ export function ChampionDetailPage() {
           }
           action={
             notFound ? (
-              <ButtonLink to="/champions" size="sm">
+              <ButtonLink to="/champions" variant="secondary" size="sm">
                 챔피언 목록으로
               </ButtonLink>
             ) : (
-              <Button size="sm" leftIcon={<RotateCcw />} onClick={() => window.location.reload()}>
+              <Button variant="secondary" size="sm" leftIcon={<RotateCcw />} onClick={() => window.location.reload()}>
                 다시 시도
               </Button>
             )
@@ -62,7 +61,6 @@ export function ChampionDetailPage() {
 
 function ChampionDetailView({ champion }: { champion: ChampionDetail }) {
   const [skinIndex, setSkinIndex] = useState(0);
-  const { isFavorite, toggleFavorite } = useCollection();
   const skin = champion.skins[skinIndex] ?? champion.skins[0];
 
   return (
@@ -71,8 +69,6 @@ function ChampionDetailView({ champion }: { champion: ChampionDetail }) {
         <DetailHero
           champion={champion}
           skin={skin}
-          isFavorite={isFavorite(champion.id)}
-          onToggleFavorite={() => toggleFavorite(champion.id)}
         />
       )}
       <OverviewSection champion={champion} />

@@ -1,22 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, Heart, Images } from 'lucide-react';
+import { ArrowLeft, Images } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import { DifficultyMeter } from '@/components/ui/DifficultyMeter';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
 import { splashArt } from '@/lib/ddragon';
-import { cn } from '@/lib/cn';
 import { ROLE_LABEL, TAG_LABEL, type ChampionDetail, type Skin } from '@/types/champion';
 
 interface DetailHeroProps {
   champion: ChampionDetail;
   skin: Skin;
-  isFavorite: boolean;
-  onToggleFavorite: () => void;
 }
 
 /** Full-bleed splash hero. The art cross-fades when another skin is chosen below. */
-export function DetailHero({ champion, skin, isFavorite, onToggleFavorite }: DetailHeroProps) {
+export function DetailHero({ champion, skin }: DetailHeroProps) {
   const navigate = useNavigate();
   // Back to the list, keeping its search / filter query when we came from there.
   const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/champions'));
@@ -84,18 +81,10 @@ export function DetailHero({ champion, skin, isFavorite, onToggleFavorite }: Det
           </dl>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button
-              variant={isFavorite ? 'secondary' : 'primary'}
-              leftIcon={<Heart className={cn(isFavorite && 'fill-current')} />}
-              aria-pressed={isFavorite}
-              onClick={onToggleFavorite}
-            >
-              {isFavorite ? '즐겨찾기 해제' : '즐겨찾기'}
-            </Button>
             {champion.skins.length > 1 && (
               <a
                 href="#skins"
-                className="inline-flex h-11 items-center gap-2 px-4 font-display text-sm font-semibold uppercase tracking-[0.14em] text-text-secondary transition-colors hover:text-primary"
+                className={buttonClasses({ variant: 'secondary' })}
               >
                 <Images className="h-4 w-4" /> 스킨 {champion.skins.length}종
               </a>

@@ -4,7 +4,6 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { PageLoader } from '@/components/ui/Loading';
-import { CollectionProvider, useCollection } from '@/features/collection/CollectionProvider';
 import { ChampionDetailPage } from '@/pages/ChampionDetailPage';
 import { ChampionsPage } from '@/pages/ChampionsPage';
 import { DesignSystemPreview } from '@/preview/DesignSystemPreview';
@@ -13,11 +12,6 @@ import { DesignSystemPreview } from '@/preview/DesignSystemPreview';
 const SkinsPage = lazy(() => import('@/pages/SkinsPage').then((m) => ({ default: m.SkinsPage })));
 const DraftLabPage = lazy(() => import('@/pages/DraftLabPage').then((m) => ({ default: m.DraftLabPage })));
 const DiscoverPage = lazy(() => import('@/pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage })));
-
-function AppHeader() {
-  const { count } = useCollection();
-  return <Header collectionCount={count} />;
-}
 
 /**
  * Routes so far:
@@ -31,9 +25,8 @@ function AppHeader() {
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <CollectionProvider>
         <ScrollToTop />
-        <AppHeader />
+        <Header />
         <main className="pt-header">
           <Suspense fallback={<PageLoader />}>
             <Routes>
@@ -47,7 +40,6 @@ export function App() {
           </Suspense>
         </main>
         <Footer githubUrl="https://github.com/azbz0987/riotverse" />
-      </CollectionProvider>
     </BrowserRouter>
   );
 }

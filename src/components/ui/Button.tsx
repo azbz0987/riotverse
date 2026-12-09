@@ -14,7 +14,7 @@ const variants: Record<ButtonVariant, string> = {
     'bg-primary text-text-inverse hover:bg-primary-hover hover:shadow-glow-primary active:bg-primary-pressed [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]',
   // Gold outline — secondary actions next to a primary.
   secondary:
-    'border border-primary/70 bg-primary/5 text-primary hover:border-primary hover:bg-primary/15 hover:text-primary-hover [clip-path:polygon(10px_0,100%_0,100%_calc(100%-10px),calc(100%-10px)_100%,0_100%,0_10px)]',
+    'rounded-sm border border-primary/40 bg-primary/5 text-primary hover:border-primary hover:bg-primary/15',
   // Text only — tertiary actions, toolbars.
   ghost: 'rounded-md text-text-secondary hover:bg-surface hover:text-text',
 };

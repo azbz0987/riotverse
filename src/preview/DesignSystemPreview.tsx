@@ -103,7 +103,6 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 export function DesignSystemPreview() {
   const [query, setQuery] = useState('');
   const [role, setRole] = useState<'all' | Role>('all');
-  const [favorites, setFavorites] = useState<Set<string>>(() => new Set(['Ahri']));
   const [modalOpen, setModalOpen] = useState(false);
 
   const champions = useMemo(
@@ -116,13 +115,6 @@ export function DesignSystemPreview() {
     [query, role],
   );
 
-  const toggleFavorite = (id: string) =>
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
 
   return (
     <div className="container-page">
@@ -255,8 +247,6 @@ export function DesignSystemPreview() {
                 key={c.id}
                 champion={c}
                 priority={i < 6}
-                isFavorite={favorites.has(c.id)}
-                onToggleFavorite={toggleFavorite}
               />
             ))}
           </div>

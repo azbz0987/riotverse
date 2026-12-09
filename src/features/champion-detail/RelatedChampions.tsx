@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react';
 import { ChampionCard } from '@/components/champion/ChampionCard';
 import { ButtonLink } from '@/components/ui/Button';
 import { SectionTitle } from '@/components/ui/SectionTitle';
-import { useCollection } from '@/features/collection/CollectionProvider';
 import { getRelatedChampions } from '@/lib/champions';
 import { withJosa } from '@/lib/josa';
 import { ROLE_LABEL, type Champion } from '@/types/champion';
@@ -10,7 +9,6 @@ import { ROLE_LABEL, type Champion } from '@/types/champion';
 /** Same main position + shared class tags. Each card links to its own detail page. */
 export function RelatedChampions({ champion }: { champion: Champion }) {
   const related = getRelatedChampions(champion, 5);
-  const { isFavorite, toggleFavorite } = useCollection();
   const mainRole = champion.roles[0];
 
   if (related.length === 0 || !mainRole) return null;
@@ -31,7 +29,7 @@ export function RelatedChampions({ champion }: { champion: Champion }) {
         <ul className="grid-cards mt-10">
           {related.map((c) => (
             <li key={c.id}>
-              <ChampionCard champion={c} isFavorite={isFavorite(c.id)} onToggleFavorite={toggleFavorite} />
+              <ChampionCard champion={c} />
             </li>
           ))}
         </ul>

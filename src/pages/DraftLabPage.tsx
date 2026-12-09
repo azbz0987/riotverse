@@ -165,7 +165,7 @@ export function DraftLabPage() {
             type="button"
             onClick={runAnalysis}
             disabled={!complete || loading}
-            className={cn(buttonClasses({ variant: 'primary', size: 'lg', fullWidth: true }), 'disabled:cursor-not-allowed disabled:opacity-40')}
+            className={cn(buttonClasses({ variant: 'secondary', size: 'lg', fullWidth: true }), 'disabled:cursor-not-allowed disabled:opacity-40')}
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? '분석 중' : result ? '다시 분석' : 'AI 분석 실행'}

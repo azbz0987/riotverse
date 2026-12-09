@@ -1,3 +1,5 @@
+import { Button } from './Button';
+
 interface LoadMoreButtonProps {
   shown: number;
   total: number;
@@ -18,13 +20,9 @@ export function LoadMoreButton({ shown, total, onClick, label }: LoadMoreButtonP
       <p className="text-data text-caption text-text-muted" aria-live="polite">
         {shown.toLocaleString('ko-KR')} / {total.toLocaleString('ko-KR')}
       </p>
-      <button
-        type="button"
-        onClick={onClick}
-        className="rounded-sm border border-primary/40 bg-primary/5 px-6 py-2.5 text-body-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/15"
-      >
+      <Button variant="secondary" onClick={onClick}>
         {label}
-      </button>
+      </Button>
     </div>
   );
 }

@@ -1,18 +1,13 @@
-import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
 import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { championPath } from '@/lib/champions';
 import { cn } from '@/lib/cn';
 import { loadingArt } from '@/lib/ddragon';
-import { transition } from '@/components/motion/tokens';
 import { DifficultyMeter } from '@/components/ui/DifficultyMeter';
 import { ROLE_LABEL, ROLE_LABEL_KO, type Champion } from '@/types/champion';
 
 interface ChampionCardProps {
   champion: Champion;
-  isFavorite?: boolean;
-  onToggleFavorite?: (id: string) => void;
   /** Eager-load images for cards above the fold. */
   priority?: boolean;
   className?: string;
@@ -25,8 +20,6 @@ interface ChampionCardProps {
  */
 export const ChampionCard = memo(function ChampionCard({
   champion,
-  isFavorite = false,
-  onToggleFavorite,
   priority,
   className,
 }: ChampionCardProps) {
@@ -90,34 +83,6 @@ export const ChampionCard = memo(function ChampionCard({
           </div>
         </div>
       </Link>
-
-      {/* Favorite toggle — sibling of the link so the two controls never nest */}
-      {onToggleFavorite && (
-        <motion.button
-          type="button"
-          onClick={() => onToggleFavorite(id)}
-          aria-pressed={isFavorite}
-          aria-label={isFavorite ? `${name} 즐겨찾기 해제` : `${name} 즐겨찾기 추가`}
-          whileTap={{ scale: 0.85 }}
-          transition={transition.base}
-          className={cn(
-            'absolute right-2 top-2 inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-colors duration-base',
-            isFavorite
-              ? 'border-primary/60 bg-primary/20 text-primary'
-              : 'border-text/15 bg-bg/50 text-text-secondary hover:border-primary/50 hover:text-primary',
-          )}
-        >
-          <motion.span
-            key={String(isFavorite)}
-            initial={{ scale: isFavorite ? 0.4 : 1 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-            className="inline-flex"
-          >
-            <Heart className={cn('h-4 w-4', isFavorite && 'fill-current')} strokeWidth={2} />
-          </motion.span>
-        </motion.button>
-      )}
     </article>
   );
 });
