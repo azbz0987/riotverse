@@ -79,7 +79,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                     '--region': r.color,
                   } as CSSProperties
                 }
-                className="group absolute -translate-x-1/2 -translate-y-1/2"
+                className="group absolute -translate-x-1/2 -translate-y-1/2 before:absolute before:-inset-2.5 before:content-[''] md:before:hidden"
               >
                 {/* Soft dark halo so the gold crest reads on any terrain */}
                 <span

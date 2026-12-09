@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Modal } from '@/components/ui/Modal';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
@@ -29,6 +29,8 @@ interface SkinModalProps {
 export function SkinModal({ skins, index, onIndexChange, onClose, onSelectTheme }: SkinModalProps) {
   const skin = index == null ? undefined : skins[index];
   const total = skins.length;
+  // Touch swipe on the art: left = next, right = previous.
+  const touchX = useRef<number | null>(null);
 
   const go = (delta: number) => {
     if (index == null || total < 2) return;
@@ -74,7 +76,17 @@ export function SkinModal({ skins, index, onIndexChange, onClose, onSelectTheme 
             The art uses object-contain: the whole splash is always visible (never cropped);
             when the cap applies, the spare width becomes dark side bands.
           */}
-          <div className="relative aspect-[1215/717] w-full overflow-hidden bg-bg-deep md:max-h-[calc(100svh-17rem)]">
+          <div
+            className="relative aspect-[1215/717] w-full touch-pan-y overflow-hidden bg-bg-deep md:max-h-[calc(100svh-17rem)]"
+            onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              const start = touchX.current;
+              touchX.current = null;
+              const end = e.changedTouches[0]?.clientX;
+              if (start == null || end == null || Math.abs(end - start) < 48) return;
+              go(end < start ? 1 : -1);
+            }}
+          >
             <AnimatePresence initial={false}>
               <motion.img
                 key={skin.id}

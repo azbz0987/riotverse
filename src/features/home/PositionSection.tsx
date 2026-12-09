@@ -58,10 +58,10 @@ export function PositionSection() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-        className="mt-10 grid grid-cols-2 gap-4 md:mt-12 md:gap-5 lg:grid-cols-5"
+        className="mt-10 grid grid-cols-2 gap-4 md:mt-12 md:grid-cols-6 md:gap-5 lg:grid-cols-5"
       >
         {ROLES.map((role) => (
-          <motion.li key={role} variants={fadeUp} className="last:col-span-2 lg:last:col-span-1">
+          <motion.li key={role} variants={fadeUp} className="[&:nth-child(5)]:col-span-2 md:col-span-2 md:[&:nth-child(n+4)]:col-span-3 lg:col-span-1 lg:[&:nth-child(n+4)]:col-span-1">
             <PositionCard role={role} />
           </motion.li>
         ))}
