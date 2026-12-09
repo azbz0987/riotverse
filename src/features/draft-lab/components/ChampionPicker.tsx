@@ -42,14 +42,14 @@ export function ChampionPicker({ step, teams, unavailable, disabled, onSelect }:
   const accent = step ? TEAM_STYLE[step.team] : null;
 
   return (
-    <section aria-label="챔피언 선택" className="flex min-w-0 flex-col gap-4">
+    <section aria-label="챔피언 선택" className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
       <div className="flex flex-col gap-3">
         <SearchBar value={query} onChange={setQuery} placeholder="챔피언 이름, 초성 검색" label="챔피언 검색" resultCount={results.length} />
         <FilterTab label="포지션 필터" options={ROLE_OPTIONS} value={role} onChange={setRole} />
       </div>
 
       {results.length ? (
-        <ul className="grid max-h-[26rem] grid-cols-4 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6 md:max-h-[30rem] md:grid-cols-7 lg:grid-cols-5 xl:grid-cols-7">
+        <ul className="grid max-h-[26rem] grid-cols-4 content-start gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-6 md:max-h-[30rem] md:grid-cols-7 lg:max-h-none lg:min-h-0 lg:flex-1 lg:grid-cols-5 xl:grid-cols-7">
           {results.map((c) => {
             const used = usedAs.get(c.id);
             const blocked = unavailable.has(c.id) || disabled;

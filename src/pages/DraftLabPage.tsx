@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BrainCircuit, Loader2, RotateCcw, SkipForward, Undo2 } from 'lucide-react';
+import { Loader2, RotateCcw, SkipForward, Undo2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, buttonClasses } from '@/components/ui/Button';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -103,7 +103,7 @@ export function DraftLabPage() {
                   key={i}
                   className={cn(
                     'h-1.5 flex-1 rounded-full transition-colors duration-base',
-                    i < stepIndex ? (d.team === 'blue' ? 'bg-info/70' : 'bg-danger/70') : i === stepIndex ? cn(d.team === 'blue' ? 'bg-info' : 'bg-danger', 'animate-pulse') : 'bg-surface-overlay',
+                    i < stepIndex ? (d.team === 'blue' ? 'bg-info/70' : 'bg-danger/70') : i === stepIndex ? (d.team === 'blue' ? 'bg-info' : 'bg-danger') : 'bg-surface-overlay',
                     d.kind === 'ban' && 'opacity-60',
                   )}
                 />
@@ -115,14 +115,6 @@ export function DraftLabPage() {
               <input type="checkbox" checked={aiRed} onChange={(e) => setAiRed(e.target.checked)} className="h-3.5 w-3.5 accent-[rgb(var(--color-danger))]" />
               레드팀 AI 대전
             </label>
-            {step?.kind === 'ban' && !aiTurn && (
-              <Button variant="ghost" size="sm" leftIcon={<SkipForward />} onClick={() => select(null)} className="px-2.5">
-                밴 없음
-              </Button>
-            )}
-            <Button variant="ghost" size="sm" leftIcon={<Undo2 />} onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex} className="px-2.5">
-              선택 취소
-            </Button>
             <Button variant="ghost" size="sm" leftIcon={<RotateCcw />} onClick={reset} disabled={!stepIndex} className="px-2.5">
               초기화
             </Button>
@@ -132,25 +124,41 @@ export function DraftLabPage() {
 
       {/* Board */}
       <section aria-label="밴픽 보드" className="container-page grid grid-cols-2 gap-2.5 pt-6 md:gap-5 md:pt-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,19rem)]">
-        <div className="min-w-0 lg:order-none">
+        <div className="flex min-w-0 lg:order-none">
           <TeamPanel team="blue" draft={teams.blue} step={step} onRoleChange={(i, r) => setRole('blue', i, r)} />
         </div>
-        <div className="order-last col-span-2 lg:order-none lg:col-span-1">
-          <ChampionPicker step={step} teams={teams} unavailable={unavailable} disabled={!step || aiTurn} onSelect={select} />
+        <div className="order-last col-span-2 lg:relative lg:order-none lg:col-span-1">
+          <div className="flex flex-col gap-3 lg:absolute lg:inset-0">
+            {/* Turn + quick actions, right above the grid where the user is choosing */}
+            <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+              <p className={cn('text-body-sm font-semibold', s ? s.text : 'text-primary')}>
+                {step ? `${TEAM_LABEL[step.team]} ${step.kind === 'ban' ? '밴' : '픽'} 차례${aiTurn ? ' · AI 선택 중' : ''}` : '밴픽 완료'}
+              </p>
+              <div className="flex items-center gap-2">
+                {step?.kind === 'ban' && !aiTurn && (
+                  <Button variant="secondary" size="sm" leftIcon={<SkipForward />} onClick={() => select(null)}>
+                    밴 없음
+                  </Button>
+                )}
+                <Button variant="secondary" size="sm" leftIcon={<Undo2 />} onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex}>
+                  선택 취소
+                </Button>
+              </div>
+            </div>
+            <ChampionPicker step={step} teams={teams} unavailable={unavailable} disabled={!step || aiTurn} onSelect={select} />
+          </div>
         </div>
-        <div className="min-w-0 lg:order-none">
+        <div className="flex min-w-0 lg:order-none">
           <TeamPanel team="red" draft={teams.red} step={step} aiControlled={aiRed} onRoleChange={(i, r) => setRole('red', i, r)} />
         </div>
       </section>
 
       {/* AI picks + analysis trigger */}
-      <section className="container-page mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-start">
+      <section className="container-page mt-10 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <Recommendations step={step} items={recos} disabled={!step || aiTurn} onSelect={select} />
 
         <div className="flex flex-col gap-3 rounded-lg border border-border bg-surface/60 p-4 md:p-5">
-          <h2 className="flex items-center gap-2 font-display text-heading-sm uppercase tracking-[0.1em] text-text">
-            <BrainCircuit aria-hidden className="h-4 w-4 text-primary" /> AI Analysis
-          </h2>
+          <h2 className="border-b border-border pb-3 font-display text-heading-sm uppercase tracking-[0.1em] text-text">AI Analysis</h2>
           <p className="text-body-sm text-text-secondary">
             {complete ? '양 팀 조합 완성' : `밴픽 ${DRAFT_ORDER.length - stepIndex}단계 남음`}
           </p>
@@ -158,9 +166,9 @@ export function DraftLabPage() {
             type="button"
             onClick={runAnalysis}
             disabled={!complete || loading}
-            className={cn(buttonClasses({ variant: 'primary', size: 'lg', fullWidth: true }), 'disabled:cursor-not-allowed disabled:opacity-40', complete && !loading && !result && 'shadow-glow-primary')}
+            className={cn(buttonClasses({ variant: 'primary', size: 'lg', fullWidth: true }), 'disabled:cursor-not-allowed disabled:opacity-40')}
           >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <BrainCircuit className="h-4 w-4" />}
+            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? '분석 중' : result ? '다시 분석' : 'AI 분석 실행'}
           </button>
           {loading && <p aria-live="polite" className="text-caption text-text-muted">무료 AI 모델 해설 작성 중 · 10~30초</p>}

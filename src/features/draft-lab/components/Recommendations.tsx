@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import { getChampion } from '@/lib/champions';
 import { championIcon } from '@/lib/ddragon';
 import { cn } from '@/lib/cn';
@@ -20,10 +19,8 @@ export function Recommendations({ step, items, disabled, onSelect }: Recommendat
 
   return (
     <section aria-labelledby="draft-reco-title" className="flex flex-col gap-3 rounded-lg border border-border bg-surface/60 p-4 md:p-5">
-      <header className="flex items-center justify-between gap-2">
-        <h2 id="draft-reco-title" className="flex items-center gap-2 font-display text-heading-sm uppercase tracking-[0.1em] text-text">
-          <Sparkles aria-hidden className="h-4 w-4 text-primary" /> AI Pick
-        </h2>
+      <header className="flex items-center justify-between gap-2 border-b border-border pb-3">
+        <h2 id="draft-reco-title" className="font-display text-heading-sm uppercase tracking-[0.1em] text-text">AI Pick</h2>
         {step && s && (
           <span className={cn('text-caption font-semibold', s.text)}>
             {TEAM_LABEL[step.team]} {step.kind === 'ban' ? '밴 추천' : '픽 추천'}

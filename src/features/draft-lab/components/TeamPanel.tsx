@@ -27,7 +27,7 @@ export function TeamPanel({ team, draft, step, aiControlled, onRoleChange }: Tea
     <section
       aria-label={`${TEAM_LABEL[team]} 밴픽`}
       className={cn(
-        'relative overflow-hidden rounded-lg border bg-surface/60 p-2.5 transition-shadow duration-base sm:p-4 md:p-5',
+        'relative w-full overflow-hidden rounded-lg border bg-surface/60 p-2.5 transition-shadow duration-base sm:p-4 md:p-5',
         active ? cn(s.border, s.glow) : 'border-border',
       )}
     >

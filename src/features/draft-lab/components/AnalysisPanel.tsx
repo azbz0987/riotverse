@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Crown, Shield, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { getChampion } from '@/lib/champions';
 import { championIcon } from '@/lib/ddragon';
@@ -27,13 +26,10 @@ const METRIC_ROWS: { key: keyof TeamMetrics; label: string }[] = [
 ];
 
 
-function Card({ title, icon, children, className, i = 0 }: { title: string; icon?: ReactNode; children: ReactNode; className?: string; i?: number }) {
+function Card({ title, children, className, i = 0 }: { title: string; children: ReactNode; className?: string; i?: number }) {
   return (
     <motion.section {...rise(i)} className={cn('rounded-lg border border-border bg-surface/60 p-4 md:p-6', className)}>
-      <h3 className="mb-4 flex items-center gap-2 font-display text-heading-sm uppercase tracking-[0.1em] text-text">
-        {icon}
-        {title}
-      </h3>
+      <h3 className="mb-4 border-b border-border pb-3 font-display text-heading-sm uppercase tracking-[0.1em] text-text">{title}</h3>
       {children}
     </motion.section>
   );
@@ -150,13 +146,8 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
 
   return (
     <div className="flex flex-col gap-5 md:gap-6">
-      <motion.div {...rise(0)} className="flex flex-wrap items-center gap-2 text-caption">
-        <span
-          className={cn(
-            'rounded-full border px-2.5 py-1 font-semibold',
-            source.kind === 'ai' ? 'border-primary/60 text-primary' : 'border-border-strong text-text-secondary',
-          )}
-        >
+      <motion.div {...rise(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption">
+        <span className={cn('font-semibold', source.kind === 'ai' ? 'text-primary' : 'text-text-secondary')}>
           {source.kind === 'ai' ? `AI 분석 · ${source.provider}` : '테스트용 분석 로직'}
         </span>
         <span className="text-text-muted">
@@ -175,15 +166,13 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
       </div>
 
       {/* Verdict */}
-      <motion.section {...rise(3)} className="relative overflow-hidden rounded-lg border border-primary/40 bg-primary-soft/30 p-4 md:p-6">
-        <h3 className="flex items-center gap-2 font-display text-heading-sm uppercase tracking-[0.1em] text-primary">
-          <Crown aria-hidden className="h-4 w-4" /> 최종 평가
-        </h3>
-        <p className="mt-2 text-body text-text">{analysis.verdict}</p>
+      <motion.section {...rise(3)} className="rounded-lg border border-primary/50 bg-surface/60 p-4 md:p-6">
+        <h3 className="border-b border-border pb-3 font-display text-heading-sm uppercase tracking-[0.1em] text-primary">최종 평가</h3>
+        <p className="mt-3 text-body text-text">{analysis.verdict}</p>
       </motion.section>
 
       {/* Indicators */}
-      <Card title="조합 지표" icon={<Shield aria-hidden className="h-4 w-4 text-primary" />} i={4}>
+      <Card title="조합 지표" i={4}>
           {/* AD / AP */}
           <div className="mb-5 flex flex-col gap-3">
             {(['blue', 'red'] as const).map((t) => {
@@ -234,7 +223,7 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
         <TeamColumns render={(t) => <Bullets items={analysis.teams[t].synergy} team={t} />} />
       </Card>
 
-      <Card title="상성 분석" icon={<Swords aria-hidden className="h-4 w-4 text-primary" />} i={7}>
+      <Card title="상성 분석" i={7}>
         <TeamColumns render={(t) => <Bullets items={analysis.teams[t].counters} team={t} empty="두드러진 상성 요소 없음" />} />
         {analysis.lanes.length > 0 && (
           <ul className="mt-6 flex flex-col divide-y divide-border/60 border-t border-border/60">
