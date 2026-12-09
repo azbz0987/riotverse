@@ -16,8 +16,10 @@ export function DesktopNavigation() {
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'relative block px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.14em] transition-colors duration-base',
-                  isActive ? 'text-primary' : 'text-text-secondary hover:text-text',
+                  'relative block px-4 py-2 font-display text-sm font-semibold uppercase tracking-[0.14em] transition-[color,text-shadow] duration-base',
+                  isActive
+                    ? 'text-primary'
+                    : 'text-text-secondary hover:text-primary hover:[text-shadow:0_0_14px_rgb(var(--color-primary)/0.55)] focus-visible:text-primary',
                 )
               }
             >
@@ -85,7 +87,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                     to={item.to}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      cn('flex items-baseline justify-between py-5', isActive ? 'text-primary' : 'text-text')
+                      cn('flex items-baseline justify-between py-5 transition-colors duration-base', isActive ? 'text-primary' : 'text-text hover:text-primary')
                     }
                   >
                     <span className="font-display text-display-sm uppercase">{item.label}</span>
