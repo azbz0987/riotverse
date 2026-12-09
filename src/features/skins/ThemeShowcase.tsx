@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 import { splashArt } from '@/lib/ddragon';
-import { FEATURED_THEMES, SKINS } from '@/lib/skins';
+import { SHOWCASE_THEMES, SKINS } from '@/lib/skins';
 
 const skinById = new Map(SKINS.map((s) => [s.id, s]));
 
@@ -15,7 +15,7 @@ interface ThemeShowcaseProps {
 }
 
 /**
- * "스킨 테마 소개": the largest skin lines with their official description.
+ * "스킨 테마 소개": every skin line, largest first, with its official description when there is one.
  * Each card is also a shortcut that applies that theme filter.
  *
  * The row slides with the ← / → buttons, mouse drag, touch swipe, the wheel or its scrollbar.
@@ -79,7 +79,7 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
           dragging ? 'cursor-grabbing' : 'snap-x snap-mandatory cursor-grab',
         )}
       >
-        {FEATURED_THEMES.map((theme) => {
+        {SHOWCASE_THEMES.map((theme) => {
           const cover = theme.cover ? skinById.get(theme.cover) : undefined;
           const active = theme.id === activeTheme;
           return (

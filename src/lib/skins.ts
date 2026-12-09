@@ -8,8 +8,11 @@ export const THEMES = data.themes as SkinTheme[];
 const themeById = new Map(THEMES.map((t) => [t.id, t]));
 export const getTheme = (id: number | null | undefined) => (id == null ? undefined : themeById.get(id));
 
-/** Themes chosen by the data script for the intro cards (largest lines with an official description). */
-export const FEATURED_THEMES = data.featured.map((id) => themeById.get(id)).filter((t): t is SkinTheme => Boolean(t));
+/**
+ * Every skin line for the theme cards, largest first (the data is already sorted by count).
+ * "레거시" only marks retired skins across unrelated lines, so it is not a theme card.
+ */
+export const SHOWCASE_THEMES = THEMES.filter((t) => t.name !== '레거시');
 
 /** Themes for the dropdown, alphabetical so a known name is easy to find. */
 export const THEMES_BY_NAME = [...THEMES].sort((a, b) => a.name.localeCompare(b.name, 'ko'));

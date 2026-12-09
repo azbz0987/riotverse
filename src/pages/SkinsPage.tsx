@@ -13,7 +13,7 @@ import { ThemeShowcase } from '@/features/skins/ThemeShowcase';
 import { useSkinFilters } from '@/features/skins/useSkinFilters';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { championPath, getChampion } from '@/lib/champions';
-import { SKINS, SKIN_CHAMPIONS, THEMES, THEMES_BY_NAME, filterSkins, getTheme } from '@/lib/skins';
+import { SHOWCASE_THEMES, SKINS, SKIN_CHAMPIONS, THEMES, THEMES_BY_NAME, filterSkins, getTheme } from '@/lib/skins';
 import type { SkinEntry } from '@/types/skin';
 
 /** Cards rendered per "더 보기" step — keeps the first paint light with ~2,000 skins. */
@@ -88,7 +88,7 @@ export function SkinsPage() {
           onSelect={chooseTheme}
           header={
             <div>
-              <p className="eyebrow">Featured Themes</p>
+              <p className="eyebrow">{SHOWCASE_THEMES.length} Themes</p>
               <h2 className="mt-2 font-display text-display-sm uppercase text-text">Skin Themes</h2>
               <p className="mt-2 text-body-sm text-text-secondary">또 다른 세계에서 펼쳐지는 챔피언들의 이야기</p>
             </div>
