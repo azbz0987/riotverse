@@ -6,6 +6,7 @@ import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { PageLoader } from '@/components/ui/Loading';
 import { ChampionDetailPage } from '@/pages/ChampionDetailPage';
 import { ChampionsPage } from '@/pages/ChampionsPage';
+import { HomePage } from '@/pages/HomePage';
 import { DesignSystemPreview } from '@/preview/DesignSystemPreview';
 
 // The skins page carries ~2,000 entries of data: load it only when visited.
@@ -15,6 +16,7 @@ const DiscoverPage = lazy(() => import('@/pages/DiscoverPage').then((m) => ({ de
 
 /**
  * Routes so far:
+ * - /                 MAIN page
  * - /champions        CHAMPIONS list
  * - /champions/:id    CHAMPION DETAIL (one template, data per champion)
  * - /skins            SKINS gallery
@@ -30,6 +32,7 @@ export function App() {
         <main className="pt-header">
           <Suspense fallback={<PageLoader />}>
             <Routes>
+              <Route path="/" element={<HomePage />} />
               <Route path="/champions" element={<ChampionsPage />} />
               <Route path="/champions/:id" element={<ChampionDetailPage />} />
               <Route path="/skins" element={<SkinsPage />} />
