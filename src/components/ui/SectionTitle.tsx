@@ -44,9 +44,7 @@ export function SectionTitle({
       <div className={cn('flex flex-col gap-3', centered && 'items-center')}>
         {eyebrow && (
           <span className={cn('flex items-center gap-3 eyebrow', centered && 'justify-center')}>
-            <span aria-hidden className="h-px w-8 bg-primary/60" />
             {eyebrow}
-            {centered && <span aria-hidden className="h-px w-8 bg-primary/60" />}
           </span>
         )}
         <Heading

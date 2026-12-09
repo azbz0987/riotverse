@@ -93,7 +93,6 @@ function Block({ id, title, children }: { id: string; title: string; children: R
   return (
     <section id={id} className="border-t border-border py-14 first:border-t-0 lg:py-20">
       <h2 className="mb-8 flex items-center gap-3 eyebrow">
-        <span aria-hidden className="h-px w-8 bg-primary/60" />
         {title}
       </h2>
       {children}

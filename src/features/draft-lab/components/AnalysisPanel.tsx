@@ -244,16 +244,6 @@ export function AnalysisPanel({ analysis, source, picks }: AnalysisPanelProps) {
         )}
       </Card>
 
-      <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        {(['blue', 'red'] as const).map((t, n) => (
-          <Card key={t} title={`${t === 'blue' ? 'Blue' : 'Red'} · 강점과 약점`} i={8 + n}>
-            <p className="mb-2 text-caption font-semibold text-success">강점</p>
-            <Bullets items={analysis.teams[t].strengths} team={t} empty="두드러진 강점 없음" />
-            <p className="mb-2 mt-5 text-caption font-semibold text-danger">약점</p>
-            <Bullets items={analysis.teams[t].weaknesses} team={t} empty="눈에 띄는 약점 없음" />
-          </Card>
-        ))}
-      </div>
 
 
       <p className="text-[12px] text-text-muted">

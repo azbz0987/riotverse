@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { getChampion } from '@/lib/champions';
 import { championIcon } from '@/lib/ddragon';
+import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
 import { TEAM_LABEL, type DraftStep } from '../draft';
 import type { Recommendation } from '../engine';
@@ -58,17 +59,9 @@ export function Recommendations({ step, items, disabled, onSelect }: Recommendat
                         {step.kind === 'ban' && ' (상대 기준)'}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      disabled={disabled}
-                      onClick={() => onSelect(r.id)}
-                      className={cn(
-                        'h-9 shrink-0 rounded-md border px-3 text-caption font-semibold transition-colors duration-base disabled:cursor-not-allowed disabled:opacity-40',
-                        s ? cn(s.border, s.text, 'hover:bg-surface-raised') : '',
-                      )}
-                    >
+                    <Button variant="secondary" size="sm" disabled={disabled} onClick={() => onSelect(r.id)} className="shrink-0">
                       {step.kind === 'ban' ? '밴' : '선택'}
-                    </button>
+                    </Button>
                   </div>
                   <ul className="mt-2.5 flex flex-col gap-1 border-t border-border/60 pt-2.5">
                     {r.reasons.map((reason) => (

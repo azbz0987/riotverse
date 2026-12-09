@@ -73,8 +73,7 @@ export function DraftLabPage() {
       <header className="relative overflow-hidden border-b border-border">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_0%,rgb(var(--color-info)/0.16),transparent_55%),radial-gradient(ellipse_at_85%_0%,rgb(var(--color-danger)/0.14),transparent_55%)]" />
         <div className="container-page relative py-14 md:py-20">
-          <p className="eyebrow flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-primary/60" />
+          <p className="eyebrow">
             Draft Simulator
           </p>
           <h1 className="mt-3 font-display text-display-lg uppercase text-text">AI Draft Lab</h1>
@@ -136,11 +135,11 @@ export function DraftLabPage() {
               </p>
               <div className="flex items-center gap-2">
                 {step?.kind === 'ban' && !aiTurn && (
-                  <Button variant="secondary" size="sm" leftIcon={<SkipForward />} onClick={() => select(null)}>
+                  <Button variant="ghost" size="sm" leftIcon={<SkipForward />} onClick={() => select(null)} className="px-2.5">
                     밴 없음
                   </Button>
                 )}
-                <Button variant="secondary" size="sm" leftIcon={<Undo2 />} onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex}>
+                <Button variant="ghost" size="sm" leftIcon={<Undo2 />} onClick={() => undo(aiRed ? 'blue' : undefined)} disabled={!stepIndex} className="px-2.5">
                   선택 취소
                 </Button>
               </div>
