@@ -1,9 +1,9 @@
 /**
  * Cloudflare Worker entry for the AI DRAFT LAB analysis endpoint.
  *
- * Deploy (once): npx wrangler deploy server/worker.ts --name riotverse-draft --compatibility-date 2026-12-01
- * Secret:        npx wrangler secret put ANTHROPIC_API_KEY
- * Then build the site with VITE_DRAFT_API_URL=https://riotverse-draft.<account>.workers.dev
+ * Deploy:  npx wrangler deploy   (settings in wrangler.toml)
+ * Secret:  npx wrangler secret put ANTHROPIC_API_KEY
+ * Live at https://riotverse-draft.riotverse.workers.dev — the Pages build points VITE_DRAFT_API_URL there.
  */
 import { handleDraftAnalysis, type DraftAnalysisEnv } from './draftAnalysis';
 

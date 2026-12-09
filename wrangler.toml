@@ -1,0 +1,9 @@
+# Cloudflare Worker for AI DRAFT LAB analysis (server/worker.ts).
+# Secret (not in this file): npx wrangler secret put ANTHROPIC_API_KEY
+name = "riotverse-draft"
+main = "server/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://azbz0987.github.io,http://localhost:5180"

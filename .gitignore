@@ -10,3 +10,4 @@ claude_prompt.txt
 .env
 .env.*
 !.env.example
+.wrangler/

@@ -28,6 +28,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # Public URL of the AI DRAFT LAB analysis Worker (server/worker.ts). The API key lives only in Cloudflare.
+          VITE_DRAFT_API_URL: https://riotverse-draft.riotverse.workers.dev
 
       - uses: actions/configure-pages@v5
 
