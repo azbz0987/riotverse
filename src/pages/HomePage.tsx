@@ -6,7 +6,7 @@ import { PositionSection } from '@/features/home/PositionSection';
 import { SkinSlider } from '@/features/home/SkinSlider';
 import { WorldSection } from '@/features/home/WorldSection';
 
-/** Main page in header-menu order: hero → champions (featured, positions) → skins → discover → AI Draft Lab. */
+/** Main page in header-menu order: hero → champions (featured, positions) → discover → AI Draft Lab → skin gallery last. */
 export function HomePage() {
   useDocumentTitle();
 
@@ -15,9 +15,9 @@ export function HomePage() {
       <HomeHero nextId="featured" />
       <FeaturedChampions id="featured" />
       <PositionSection />
-      <SkinSlider />
       <WorldSection />
       <DraftLabPromo />
+      <SkinSlider />
     </div>
   );
 }
