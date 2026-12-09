@@ -15,7 +15,7 @@ export function Footer({ githubUrl }: FooterProps) {
         <div className="space-y-4">
           <Logo />
           <p className="max-w-md text-body-sm text-text-secondary">
-            룬테라의 챔피언과 이야기를 탐험하는 비공식 팬 프로젝트입니다.
+            룬테라의 챔피언과 전설, 그리고 그 너머의 이야기를 기록하는 비공식 팬 아카이브
           </p>
           {githubUrl && (
             <a
