@@ -9,6 +9,7 @@ import type { DraftAnalysis } from '@/features/draft-lab/analysisTypes';
 import { analyzeWithAi, type AnalysisSource } from '@/features/draft-lab/api';
 import { AnalysisPanel } from '@/features/draft-lab/components/AnalysisPanel';
 import { ChampionPicker } from '@/features/draft-lab/components/ChampionPicker';
+import { MobileDraftBar } from '@/features/draft-lab/components/MobileDraftBar';
 import { Recommendations } from '@/features/draft-lab/components/Recommendations';
 import { TeamPanel } from '@/features/draft-lab/components/TeamPanel';
 import { DRAFT_ORDER, TEAM_LABEL, type Pick, type Team } from '@/features/draft-lab/draft';
@@ -28,6 +29,32 @@ export function DraftLabPage() {
   const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLElement>(null);
+  const teamsRef = useRef<HTMLDivElement>(null);
+  const [boardHidden, setBoardHidden] = useState(false);
+
+  // Below lg: the summary bar appears once the team panels have scrolled up out of view.
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const el = teamsRef.current;
+      if (!el) return;
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 60;
+      setBoardHidden(el.getBoundingClientRect().bottom < header + 8);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   const aiTurn = aiRed && step?.team === 'red';
   const recos = useMemo(() => (step ? recommend(state, step.team) : []), [state, step]);
@@ -121,9 +148,18 @@ export function DraftLabPage() {
         </div>
       </div>
 
+      <MobileDraftBar
+        show={boardHidden}
+        teams={teams}
+        step={step}
+        stepIndex={stepIndex}
+        aiTurn={aiTurn}
+        onJump={() => boardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+      />
+
       {/* Board */}
-      <section aria-label="밴픽 보드" className="container-page grid grid-cols-2 gap-2.5 pt-6 md:gap-5 md:pt-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,19rem)]">
-        <div className="flex min-w-0 lg:order-none">
+      <section ref={boardRef} aria-label="밴픽 보드" className="scroll-mt-[calc(var(--header-height)+1rem)] md:scroll-mt-[calc(var(--header-height)+5.5rem)] container-page grid grid-cols-2 gap-2.5 pt-6 md:gap-5 md:pt-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,15rem)] xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,19rem)]">
+        <div ref={teamsRef} className="flex min-w-0 lg:order-none">
           <TeamPanel team="blue" draft={teams.blue} step={step} onRoleChange={(i, r) => setRole('blue', i, r)} />
         </div>
         <div className="order-last col-span-2 lg:relative lg:order-none lg:col-span-1">
