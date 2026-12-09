@@ -12,7 +12,7 @@ interface SectionTitleProps {
   /** Heading level — keep the document outline correct. */
   as?: 'h1' | 'h2' | 'h3';
   size?: 'lg' | 'md';
-  /** Optional element on the right (e.g. a "View all" link). Left-aligned only. */
+  /** Optional element on the right (e.g. a "View all" link); right-aligned under the title on phones. Left-aligned titles only. */
   action?: ReactNode;
   className?: string;
 }
@@ -59,7 +59,7 @@ export function SectionTitle({
           <p className={cn('max-w-2xl text-body-lg text-text-secondary', centered && 'mx-auto')}>{description}</p>
         )}
       </div>
-      {action && !centered && <div className="shrink-0">{action}</div>}
+      {action && !centered && <div className="shrink-0 self-end md:self-auto">{action}</div>}
     </div>
   );
 }

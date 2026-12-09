@@ -10,6 +10,9 @@ import { championIcon } from '@/lib/ddragon';
 import { ROLES, ROLE_LABEL, ROLE_LABEL_KO, type Role } from '@/types/champion';
 import { roleCount, rolePreview } from './content';
 
+/** Short card titles on phones only, where JUNGLE / SUPPORT pushed the layout. Tablet and PC keep the full label. */
+const ROLE_SHORT: Record<Role, string> = { top: 'TOP', jungle: 'JUG', mid: 'MID', adc: 'AD', support: 'SUP' };
+
 const ROLE_NOTE: Record<Role, string> = {
   top: '고립된 라인의 일대일 · 전투사와 탱커',
   jungle: '정글 몬스터와 갱킹 · 오브젝트 주도',
@@ -27,7 +30,10 @@ function PositionCard({ role }: { role: Role }) {
     >
       <span aria-hidden className="absolute inset-x-0 top-0 h-28 bg-[radial-gradient(ellipse_at_top,rgb(var(--color-primary)/0.12),transparent_70%)] opacity-0 transition-opacity duration-base group-hover:opacity-100" />
       <PositionIcon role={role} className="relative h-12 w-12 text-primary transition-transform duration-slow ease-cinematic group-hover:scale-110 md:h-14 md:w-14" />
-      <h3 className="relative mt-6 font-display text-heading-md uppercase tracking-[0.12em] text-text">{ROLE_LABEL[role]}</h3>
+      <h3 className="relative mt-6 font-display text-heading-md uppercase tracking-[0.12em] text-text">
+        <span className="md:hidden">{ROLE_SHORT[role]}</span>
+        <span className="hidden md:inline">{ROLE_LABEL[role]}</span>
+      </h3>
       <p className="relative mt-1 text-body-sm text-text-secondary">
         {ROLE_LABEL_KO[role]} · <span className="text-data">{roleCount(role)}</span>명
       </p>

@@ -20,7 +20,7 @@ interface FilterTabProps<T extends string> {
 }
 
 /**
- * Single-select filter tabs (e.g. positions). Scrolls horizontally on small screens.
+ * Single-select filter tabs (e.g. positions). Phones: 3-column grid so every option shows; md+: one row.
  * The active pill slides between options with a shared layout animation.
  */
 export function FilterTab<T extends string>({ options, value, onChange, label, className }: FilterTabProps<T>) {
@@ -43,11 +43,12 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'relative -mx-gutter flex gap-1 overflow-x-auto px-gutter [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden',
+        'relative flex gap-1 md:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}
     >
-      <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-surface/70 p-1">
+      {/* Phones: every option visible in a 3-column grid (no hidden, swipe-only options). md+: one row. */}
+      <div className="grid w-full grid-cols-3 gap-1 rounded-lg border border-border bg-surface/70 p-1 md:flex md:w-auto md:shrink-0">
         {options.map((option) => {
           const active = option.value === value;
           return (
@@ -58,7 +59,7 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
               aria-checked={active}
               onClick={() => onChange(option.value)}
               className={cn(
-                'relative inline-flex h-11 shrink-0 md:h-9 items-center gap-2 rounded-md px-3 text-body-sm xl:px-4 font-medium transition-colors duration-base',
+                'relative inline-flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-md px-1.5 text-body-sm font-medium transition-colors duration-base md:h-9 md:shrink-0 md:justify-start md:gap-2 md:px-3 xl:px-4',
                 active ? 'text-text-inverse' : 'text-text-secondary hover:bg-surface-overlay/60 hover:text-text',
               )}
             >

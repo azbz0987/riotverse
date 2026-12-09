@@ -167,8 +167,9 @@ export function DraftLabPage() {
         <div className="order-last col-span-2 lg:relative lg:order-none lg:col-span-1">
           <div className="flex flex-col gap-3 lg:absolute lg:inset-0">
             {/* Turn + quick actions, right above the grid where the user is choosing */}
-            <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-              <p className={cn('text-body-sm font-semibold', s ? s.text : 'text-primary')}>
+            <div className="flex min-h-9 flex-wrap items-center justify-end gap-2 border-b border-border pb-3 lg:justify-between">
+              {/* Turn label: desktop only (phones see it in the progress bar and the sticky summary bar) */}
+              <p className={cn('hidden text-body-sm font-semibold lg:block', s ? s.text : 'text-primary')}>
                 {step ? `${TEAM_LABEL[step.team]} ${step.kind === 'ban' ? '밴' : '픽'} 차례${aiTurn ? ' · AI 선택 중' : ''}` : '밴픽 완료'}
               </p>
               <div className="flex items-center gap-2">

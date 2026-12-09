@@ -75,7 +75,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[auto_1fr] lg:gap-14">
           {/* Icons */}
-          <div role="tablist" aria-label="스킬 목록" onKeyDown={onKeyDown} className="flex gap-3 lg:flex-col">
+          <div role="tablist" aria-label="스킬 목록" onKeyDown={onKeyDown} className="flex gap-2 min-[360px]:gap-3 lg:flex-col">
             {abilities.map((a, i) => {
               const selected = i === active;
               return (
@@ -95,7 +95,7 @@ export function AbilitiesSection({ champion }: { champion: ChampionDetail }) {
                 >
                   <span
                     className={cn(
-                      'relative block h-14 w-14 overflow-hidden rounded-md border-2 transition-[border-color,box-shadow,filter] duration-base md:h-16 md:w-16',
+                      'relative block h-12 w-12 min-[360px]:h-14 min-[360px]:w-14 overflow-hidden rounded-md border-2 transition-[border-color,box-shadow,filter] duration-base md:h-16 md:w-16',
                       selected
                         ? 'border-primary shadow-glow-primary'
                         : 'border-border-strong grayscale-[60%] group-hover:border-primary/60 group-hover:grayscale-0',

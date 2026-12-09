@@ -27,8 +27,8 @@ function RegionTile({ region }: { region: Region }) {
         />
       )}
       <span aria-hidden className="absolute inset-0 bg-scrim-bottom" />
-      <span className="relative p-4 md:p-5">
-        <span className="block font-display text-[11px] uppercase tracking-[0.2em]" style={{ color: region.color }}>
+      <span className="relative min-w-0 p-4 md:p-5">
+        <span className="block font-display text-[11px] uppercase tracking-[0.12em] min-[360px]:tracking-[0.2em]" style={{ color: region.color }}>
           {region.nameEn}
         </span>
         <span className="mt-1 flex items-center justify-between gap-2">

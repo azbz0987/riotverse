@@ -63,7 +63,7 @@ export function DraftLabPromo() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10">
+            <div className="mt-10 flex justify-end lg:justify-start">
               <ButtonLink to="/draft-lab" variant="secondary" size="lg" rightIcon={<ArrowRight />}>
                 Draft Start
               </ButtonLink>

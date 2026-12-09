@@ -65,8 +65,8 @@ export const ChampionCard = memo(function ChampionCard({
 
         {/* Caption */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3 md:p-4">
-          <p className="truncate text-caption text-primary/90">{title}</p>
-          <h3 className="truncate text-heading-sm text-text">{name}</h3>
+          <p className="truncate text-caption text-primary/90 max-[359px]:hidden">{title}</p>
+          <h3 className="truncate text-heading-sm text-text max-sm:whitespace-normal max-sm:break-keep max-sm:leading-tight">{name}</h3>
           <div className="mt-1.5 flex items-center justify-between gap-2">
             <ul className="flex min-w-0 gap-1 overflow-hidden">
               {roles.map((role) => (
