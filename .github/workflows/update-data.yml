@@ -1,0 +1,68 @@
+name: Update game data
+
+# Checks Riot Data Dragon every 6 hours. When a new patch is out, regenerates the
+# champion, skin and draft-trait data, commits it and redeploys the site.
+on:
+  schedule:
+    - cron: '0 */6 * * *' # every 6 hours (UTC)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Regenerate even if the version did not change
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare patch versions
+        id: version
+        run: |
+          latest=$(curl -fsSL https://ddragon.leagueoflegends.com/api/versions.json | jq -r '.[0]')
+          current=$(jq -r '.version' src/data/champions.json)
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "Data Dragon latest: $latest / site: $current"
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.latest != steps.version.outputs.current || inputs.force
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Regenerate data
+        if: steps.version.outputs.latest != steps.version.outputs.current || inputs.force
+        run: |
+          npm ci
+          npm run data:champions
+          npm run data:skins
+          npm run data:draft
+          npm run build
+
+      - name: Commit and redeploy
+        if: steps.version.outputs.latest != steps.version.outputs.current || inputs.force
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/data src/features/draft-lab/data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Data: Riot Data Dragon ${{ steps.version.outputs.latest }}"
+          git push
+          # Pushes made with GITHUB_TOKEN do not start other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref main
