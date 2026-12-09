@@ -64,7 +64,7 @@ export function RegionCard({ region, active, onSelect }: RegionCardProps) {
         {/* First lines of the official overview, revealed on hover / focus */}
         <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-slow ease-cinematic group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
           <span className="overflow-hidden">
-            <span className="line-clamp-3 text-caption text-text-secondary">{region.overview[0]}</span>
+            <span className="hidden text-caption text-text-secondary md:line-clamp-3">{region.overview[0]}</span>
           </span>
         </span>
 

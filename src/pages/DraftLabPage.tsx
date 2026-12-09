@@ -155,6 +155,8 @@ export function DraftLabPage() {
         stepIndex={stepIndex}
         aiTurn={aiTurn}
         onJump={() => boardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        onSkipBan={() => select(null)}
+        onUndo={() => undo(aiRed ? 'blue' : undefined)}
       />
 
       {/* Board */}

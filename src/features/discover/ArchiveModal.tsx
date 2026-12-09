@@ -217,7 +217,7 @@ function RegionView({
                   )}
                   <span className="min-w-0">
                     <span className="block text-body-sm font-semibold text-text group-hover:text-[var(--region)]">{v.title}</span>
-                    {v.description && <span className="mt-1 line-clamp-2 block text-caption text-text-muted">{v.description}</span>}
+                    {v.description && <span className="mt-1 hidden text-caption text-text-muted md:line-clamp-2">{v.description}</span>}
                   </span>
                 </a>
               </li>

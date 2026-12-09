@@ -184,7 +184,7 @@ export function WorldMap({ onOpenRegion }: WorldMapProps) {
                   {selected.nameEn}
                 </p>
                 <h3 className="text-heading-lg text-text">{selected.name}</h3>
-                <p className="line-clamp-4 text-body-sm text-text-secondary xl:line-clamp-5">{selected.overview[0]}</p>
+                <p className="hidden text-body-sm text-text-secondary md:line-clamp-4 xl:line-clamp-5">{selected.overview[0]}</p>
                 <button
                   type="button"
                   onClick={() => onOpenRegion(selected.id)}

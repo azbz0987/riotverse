@@ -94,7 +94,7 @@ export function ChampionPicker({ step, teams, unavailable, disabled, onSelect }:
                       </span>
                     )}
                   </span>
-                  <span className={cn('line-clamp-1 w-full break-keep text-[13px] leading-tight', used ? 'text-text-muted' : 'text-text-secondary group-hover:text-text')}>
+                  <span className={cn('w-full break-keep text-[12px] leading-tight max-sm:line-clamp-2 sm:line-clamp-1 sm:text-[13px]', used ? 'text-text-muted' : 'text-text-secondary group-hover:text-text')}>
                     {c.name}
                   </span>
                 </button>

@@ -118,7 +118,7 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
                 <span className="flex flex-1 flex-col gap-2 p-4 pt-1">
                   <span className="text-heading-sm text-text">{theme.name}</span>
                   {theme.description && (
-                    <span className="line-clamp-3 text-body-sm text-text-secondary">{theme.description}</span>
+                    <span className="hidden text-body-sm text-text-secondary md:line-clamp-3">{theme.description}</span>
                   )}
                 </span>
               </button>

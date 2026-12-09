@@ -81,7 +81,7 @@ export function TeamPanel({ team, draft, step, aiControlled, onRoleChange }: Tea
             <li
               key={i}
               className={cn(
-                'group relative flex h-12 items-center gap-2 overflow-hidden rounded-md border bg-bg-deep/80 pr-1.5 sm:h-16 sm:gap-3 sm:pr-2 md:h-[4.5rem]',
+                'group relative flex h-[3.375rem] items-center gap-2 overflow-hidden rounded-md border bg-bg-deep/80 pr-1.5 sm:h-16 sm:gap-3 sm:pr-2 md:h-[4.5rem]',
                 mirrored && 'lg:flex-row-reverse lg:pl-2 lg:pr-0',
                 current ? cn(s.border, s.glowSm) : pick ? s.borderSoft : 'border-border',
               )}
@@ -105,7 +105,7 @@ export function TeamPanel({ team, draft, step, aiControlled, onRoleChange }: Tea
                     className={cn('relative h-full w-12 shrink-0 object-cover sm:w-16 md:w-[4.5rem]', s.ring)}
                   />
                   <div className={cn('relative min-w-0 flex-1', mirrored && 'lg:text-right')}>
-                    <p className="truncate text-[13px] font-semibold leading-tight text-text sm:text-body-sm">{champ.name}</p>
+                    <p className="break-keep text-[12px] font-semibold leading-[1.1] text-text max-sm:line-clamp-2 sm:truncate sm:text-body-sm sm:leading-tight">{champ.name}</p>
                     <label className="sr-only" htmlFor={`${team}-role-${i}`}>
                       {champ.name} 포지션
                     </label>
@@ -113,7 +113,7 @@ export function TeamPanel({ team, draft, step, aiControlled, onRoleChange }: Tea
                       id={`${team}-role-${i}`}
                       value={pick.role}
                       onChange={(e) => onRoleChange(i, e.target.value as Role)}
-                      className={cn('mt-0.5 cursor-pointer rounded bg-transparent text-caption font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent', s.text)}
+                      className={cn('mt-0.5 cursor-pointer rounded bg-transparent text-caption max-sm:mt-0 max-sm:h-5 max-sm:py-0 max-sm:leading-none font-semibold outline-none focus-visible:ring-2 focus-visible:ring-accent', s.text)}
                     >
                       {ROLES.map((r) => (
                         <option key={r} value={r} className="bg-surface text-text">
