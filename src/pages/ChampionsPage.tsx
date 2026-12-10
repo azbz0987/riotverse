@@ -13,7 +13,10 @@ import { useChampionFilters } from '@/features/champions/useChampionFilters';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useCardGridColumns } from '@/hooks/useMediaQuery';
 import { CHAMPIONS, DATA_VERSION, SORT_OPTIONS, countByRole, queryChampions, type RoleFilter } from '@/lib/champions';
-import { ROLES, ROLE_LABEL } from '@/types/champion';
+import { ROLES, ROLE_LABEL, type Role } from '@/types/champion';
+
+/** Phone labels for the longest positions, so the 3-column filter grid fits. */
+const ROLE_FILTER_SHORT: Partial<Record<Role, string>> = { jungle: 'JUG', support: 'SUP' };
 
 /** Cards in the first rows load eagerly; the rest lazy-load as you scroll. */
 const EAGER_CARDS = 10;
@@ -63,7 +66,7 @@ export function ChampionsPage() {
     const counts = countByRole(CHAMPIONS, deferredQuery);
     return [
       { value: 'all', label: 'ALL', count: counts.all },
-      ...ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r], icon: <PositionIcon role={r} />, count: counts[r] })),
+      ...ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r], shortLabel: ROLE_FILTER_SHORT[r], icon: <PositionIcon role={r} />, count: counts[r] })),
     ];
   }, [deferredQuery]);
 

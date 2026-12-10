@@ -6,6 +6,8 @@ import { transition } from '@/components/motion/tokens';
 export interface FilterOption<T extends string> {
   value: T;
   label: string;
+  /** Phones (below md) show this instead of `label` when given. */
+  shortLabel?: string;
   icon?: ReactNode;
   count?: number;
 }
@@ -71,7 +73,14 @@ export function FilterTab<T extends string>({ options, value, onChange, label, c
                 />
               )}
               {option.icon && <span className="relative [&>svg]:h-4 [&>svg]:w-4">{option.icon}</span>}
-              <span className="relative">{option.label}</span>
+              {option.shortLabel ? (
+                <span className="relative">
+                  <span aria-hidden className="md:hidden">{option.shortLabel}</span>
+                  <span className="sr-only md:not-sr-only">{option.label}</span>
+                </span>
+              ) : (
+                <span className="relative">{option.label}</span>
+              )}
               {option.count !== undefined && (
                 <span
                   className={cn(

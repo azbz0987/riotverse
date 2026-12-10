@@ -23,15 +23,25 @@ const prefersReducedMotion = () =>
  */
 export function AbilityVideo({ championKey, slot, formats, abilityName, className }: AbilityVideoProps) {
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  // Autoplay refused (iPhone Low Power Mode, data saver): show the native play button instead of a blank frame
+  const [blocked, setBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = prefersReducedMotion();
+  // H.264 mp4 first: every browser plays it, while iPhone Safari cannot decode Riot's VP8 webm
+  const sources = [...formats].sort((a, b) => (a === 'mp4' ? -1 : b === 'mp4' ? 1 : 0));
 
   // Pause while scrolled out of view to save battery / bandwidth.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || reduced) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play().catch(() => undefined);
+      if (entry?.isIntersecting)
+        void video.play().catch((e: unknown) => {
+          if (e instanceof DOMException && e.name === 'NotAllowedError') {
+            setBlocked(true);
+            setStatus('ready');
+          }
+        });
       else video.pause();
     });
     observer.observe(video);
@@ -60,25 +70,27 @@ export function AbilityVideo({ championKey, slot, formats, abilityName, classNam
         ref={videoRef}
         aria-label={`${abilityName} 스킬 미리보기 영상`}
         autoPlay={!reduced}
-        controls={reduced}
+        controls={reduced || blocked}
         muted
         loop
         playsInline
         preload="auto"
         onCanPlay={() => setStatus('ready')}
+        onLoadedData={() => setStatus('ready')}
+        onPlaying={() => setStatus('ready')}
         onError={() => setStatus('error')}
         className={cn(
           'h-full w-full object-cover transition-opacity duration-slow',
           status === 'ready' ? 'opacity-100' : 'opacity-0',
         )}
       >
-        {formats.map((f) => (
+        {sources.map((f) => (
           <source
             key={f}
             src={abilityVideo(championKey, slot, f)}
             type={`video/${f}`}
             // The <video> error event does not fire for failed <source>s; catch it on the last one.
-            onError={f === formats.at(-1) ? () => setStatus('error') : undefined}
+            onError={f === sources.at(-1) ? () => setStatus('error') : undefined}
           />
         ))}
       </video>
