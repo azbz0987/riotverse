@@ -80,8 +80,8 @@
   --gutter: 5vw; /* mobile: 375px → ~19px */
   --header-height: 60px;
   --section-gap: 72px;
-  /* Home page: wider gap between its stacked sections (1.6x the regular gap) */
-  --section-gap-home: calc(var(--section-gap) * 1.6);
+  /* Home page: wider gap between its stacked sections (1440px+: 250px · 1024px: 200px · 768px: 150px · phones: ~112px) */
+  --section-gap-home: calc(var(--section-gap) * 1.5625);
 
   /* ---------- Motion ---------- */
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
