@@ -7,7 +7,7 @@ const pick = (ids: string[]) => ids.map((id) => getChampion(id)).filter((c): c i
  * Editorial selection of well-known champions.
  * Not a popularity ranking: the site has no play-rate data.
  */
-export const FEATURED_CHAMPIONS = pick(['Ahri', 'Yasuo', 'Riven', 'Diana', 'Caitlyn', 'Lux']);
+export const FEATURED_CHAMPIONS = pick(['Ahri', 'Yasuo', 'Rammus', 'Hwei', 'Caitlyn', 'Lux']);
 
 /** Portraits previewed on each position card (filtered to champions that really play the role). */
 const ROLE_PREVIEW: Record<Role, string[]> = {

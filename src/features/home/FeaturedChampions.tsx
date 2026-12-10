@@ -26,8 +26,8 @@ type Edge = 'left' | 'top' | 'right' | 'bottom';
 const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string }> = {
   Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%' },
   Yasuo: { file: 'yasuo', word: 'YASUO', cut: ['right'], x: '-2%', w: '70%' },
-  Riven: { file: 'riven', word: 'RIVEN', cut: [], x: '0%', w: '80%' },
-  Diana: { file: 'diana', word: 'DIANA', cut: ['top'], x: '0%', w: '60%' },
+  Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%' },
+  Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%' },
   Caitlyn: { file: 'caitlyn', word: 'CAITLYN', cut: ['right'], x: '-4%', w: '92%' },
   Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%' },
 };
