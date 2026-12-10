@@ -74,7 +74,7 @@ export function ThemeShowcase({ activeTheme, onSelect, header }: ThemeShowcasePr
         className={cn(
           // Exactly the content width (no bleed into the page gutters), so the scrollbar
           // is as long as the row it scrolls.
-          'scrollbar-gold relative flex gap-4 overflow-x-auto pb-3 md:gap-5',
+          'scrollbar-gold relative flex gap-4 overflow-x-auto pb-6 md:gap-5',
           // Snapping would fight the pointer while dragging; it re-aligns on release.
           dragging ? 'cursor-grabbing' : 'snap-x snap-mandatory cursor-grab',
         )}
