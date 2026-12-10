@@ -19,6 +19,10 @@ export default {
       xl: '1440px',
     },
     extend: {
+      screens: {
+        /** Desktop with enough height for scroll-pinned sections (DraftLabPromo). Keep in sync with PIN_QUERY. */
+        pin: { raw: '(min-width: 1024px) and (min-height: 720px)' },
+      },
       colors: {
         bg: { DEFAULT: rgb('bg'), deep: rgb('bg-deep') },
         surface: {

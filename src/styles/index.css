@@ -31,6 +31,10 @@
 }
 
 @layer components {
+  /* Angled corners (top-right, bottom-left) like the League client frames. Size via --cut. */
+  .cut-corners {
+    clip-path: polygon(0 0, calc(100% - var(--cut, 1.5rem)) 0, 100% var(--cut, 1.5rem), 100% 100%, var(--cut, 1.5rem) 100%, 0 calc(100% - var(--cut, 1.5rem)));
+  }
   /* Page container: max 1440px with side gutters as a share of the screen width (5vw / 4.5vw). */
   .container-page {
     @apply mx-auto w-full max-w-container px-gutter;
