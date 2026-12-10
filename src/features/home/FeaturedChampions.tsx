@@ -29,7 +29,7 @@ const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; 
   Vi: { file: 'vi', word: 'VI', cut: ['right', 'bottom'], x: '10%', w: '58%', wordX: '-22%' },
   Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%' },
   Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%' },
-  Caitlyn: { file: 'caitlyn', word: 'CAITLYN', cut: ['right'], x: '-4%', w: '92%' },
+  Graves: { file: 'graves', word: 'GRAVES', cut: ['right', 'bottom'], x: '-2%', w: '80%' },
   Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%' },
 };
 

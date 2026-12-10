@@ -17,7 +17,7 @@ export function HomePage() {
   useDocumentTitle();
 
   return (
-    <div className="pb-section">
+    <div className="pb-section [--section-gap:var(--section-gap-home)]">
       <HomeHero nextId="featured" />
       <FeaturedChampions id="featured" />
       <PositionSection />
