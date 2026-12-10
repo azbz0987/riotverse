@@ -35,6 +35,7 @@ export function ChampionDetailPage() {
     return (
       <div className="container-page py-section">
         <EmptyState
+          headingAs="h1"
           title={notFound ? '챔피언을 찾을 수 없음' : '정보 불러오기 실패'}
           description={
             notFound

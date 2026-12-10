@@ -10,6 +10,7 @@ export function NotFoundPage() {
     <div className="container-page py-section">
       <EmptyState
         icon={Compass}
+        headingAs="h1"
         title="404 · 길을 잃은 소환사"
         description="존재하지 않거나 이동된 페이지"
         action={

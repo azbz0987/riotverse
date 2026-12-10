@@ -11,3 +11,4 @@ claude_prompt.txt
 .env.*
 !.env.example
 .wrangler/
+dist-vercel

@@ -8,6 +8,7 @@ import { ChampionCardSkeleton, Spinner } from '@/components/ui/Loading';
 import { Modal } from '@/components/ui/Modal';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { SectionTitle } from '@/components/ui/SectionTitle';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { getChampion } from '@/lib/champions';
 import type { Champion, Role } from '@/types/champion';
 
@@ -101,6 +102,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 }
 
 export function DesignSystemPreview() {
+  useDocumentTitle('UI Kit');
   const [query, setQuery] = useState('');
   const [role, setRole] = useState<'all' | Role>('all');
   const [modalOpen, setModalOpen] = useState(false);

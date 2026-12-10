@@ -9,10 +9,12 @@ interface EmptyStateProps {
   /** Usually a Button or ButtonLink. */
   action?: ReactNode;
   className?: string;
+  /** Heading level: h1 when the empty state is the whole page (404), h3 inside a section. */
+  headingAs?: 'h1' | 'h2' | 'h3';
 }
 
 /** Shown when a list has nothing to display (no search results, empty collection). */
-export function EmptyState({ icon: Icon = SearchX, title, description, action, className }: EmptyStateProps) {
+export function EmptyState({ icon: Icon = SearchX, title, description, action, className, headingAs: Heading = 'h3' }: EmptyStateProps) {
   return (
     <div
       className={cn(
@@ -25,7 +27,7 @@ export function EmptyState({ icon: Icon = SearchX, title, description, action, c
         <Icon className="relative h-8 w-8 text-primary" strokeWidth={1.5} aria-hidden />
       </div>
       <div className="space-y-2">
-        <h3 className="text-heading-md text-text">{title}</h3>
+        <Heading className="text-heading-md text-text">{title}</Heading>
         {description && <p className="mx-auto max-w-sm text-body-sm text-text-secondary">{description}</p>}
       </div>
       {action}

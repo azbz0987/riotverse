@@ -9,7 +9,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { cn } from '@/lib/cn';
 import { splashArt } from '@/lib/ddragon';
-import { SLIDER_SKINS, type SlideSkin } from './content';
+import { SLIDER_SKINS, type SlideSkin } from './sliderSkins';
 
 function SkinSlide({ item }: { item: SlideSkin }) {
   const { skin, theme } = item;

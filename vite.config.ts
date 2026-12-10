@@ -3,15 +3,15 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 /**
- * Local dev only: serves the AI DRAFT LAB analysis endpoint at /riotverse/api/draft-analysis
+ * Local dev only: serves the AI DRAFT LAB analysis endpoint at <base>api/draft-analysis
  * using ANTHROPIC_API_KEY from .env.local (never bundled into the client).
  */
-function draftAnalysisDevApi(apiKey: string | undefined): Plugin {
+function draftAnalysisDevApi(base: string, apiKey: string | undefined): Plugin {
   return {
     name: 'riotverse-draft-analysis-dev-api',
     apply: 'serve',
     configureServer(server) {
-      server.middlewares.use('/riotverse/api/draft-analysis', async (req, res) => {
+      server.middlewares.use(`${base}api/draft-analysis`, async (req, res) => {
         const { handleDraftAnalysis } = (await server.ssrLoadModule('/server/draftAnalysis.ts')) as typeof import('./server/draftAnalysis');
         const chunks: Buffer[] = [];
         for await (const chunk of req) chunks.push(chunk as Buffer);
@@ -29,13 +29,19 @@ function draftAnalysisDevApi(apiKey: string | undefined): Plugin {
   };
 }
 
-// GitHub Pages serves the site at https://azbz0987.github.io/riotverse/
-// The base must match the repository name exactly (case-sensitive).
+/**
+ * Where the site is served from:
+ * - GitHub Pages: https://azbz0987.github.io/riotverse/ (base must match the repository name, case-sensitive)
+ * - Vercel: the domain root (Vercel sets VERCEL=1 during its build)
+ * BASE_PATH overrides both.
+ */
+const BASE = process.env.BASE_PATH || (process.env.VERCEL ? '/' : '/riotverse/');
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    base: '/riotverse/',
-    plugins: [react(), draftAnalysisDevApi(env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)],
+    base: BASE,
+    plugins: [react(), draftAnalysisDevApi(BASE, env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

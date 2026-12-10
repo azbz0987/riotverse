@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azbz0987.github.io/riotverse/sitemap.xml

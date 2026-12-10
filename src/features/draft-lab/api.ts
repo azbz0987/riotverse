@@ -7,10 +7,12 @@ import { teamsOf, type DraftState, type Pick, type Team } from './draft';
  * Where the server-side analysis lives:
  * - VITE_DRAFT_API_URL when set (e.g. the deployed Cloudflare Worker)
  * - the Vite dev middleware during `npm run dev`
- * - none on the static GitHub Pages build without a URL → local analysis only
+ * - otherwise the public Cloudflare Worker on production builds (GitHub Pages, Vercel), so no
+ *   per-host setup is needed; if it fails, the page falls back to the local analysis
  */
-const ENDPOINT: string | null =
-  import.meta.env.VITE_DRAFT_API_URL || (import.meta.env.DEV ? `${import.meta.env.BASE_URL}api/draft-analysis` : null);
+const PUBLIC_WORKER = 'https://riotverse-draft.riotverse.workers.dev';
+const ENDPOINT: string =
+  import.meta.env.VITE_DRAFT_API_URL || (import.meta.env.DEV ? `${import.meta.env.BASE_URL}api/draft-analysis` : PUBLIC_WORKER);
 
 export type AnalysisSource = { kind: 'ai'; provider: string } | { kind: 'local'; reason: 'not-configured' | 'unavailable' };
 

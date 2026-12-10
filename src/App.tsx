@@ -32,8 +32,20 @@ export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
+        {/* Keyboard users: first Tab jumps past the header menu */}
+        <a
+          href="#main"
+          onClick={(e) => {
+            // Move focus without changing the URL (a hash would count as a navigation for the router)
+            e.preventDefault();
+            document.getElementById('main')?.focus();
+          }}
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-body-sm focus:font-semibold focus:text-bg"
+        >
+          본문 바로가기
+        </a>
         <Header />
-        <main className="pt-header">
+        <main id="main" tabIndex={-1} className="pt-header outline-none">
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<HomePage />} />

@@ -102,7 +102,10 @@ export function ChampionsPage() {
       </div>
 
       {/* Results */}
-      <section aria-label="챔피언 목록" className="container-page pt-6 md:pt-8">
+      <section aria-labelledby="champion-list-title" className="container-page pt-6 md:pt-8">
+        <h2 id="champion-list-title" className="sr-only">
+          챔피언 목록
+        </h2>
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-1">
             <p className="whitespace-nowrap text-body-sm text-text-secondary">
