@@ -20,7 +20,7 @@ interface ChampionCardProps {
  */
 
 /** Phones: short position chips so several fit on one line. Tablet and PC keep the full label. */
-export const ROLE_CHIP_SHORT: Record<Role, string> = { top: 'TOP', jungle: 'JUG', mid: 'MID', adc: 'AD', support: 'SUP' };
+const ROLE_CHIP_SHORT: Record<Role, string> = { top: 'TOP', jungle: 'JUG', mid: 'MID', adc: 'AD', support: 'SUP' };
 export const ChampionCard = memo(function ChampionCard({
   champion,
   priority,
