@@ -1,13 +1,78 @@
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { ChampionCard } from '@/components/champion/ChampionCard';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
+import { DifficultyMeter } from '@/components/ui/DifficultyMeter';
+import { IconButton } from '@/components/ui/IconButton';
+import { SafeImage } from '@/components/ui/SafeImage';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Reveal } from '@/components/motion/Reveal';
-import { fadeUp, staggerChildren } from '@/components/motion/tokens';
+import { EASE_CINEMATIC } from '@/components/motion/tokens';
+import { championPath } from '@/lib/champions';
+import { cn } from '@/lib/cn';
+import { championIcon } from '@/lib/ddragon';
+import { ROLE_LABEL, ROLE_LABEL_KO } from '@/types/champion';
 import { FEATURED_CHAMPIONS } from './content';
 
+type Edge = 'left' | 'top' | 'right' | 'bottom';
+
+/**
+ * Background-removed art for each featured champion (public/featured/<id>.webp).
+ * Cut from the official base splash arts with an illustration background-removal model.
+ * `cut`: sides where the splash itself ends, faded out so the figure has no hard edge.
+ * `x`: horizontal nudge of the figure (share of the stage width) so the face sits near the center.
+ */
+const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string }> = {
+  Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%' },
+  Yasuo: { file: 'yasuo', word: 'YASUO', cut: ['right'], x: '-2%' },
+  Jinx: { file: 'jinx', word: 'JINX', cut: ['left'], x: '-6%' },
+  LeeSin: { file: 'leesin', word: 'LEE SIN', cut: ['top', 'right'], x: '-4%' },
+  Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%' },
+  Seraphine: { file: 'seraphine', word: 'SERAPHINE', cut: ['top'], x: '0%' },
+};
+
+const FADE: Record<Edge, string> = {
+  left: 'linear-gradient(to right, transparent, #000 14%)',
+  right: 'linear-gradient(to left, transparent, #000 14%)',
+  top: 'linear-gradient(to bottom, transparent, #000 12%)',
+  bottom: 'linear-gradient(to top, transparent, #000 18%)',
+};
+
+/** Mask that fades every cut side (all gradients intersected). */
+const maskFor = (cut: Edge[]): CSSProperties => {
+  if (cut.length === 0) return {};
+  const image = cut.map((e) => FADE[e]).join(', ');
+  return { maskImage: image, WebkitMaskImage: image, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' };
+};
+
+const artSrc = (file: string) => `${import.meta.env.BASE_URL}featured/${file}.webp`;
+
+/**
+ * Featured Champions stage: the champion's name in giant letters behind,
+ * the background-removed figure in front. Arrows or the portrait row switch champions.
+ */
 export function FeaturedChampions({ id }: { id?: string }) {
+  const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  const total = FEATURED_CHAMPIONS.length;
+  const champion = FEATURED_CHAMPIONS[index];
+
+  // Warm the cache so switching never waits for an image
+  useEffect(() => {
+    FEATURED_CHAMPIONS.forEach((c) => {
+      const art = ART[c.id];
+      if (art) new Image().src = artSrc(art.file);
+    });
+  }, []);
+
+  if (!champion) return null;
+  const art = ART[champion.id] ?? { file: '', word: champion.id.toUpperCase(), cut: [], x: '0%' };
+
+  const go = (next: number, direction: number) => {
+    setDir(direction);
+    setIndex((next + total) % total);
+  };
+
   return (
     <section id={id} className="container-page scroll-mt-header pt-section">
       <Reveal>
@@ -22,19 +87,115 @@ export function FeaturedChampions({ id }: { id?: string }) {
           }
         />
       </Reveal>
-      <motion.ul
-        variants={staggerChildren(0.08)}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-        className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:mt-12 md:gap-5 xl:grid-cols-6"
-      >
-        {FEATURED_CHAMPIONS.map((c) => (
-          <motion.li key={c.id} variants={fadeUp}>
-            <ChampionCard champion={c} />
-          </motion.li>
-        ))}
-      </motion.ul>
+
+      <Reveal>
+        <div
+          aria-roledescription="carousel"
+          aria-label="Featured Champions"
+          className="relative mt-8 h-[24rem] [container-type:inline-size] sm:h-[28rem] md:mt-10 md:h-[34rem] lg:h-[40rem]"
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight') go(index + 1, 1);
+            if (e.key === 'ArrowLeft') go(index - 1, -1);
+          }}
+        >
+          {/* Giant name behind the figure: sized to the stage width by letter count */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2" style={{ '--n': art.word.length } as CSSProperties}>
+            <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+              <motion.p
+                key={champion.id + '-word'}
+                initial={{ opacity: 0, x: dir * 80 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: dir * -80 }}
+                transition={{ duration: 0.6, ease: EASE_CINEMATIC }}
+                className="select-none whitespace-nowrap bg-gradient-to-b from-text to-primary bg-clip-text text-center font-display font-bold leading-[0.8] tracking-[0.04em] text-transparent [font-size:min(calc(100cqw/(var(--n)*0.8)),22rem)]"
+              >
+                {art.word}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+
+          {/* Figure in front */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={champion.id + '-art'}
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 1.02 }}
+              transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+              className="pointer-events-none absolute inset-x-0 bottom-0 top-[6%] flex items-end justify-center"
+              style={{ translate: art.x }}
+            >
+              <img
+                src={artSrc(art.file)}
+                alt=""
+                decoding="async"
+                style={maskFor(art.cut)}
+                className="h-full w-auto max-w-[92%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)] md:max-w-[78%]"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Name and title */}
+          <div className="absolute left-0 top-0 z-10" aria-live="polite">
+            <p className="font-display text-[12px] font-semibold tracking-[0.25em] text-primary">
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </p>
+            <p className="mt-3 text-caption text-primary/90 md:text-body-sm">{champion.title}</p>
+            <h3 className="text-heading-md text-text md:text-heading-lg">{champion.name}</h3>
+          </div>
+
+          {/* Arrows */}
+          <div className="absolute right-0 top-0 z-10 flex gap-2">
+            <IconButton label="이전 챔피언" onClick={() => go(index - 1, -1)}>
+              <ChevronLeft />
+            </IconButton>
+            <IconButton label="다음 챔피언" onClick={() => go(index + 1, 1)}>
+              <ChevronRight />
+            </IconButton>
+          </div>
+
+          {/* Positions, difficulty, detail link */}
+          <div className="absolute bottom-0 left-0 z-10 hidden flex-col gap-3 md:flex">
+            <p className="font-display text-[12px] font-semibold tracking-[0.2em] text-text-muted">POSITION</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {champion.roles.map((r) => (
+                <span key={r} title={ROLE_LABEL_KO[r]} className="rounded-full border border-text/25 bg-bg/50 px-3.5 py-1.5 font-data text-[13px] font-semibold text-text backdrop-blur-sm">
+                  {ROLE_LABEL[r]}
+                </span>
+              ))}
+              <DifficultyMeter level={champion.difficulty} showLabel className="ml-1" />
+            </div>
+            <ButtonLink to={championPath(champion.id)} variant="secondary" size="sm" rightIcon={<ArrowRight />} className="self-start">
+              챔피언 보기
+            </ButtonLink>
+          </div>
+        </div>
+
+        {/* Portrait row: below the stage on phones, inside its bottom-right corner from md */}
+        <div className="relative z-10 mt-4 flex items-center justify-between gap-3 md:pointer-events-none md:-mt-14 md:justify-end">
+          <ButtonLink to={championPath(champion.id)} variant="secondary" size="sm" rightIcon={<ArrowRight />} className="md:hidden">
+            챔피언 보기
+          </ButtonLink>
+          <ul className="pointer-events-auto flex gap-1.5 sm:gap-2">
+            {FEATURED_CHAMPIONS.map((c, i) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  aria-label={`${c.name} 보기`}
+                  aria-pressed={i === index}
+                  onClick={() => go(i, i >= index ? 1 : -1)}
+                  className={cn(
+                    'relative block h-9 w-9 cursor-pointer overflow-hidden rounded-md border transition-[opacity,border-color,transform] duration-base ease-cinematic sm:h-11 sm:w-11',
+                    i === index ? 'border-2 border-primary opacity-100 md:scale-110' : 'border-text/15 opacity-50 hover:opacity-90',
+                  )}
+                >
+                  <SafeImage src={championIcon(c.id)} alt="" loading="lazy" width={44} height={44} className="absolute inset-0 h-full w-full scale-110 object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
     </section>
   );
 }
