@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { DifficultyMeter } from '@/components/ui/DifficultyMeter';
 import { IconButton } from '@/components/ui/IconButton';
@@ -20,15 +20,16 @@ type Edge = 'left' | 'top' | 'right' | 'bottom';
  * Background-removed art for each featured champion (public/featured/<id>.webp).
  * Cut from the official base splash arts with an illustration background-removal model.
  * `cut`: sides where the splash itself ends, faded out so the figure has no hard edge.
+ * `w`: widest the figure may get from md up (wide poses need more room to stand as tall as the rest).
  * `x`: horizontal nudge of the figure (share of the stage width) so the face sits near the center.
  */
-const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string }> = {
-  Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%' },
-  Yasuo: { file: 'yasuo', word: 'YASUO', cut: ['right'], x: '-2%' },
-  Jinx: { file: 'jinx', word: 'JINX', cut: ['left'], x: '-6%' },
-  LeeSin: { file: 'leesin', word: 'LEE SIN', cut: ['top', 'right'], x: '-4%' },
-  Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%' },
-  Seraphine: { file: 'seraphine', word: 'SERAPHINE', cut: ['top'], x: '0%' },
+const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string }> = {
+  Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%' },
+  Yasuo: { file: 'yasuo', word: 'YASUO', cut: ['right'], x: '-2%', w: '70%' },
+  Riven: { file: 'riven', word: 'RIVEN', cut: [], x: '0%', w: '80%' },
+  Diana: { file: 'diana', word: 'DIANA', cut: ['top'], x: '0%', w: '60%' },
+  Caitlyn: { file: 'caitlyn', word: 'CAITLYN', cut: ['right'], x: '-4%', w: '92%' },
+  Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%' },
 };
 
 const FADE: Record<Edge, string> = {
@@ -57,6 +58,13 @@ export function FeaturedChampions({ id }: { id?: string }) {
   const total = FEATURED_CHAMPIONS.length;
   const champion = FEATURED_CHAMPIONS[index];
 
+  // Scroll parallax: the figure travels further than the name, so it reads as standing in front of the page
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ['start end', 'end start'] });
+  const figureY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -90]);
+  const wordY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [30, -30]);
+
   // Warm the cache so switching never waits for an image
   useEffect(() => {
     FEATURED_CHAMPIONS.forEach((c) => {
@@ -66,7 +74,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
   }, []);
 
   if (!champion) return null;
-  const art = ART[champion.id] ?? { file: '', word: champion.id.toUpperCase(), cut: [], x: '0%' };
+  const art = ART[champion.id] ?? { file: '', word: champion.id.toUpperCase(), cut: [], x: '0%', w: '66%' };
 
   const go = (next: number, direction: number) => {
     setDir(direction);
@@ -75,7 +83,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
 
   return (
     <section id={id} className="container-page scroll-mt-header pt-section">
-      <Reveal>
+      <Reveal className="relative z-10">
         <SectionTitle
           eyebrow="Featured"
           title="Featured Champions"
@@ -90,6 +98,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
 
       <Reveal>
         <div
+          ref={stageRef}
           aria-roledescription="carousel"
           aria-label="Featured Champions"
           className="relative mt-8 h-[24rem] [container-type:inline-size] sm:h-[28rem] md:mt-10 md:h-[34rem] lg:h-[40rem]"
@@ -99,7 +108,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
           }}
         >
           {/* Giant name behind the figure: sized to the stage width by letter count */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2" style={{ '--n': art.word.length } as CSSProperties}>
+          <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length, y: wordY, translateY: '-50%' } as never}>
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <motion.p
                 key={champion.id + '-word'}
@@ -112,9 +121,10 @@ export function FeaturedChampions({ id }: { id?: string }) {
                 {art.word}
               </motion.p>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
-          {/* Figure in front */}
+          {/* Figure in front: taller than the stage, breaking out above it and below it */}
+          <motion.div style={{ y: figureY }} className="pointer-events-none absolute inset-x-0 -bottom-[6%] -top-[22%] md:-top-[26%]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={champion.id + '-art'}
@@ -122,18 +132,19 @@ export function FeaturedChampions({ id }: { id?: string }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 1.02 }}
               transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 top-[6%] flex items-end justify-center"
+              className="absolute inset-0 flex items-end justify-center"
               style={{ translate: art.x }}
             >
               <img
                 src={artSrc(art.file)}
                 alt=""
                 decoding="async"
-                style={maskFor(art.cut)}
-                className="h-full w-auto max-w-[92%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)] md:max-w-[78%]"
+                style={{ ...maskFor(art.cut), '--w': art.w } as CSSProperties}
+                className="h-full w-auto max-w-[96%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)] md:max-w-[var(--w)]"
               />
             </motion.div>
           </AnimatePresence>
+          </motion.div>
 
           {/* Name and title */}
           <div className="absolute left-0 top-0 z-10" aria-live="polite">

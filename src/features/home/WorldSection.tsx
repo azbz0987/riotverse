@@ -42,8 +42,9 @@ function RegionTile({ region }: { region: Region }) {
 
 export function WorldSection() {
   return (
-    <section className="relative pt-section">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(var(--section-gap)-6rem)] -z-10 h-[32rem] bg-[radial-gradient(ellipse_at_50%_30%,rgb(var(--color-accent)/0.08),transparent_65%)]" />
+    <section className="relative pt-[calc(var(--section-gap)*1.6)]">
+      {/* Glow faded out on every side so no edge shows where it starts or ends */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(var(--section-gap)*1.6-14rem)] -z-10 h-[44rem] bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgb(var(--color-accent)/0.08),transparent)]" />
       <div className="container-page">
         <Reveal>
           <SectionTitle

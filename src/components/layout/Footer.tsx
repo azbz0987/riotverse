@@ -10,7 +10,9 @@ interface FooterProps {
 /** Global footer with the Riot Games fan-content disclaimer. */
 export function Footer({ githubUrl }: FooterProps) {
   return (
-    <footer className="border-t border-border bg-bg-deep">
+    <footer className="relative bg-bg-deep">
+      {/* Page background fades into the footer instead of meeting it at a line */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-32 bg-gradient-to-b from-transparent to-bg-deep" />
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr] lg:py-20">
         <div className="space-y-4">
           <Logo />
@@ -45,7 +47,8 @@ export function Footer({ githubUrl }: FooterProps) {
         </nav>
       </div>
 
-      <div className="border-t border-border">
+      <div className="relative">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
         <div className="container-page space-y-2 py-6 text-caption text-text-muted">
           <p>
             RIOTVERSE는 Riot Games가 보증하거나 후원하지 않으며, Riot Games 또는 League of Legends의 제작·관리에
