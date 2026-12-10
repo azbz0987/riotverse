@@ -10,7 +10,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { EASE_CINEMATIC } from '@/components/motion/tokens';
 import { championPath } from '@/lib/champions';
 import { cn } from '@/lib/cn';
-import { championIcon } from '@/lib/ddragon';
+import { championIcon, splashArt } from '@/lib/ddragon';
 import { ROLE_LABEL, ROLE_LABEL_KO } from '@/types/champion';
 import { FEATURED_CHAMPIONS } from './content';
 
@@ -22,15 +22,16 @@ type Edge = 'left' | 'top' | 'right' | 'bottom';
  * `cut`: sides where the splash itself ends, faded out so the figure has no hard edge.
  * `w`: widest the figure may get from md up (wide poses need more room to stand as tall as the rest).
  * `wordX`: horizontal nudge of the giant name, for short names the figure would otherwise hide.
+ * `tint`: the champion's key color, used for the glow in the full-width backdrop.
  * `x`: horizontal nudge of the figure (share of the stage width) so the face sits near the center.
  */
-const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string; wordX?: string }> = {
-  Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%' },
-  Vi: { file: 'vi', word: 'VI', cut: ['right', 'bottom'], x: '10%', w: '58%', wordX: '-22%' },
-  Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%' },
-  Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%' },
-  Graves: { file: 'graves', word: 'GRAVES', cut: ['right', 'bottom'], x: '-2%', w: '80%' },
-  Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%' },
+const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string; wordX?: string; tint: string }> = {
+  Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%', tint: '#3B6BFF' },
+  Vi: { file: 'vi', word: 'VI', cut: ['right', 'bottom'], x: '10%', w: '58%', wordX: '-22%', tint: '#FF4F8B' },
+  Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%', tint: '#4CBF6B' },
+  Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%', tint: '#1FB5A8' },
+  Graves: { file: 'graves', word: 'GRAVES', cut: ['right', 'bottom'], x: '-2%', w: '80%', tint: '#FF7A2E' },
+  Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%', tint: '#F5C451' },
 };
 
 const FADE: Record<Edge, string> = {
@@ -75,7 +76,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
   }, []);
 
   if (!champion) return null;
-  const art = ART[champion.id] ?? { file: '', word: champion.id.toUpperCase(), cut: [], x: '0%', w: '66%' };
+  const art = ART[champion.id] ?? { file: '', word: champion.id.toUpperCase(), cut: [], x: '0%', w: '66%', tint: '#C8AA6E' };
 
   const go = (next: number, direction: number) => {
     setDir(direction);
@@ -83,7 +84,8 @@ export function FeaturedChampions({ id }: { id?: string }) {
   };
 
   return (
-    <section id={id} className="container-page scroll-mt-header overflow-x-clip pt-section">
+    <section id={id} className="relative scroll-mt-header overflow-x-clip pt-section">
+      <div className="container-page">
       <Reveal className="relative z-10">
         <SectionTitle
           eyebrow="Featured"
@@ -108,6 +110,32 @@ export function FeaturedChampions({ id }: { id?: string }) {
             if (e.key === 'ArrowLeft') go(index - 1, -1);
           }}
         >
+          {/* Full-width backdrop past the content edges: the champion's own splash, blurred and darkened,
+              under a glow in their key color. Faded on every side so it has no edge. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-[20%] -top-[30%] left-1/2 w-screen -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent),linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)] [-webkit-mask-composite:source-in] [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent),linear-gradient(to_right,transparent,#000_20%,#000_80%,transparent)]"
+          >
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={champion.id + '-bg'}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.9, ease: EASE_CINEMATIC }}
+                className="absolute inset-0"
+              >
+                <img
+                  src={splashArt(champion.id)}
+                  alt=""
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-lg saturate-150"
+                />
+                <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse 45% 55% at 50% 55%, ${art.tint}66, transparent 70%)` }} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
           {/* Giant name behind the figure: sized to the stage width by letter count */}
           <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length, '--wx': art.wordX ?? '0%', y: wordY, translateY: '-50%' } as never}>
             <div className="md:translate-x-[var(--wx)]">
@@ -210,6 +238,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
           </ul>
         </div>
       </Reveal>
+      </div>
     </section>
   );
 }
