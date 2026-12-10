@@ -22,13 +22,14 @@ type Edge = 'left' | 'top' | 'right' | 'bottom';
  * `cut`: sides where the splash itself ends, faded out so the figure has no hard edge.
  * `w`: widest the figure may get from md up (wide poses need more room to stand as tall as the rest).
  * `wordX`: horizontal nudge of the giant name, for short names the figure would otherwise hide.
+ * `em`: average letter width of the giant name in ems (default 0.8); wide letters like M need more.
  * `tint`: the champion's key color, used for the glow in the full-width backdrop.
  * `x`: horizontal nudge of the figure (share of the stage width) so the face sits near the center.
  */
-const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string; wordX?: string; tint: string }> = {
+const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string; wordX?: string; tint: string; em?: number }> = {
   Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%', tint: '#3B6BFF' },
   Vi: { file: 'vi', word: 'VI', cut: ['right', 'bottom'], x: '10%', w: '58%', wordX: '-22%', tint: '#FF4F8B' },
-  Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%', tint: '#4CBF6B' },
+  Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%', tint: '#4CBF6B', em: 0.9 },
   Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%', tint: '#1FB5A8' },
   Graves: { file: 'graves', word: 'GRAVES', cut: ['right', 'bottom'], x: '-2%', w: '80%', tint: '#FF7A2E' },
   Lux: { file: 'lux', word: 'LUX', cut: ['top', 'bottom'], x: '6%', w: '60%', tint: '#F5C451' },
@@ -129,15 +130,21 @@ export function FeaturedChampions({ id }: { id?: string }) {
                   src={splashArt(champion.id)}
                   alt=""
                   decoding="async"
-                  className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-lg saturate-150"
+                  className="absolute inset-0 h-full w-full scale-[1.6] object-cover opacity-45 blur-2xl saturate-150"
                 />
-                <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse 45% 55% at 50% 55%, ${art.tint}66, transparent 70%)` }} />
+                {/* Middle kept dark behind the figure so its outline stays crisp; key color glows around it */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: `radial-gradient(ellipse 24% 34% at 50% 55%, rgb(var(--color-bg) / 0.75), transparent 75%), radial-gradient(ellipse 50% 55% at 50% 55%, ${art.tint}55, transparent 72%)`,
+                  }}
+                />
               </motion.div>
             </AnimatePresence>
           </div>
 
           {/* Giant name behind the figure: sized to the stage width by letter count */}
-          <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length, '--wx': art.wordX ?? '0%', y: wordY, translateY: '-50%' } as never}>
+          <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length * (art.em ?? 0.8), '--wx': art.wordX ?? '0%', y: wordY, translateY: '-50%' } as never}>
             <div className="md:translate-x-[var(--wx)]">
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <motion.p
@@ -146,7 +153,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: dir * -80 }}
                 transition={{ duration: 0.6, ease: EASE_CINEMATIC }}
-                className="select-none whitespace-nowrap bg-gradient-to-b from-text to-primary bg-clip-text text-center font-display font-bold leading-[0.8] tracking-[0.04em] text-transparent [font-size:min(calc(100cqw/(var(--n)*0.8)),22rem)]"
+                className="select-none whitespace-nowrap bg-gradient-to-b from-text to-primary bg-clip-text text-center font-display font-bold leading-[0.8] tracking-[0.04em] text-transparent [font-size:min(calc(100cqw/var(--n)),22rem)]"
               >
                 {art.word}
               </motion.p>
@@ -171,7 +178,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
                 alt=""
                 decoding="async"
                 style={{ ...maskFor(art.cut), '--w': art.w } as CSSProperties}
-                className="h-full w-auto max-w-[96%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)] md:max-w-[var(--w)]"
+                className="h-full w-auto max-w-[96%] object-contain object-bottom drop-shadow-[0_18px_22px_rgb(0_0_0/0.4)] md:max-w-[var(--w)]"
               />
             </motion.div>
           </AnimatePresence>
