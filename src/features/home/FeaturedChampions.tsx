@@ -21,11 +21,12 @@ type Edge = 'left' | 'top' | 'right' | 'bottom';
  * Cut from the official base splash arts with an illustration background-removal model.
  * `cut`: sides where the splash itself ends, faded out so the figure has no hard edge.
  * `w`: widest the figure may get from md up (wide poses need more room to stand as tall as the rest).
+ * `wordX`: horizontal nudge of the giant name, for short names the figure would otherwise hide.
  * `x`: horizontal nudge of the figure (share of the stage width) so the face sits near the center.
  */
-const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string }> = {
+const ART: Record<string, { file: string; word: string; cut: Edge[]; x: string; w: string; wordX?: string }> = {
   Ahri: { file: 'ahri', word: 'AHRI', cut: ['right', 'bottom'], x: '4%', w: '74%' },
-  Yasuo: { file: 'yasuo', word: 'YASUO', cut: ['right'], x: '-2%', w: '70%' },
+  Vi: { file: 'vi', word: 'VI', cut: ['right', 'bottom'], x: '10%', w: '58%', wordX: '-22%' },
   Rammus: { file: 'rammus', word: 'RAMMUS', cut: ['bottom'], x: '-4%', w: '64%' },
   Hwei: { file: 'hwei', word: 'HWEI', cut: ['top', 'bottom'], x: '0%', w: '60%' },
   Caitlyn: { file: 'caitlyn', word: 'CAITLYN', cut: ['right'], x: '-4%', w: '92%' },
@@ -82,7 +83,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
   };
 
   return (
-    <section id={id} className="container-page scroll-mt-header pt-section">
+    <section id={id} className="container-page scroll-mt-header overflow-x-clip pt-section">
       <Reveal className="relative z-10">
         <SectionTitle
           eyebrow="Featured"
@@ -108,7 +109,8 @@ export function FeaturedChampions({ id }: { id?: string }) {
           }}
         >
           {/* Giant name behind the figure: sized to the stage width by letter count */}
-          <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length, y: wordY, translateY: '-50%' } as never}>
+          <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[44%]" style={{ '--n': art.word.length, '--wx': art.wordX ?? '0%', y: wordY, translateY: '-50%' } as never}>
+            <div className="md:translate-x-[var(--wx)]">
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <motion.p
                 key={champion.id + '-word'}
@@ -121,6 +123,7 @@ export function FeaturedChampions({ id }: { id?: string }) {
                 {art.word}
               </motion.p>
             </AnimatePresence>
+            </div>
           </motion.div>
 
           {/* Figure in front: taller than the stage, breaking out above it and below it */}
