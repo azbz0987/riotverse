@@ -12,3 +12,5 @@ claude_prompt.txt
 !.env.example
 .wrangler/
 dist-vercel
+
+.vercel
